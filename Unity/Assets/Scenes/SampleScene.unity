@@ -298,12 +298,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &858630687 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5469339696641202549, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+  m_PrefabInstance: {fileID: 1429766194034341438}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &858630691 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5389727597204204067, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
   m_PrefabInstance: {fileID: 1429766194034341438}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 858630687}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1625c3fa5b04d854ca845d0f8fd37832, type: 3}
@@ -407,7 +412,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: m_ActionEvents.Array.size
-      value: 13
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_ActionId
@@ -462,6 +467,10 @@ PrefabInstance:
       value: ad7e400e-3dae-412e-81e1-95fedb033a82
       objectReference: {fileID: 0}
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_ActionId
+      value: d37353d7-c26d-41a6-b8c4-937f81b99441
+      objectReference: {fileID: 0}
+    - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_ActionName
       value: Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]
       objectReference: {fileID: 0}
@@ -514,11 +523,19 @@ PrefabInstance:
       value: UI/TrackedDeviceOrientation
       objectReference: {fileID: 0}
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_ActionName
+      value: Player/Sprint[/Keyboard/x]
+      objectReference: {fileID: 0}
+    - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
@@ -530,9 +547,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 858630691}
+    - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 858630687}
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -544,6 +569,10 @@ PrefabInstance:
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OnMove
+      objectReference: {fileID: 0}
+    - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -1458170717496152820, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
