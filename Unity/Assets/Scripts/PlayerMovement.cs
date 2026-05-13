@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.InputSystem.DefaultInputActions;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -9,25 +11,17 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 moveInput;
 
     [SerializeField] private float normalSpeed = 5f;
-    private float sprintSpeed = 10f;
+    [SerializeField] private float sprintSpeed = 10f;
     private float actualSpeed = 0f;
 
     void Start()
     {
         rb= GetComponent<Rigidbody2D>();
+        actualSpeed = normalSpeed;
     }
 
     void Update()
     {
-        if (controls.Player.Sprint.IsPressed())
-        {
-            actualSpeed = sprintSpeed;
-        }
-        else
-        {
-            actualSpeed = normalSpeed;
-        }
-
         rb.velocity = moveInput * actualSpeed;
     }
 
@@ -35,5 +29,17 @@ public class PlayerMovement : MonoBehaviour
     {
         moveInput = context.ReadValue<Vector2>();
     }
-    
+
+    public void OnSprint(InputAction.CallbackContext context)
+    {
+        if (context.performed){ 
+            actualSpeed = sprintSpeed;
+        }
+        else
+        {
+            actualSpeed = normalSpeed;
+        }
+    }
+
+
 }
