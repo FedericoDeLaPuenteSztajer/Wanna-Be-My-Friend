@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4410320538682133387}
   - component: {fileID: 7111456744144087649}
   - component: {fileID: -1458170717496152820}
+  - component: {fileID: 1844632464140248413}
   - component: {fileID: 5389727597204204067}
   m_Layer: 0
   m_Name: Player
@@ -224,6 +225,22 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &1844632464140248413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5469339696641202549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbdcf110916837c49b7e7c9fd36b895f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxEnergy: 100
+  energy: 0
+  mentalHealth: 100
+  FriendsList: []
 --- !u!114 &5389727597204204067
 MonoBehaviour:
   m_ObjectHideFlags: 0

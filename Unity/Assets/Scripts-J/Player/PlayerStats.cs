@@ -63,7 +63,7 @@ public class PlayerStats : MonoBehaviour
 
     void Update()
     {
-
+            
     }
 
     public void GoToSleep()
