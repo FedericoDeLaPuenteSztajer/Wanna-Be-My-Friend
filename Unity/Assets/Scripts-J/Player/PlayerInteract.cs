@@ -4,13 +4,15 @@ using UnityEngine;
 
 public class PlayerInteract : MonoBehaviour
 {
-    // Start is called before the first frame update
+
+    private List<GameObject> nearInteractiveObjects = new List<GameObject>();
+    [SerializeField] private string interactiveTag = "Interactive";
+
     void Start()
     {
-        
+
     }
 
-    // Update is called once per frame
     void Update()
     {
         
@@ -19,16 +21,45 @@ public class PlayerInteract : MonoBehaviour
     public void OnInteract()
     {
         Debug.Log("Interacted");
+
+        /*if (nearInteractiveObjects.Count > 0)
+        {
+            
+        }*/
+
     }
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
-        
+        Debug.Log("OnTriggerEnter2D: " + collision.gameObject.name);
+        try 
+        {
+            if (collision.gameObject.CompareTag(interactiveTag) && !nearInteractiveObjects.Contains(collision.gameObject))
+            {
+                nearInteractiveObjects.Add(collision.gameObject);
+                Debug.Log("Added " + collision.gameObject.name + " to nearInteractiveObjects");
+            }
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogError("Error adding gameObject to nearInteractiveObjects: " + ex.Message);
+        }
     }
 
     public void OnTriggerExit2D(Collider2D collision)
     {
-
+        try
+        {
+            if (collision.gameObject.CompareTag(interactiveTag))
+            {
+                nearInteractiveObjects.Remove(collision.gameObject);
+                Debug.Log("Revomed " + collision.gameObject.name + " from nearInteractiveObjects");
+            }
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogError("Error removing gameObject to nearInteractiveObjects: " + ex.Message);
+        }
     }
 
 }
