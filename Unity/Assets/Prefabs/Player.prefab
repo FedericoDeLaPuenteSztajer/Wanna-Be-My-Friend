@@ -151,7 +151,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 1.5
+  m_Radius: 1
 --- !u!114 &-1458170717496152820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320,3 +320,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b834e1689b707047b826089ca78b569, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactiveTag: Interactive

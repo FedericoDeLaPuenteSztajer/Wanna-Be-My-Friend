@@ -6,7 +6,7 @@ public class PlayerInteract : MonoBehaviour
 {
 
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
-    [SerializeField] private string interactiveTag = "Interactive";
+    [SerializeField] private const string interactiveTag = "Interactive";
 
     void Start()
     {
@@ -21,11 +21,19 @@ public class PlayerInteract : MonoBehaviour
     public void OnInteract()
     {
         Debug.Log("Interacted");
+        //GoToSleep
 
-        /*if (nearInteractiveObjects.Count > 0)
+        if (nearInteractiveObjects.Count > 0)
         {
-            
-        }*/
+            GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
+            /*
+            if (interactiveObject)
+            {
+                case :
+                    break;
+
+            } */  
+        }
 
     }
 
