@@ -7,7 +7,7 @@ public class StartMenuController : MonoBehaviour
 {
     public void OnStartClick()
     {
-        SceneManager.LoadScene("NOMBRE_ESCENA_JUEGO");
+        SceneManager.LoadScene("LEVEL1");
     }
 
     public void OnExitClick()
