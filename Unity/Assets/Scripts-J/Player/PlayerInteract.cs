@@ -1,46 +1,54 @@
 using System.Collections;
 using System.Collections.Generic;
+//using System.Diagnostics;
 using UnityEngine;
 
 public class PlayerInteract : MonoBehaviour
 {
+    // Scripts
+    public PlayerStats playerStatsReference;
 
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string interactiveTag = "Interactive";
+    private const double timeToInteract = 1;
+    private double timer;
+
+    // Interactable Object Strings
+    private const string BED = "Bed";
 
     void Start()
     {
-
+        timer = 0;
     }
 
     void Update()
     {
-        
+        timer += 0.001;
     }
 
     public void OnInteract()
     {
-        Debug.Log("Interacted");
-        //GoToSleep
-
-        if (nearInteractiveObjects.Count > 0)
+        if (nearInteractiveObjects.Count > 0 && timer >= timeToInteract)
         {
+            timer = 0;
+
             GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
-            /*
-            if (interactiveObject)
+            Debug.Log("Interacting with " + interactiveObject);
+
+            switch (interactiveObject.name)
             {
-                case :
-                    break;
-
-            } */  
+                case BED:
+                    {
+                        playerStatsReference.GoToSleep();
+                        break;
+                    }
+            }
         }
-
     }
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("OnTriggerEnter2D: " + collision.gameObject.name);
-        try 
+        try
         {
             if (collision.gameObject.CompareTag(interactiveTag) && !nearInteractiveObjects.Contains(collision.gameObject))
             {
@@ -50,7 +58,7 @@ public class PlayerInteract : MonoBehaviour
         }
         catch (System.Exception ex)
         {
-            Debug.LogError("Error adding gameObject to nearInteractiveObjects: " + ex.Message);
+            Debug.Log("Error adding gameObject to nearInteractiveObjects: " + ex.Message);
         }
     }
 
@@ -66,8 +74,7 @@ public class PlayerInteract : MonoBehaviour
         }
         catch (System.Exception ex)
         {
-            Debug.LogError("Error removing gameObject to nearInteractiveObjects: " + ex.Message);
+            Debug.Log("Error removing gameObject to nearInteractiveObjects: " + ex.Message);
         }
     }
-
 }

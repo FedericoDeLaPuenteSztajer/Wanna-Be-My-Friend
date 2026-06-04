@@ -5,9 +5,11 @@ using UnityEngine.SceneManagement;
 
 public class StartMenuController : MonoBehaviour
 {
+    [SerializeField] private string GameplaySimulation = "GameplaySimulation";
+
     public void OnStartClick()
     {
-        SceneManager.LoadScene("LEVEL1");
+        SceneManager.LoadScene(GameplaySimulation);
     }
 
     public void OnExitClick()

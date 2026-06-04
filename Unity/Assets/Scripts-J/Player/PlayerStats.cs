@@ -4,80 +4,86 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
+    private bool TEMPORAL_STOP= false;
+
     //Energy:
-    [SerializeField] public const int TOTAL_MAX_ENERGY = 250;
-    [SerializeField] public const int TOTAL_MIN_ENERGY = 100;
-    [SerializeField] public int maxEnergy = 100;
-    public int energy = 0;
+    [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
+    [SerializeField] private const int TOTAL_MIN_ENERGY = 100;
+    [SerializeField] private int maxEnergy = 100;
+    public int energy = 0; //When turn 0 or less goes home
 
     //Mental Health
     [SerializeField] public int mentalHealth = 100;
 
     //Friends:
-    public List<string> FriendsList; //Cambiar a <Persona> -!-
+    public Dictionary<string, int> friendsList; // Name/Friendship level (0-5)
 
     //Energy consumption:
-    public const int TALK_TO_FRIEND = 1;
-    public const int TALK_TO_OTHER = 5;
+    private const int TALK_TO_FRIEND = 1;
+    private const int TALK_TO_OTHER = 5;
 
-    public Dictionary<string, int> SubjectsDictionary;
-    public const string HEALTHY_SUBJECT = "gymBigEffort";
+    private Dictionary<string, int> subjectsDictionary;
+    private const string HEALTHY_SUBJECT = "gymBigEffort";
 
-    public const int GAIN_FIRST_FRIEND= 50;
-    public const int GAIN_ONE_FRIEND= 10;
-    public const int LOSE_ONE_FRIEND= -20;
-    public const int LOSE_LAST_FRIEND= -65;
+    private const int GAIN_FIRST_FRIEND = 50;
+    private const int GAIN_ONE_FRIEND = 10;
+    private const int LOSE_ONE_FRIEND = -20;
+    private const int LOSE_LAST_FRIEND = -65;
+
+    //Backpack
+    public List<string> backpack;
 
     void Start()
     {
-        energy = TOTAL_MAX_ENERGY; 
-        maxEnergy = TOTAL_MAX_ENERGY;
-        FriendsList = new List<string>();
-        SubjectsDictionary = new Dictionary<string, int>();
+        energy = maxEnergy;
+        friendsList = new Dictionary<string, int>();
+        subjectsDictionary = new Dictionary<string, int>();
 
         //Subjects
-        SubjectsDictionary.Add("grammarClass", 10);
-        SubjectsDictionary.Add("grammarHomework", 5);
+        subjectsDictionary.Add("grammarClass", 10);
+        subjectsDictionary.Add("grammarHomework", 5);
 
-        SubjectsDictionary.Add("englishClass", 10);
-        SubjectsDictionary.Add("englishHomework", 5);
+        subjectsDictionary.Add("englishClass", 10);
+        subjectsDictionary.Add("englishHomework", 5);
 
-        SubjectsDictionary.Add("historyClass", 10);
-        SubjectsDictionary.Add("historyHomework", 5);
+        subjectsDictionary.Add("historyClass", 10);
+        subjectsDictionary.Add("historyHomework", 5);
 
-        SubjectsDictionary.Add("geographyClass", 10);
-        SubjectsDictionary.Add("geographyHomework", 5);
+        subjectsDictionary.Add("geographyClass", 10);
+        subjectsDictionary.Add("geographyHomework", 5);
 
-        SubjectsDictionary.Add("mathClass", 25);
-        SubjectsDictionary.Add("mathHomework", 35);
+        subjectsDictionary.Add("mathClass", 25);
+        subjectsDictionary.Add("mathHomework", 35);
 
-        SubjectsDictionary.Add("biologyClass", 25);
-        SubjectsDictionary.Add("biologyHomework", 15);
+        subjectsDictionary.Add("biologyClass", 25);
+        subjectsDictionary.Add("biologyHomework", 15);
 
-        SubjectsDictionary.Add("chemestryClass", 25);
-        SubjectsDictionary.Add("chemestryHomework", 25);
+        subjectsDictionary.Add("chemestryClass", 25);
+        subjectsDictionary.Add("chemestryHomework", 25);
 
-        SubjectsDictionary.Add("gymSmallEffort", 5);
-        SubjectsDictionary.Add("gymBigEffort", 50); // maxEnergy+1 -!-
+        subjectsDictionary.Add("gymSmallEffort", 5);
+        subjectsDictionary.Add("gymBigEffort", 50); // maxEnergy+1 -!-
     }
 
     void Update()
     {
-            
+        if (!TEMPORAL_STOP)
+        {energy -= 1;}
     }
 
     public void GoToSleep()
     {
         energy = maxEnergy;
+        TEMPORAL_STOP = true;
     }
 
     public void TalkWithNpc(string npcName)
     {
         bool isFriend = false;
 
-        for (int i = 0; i < FriendsList.Count; i++)
+        foreach (var (name, friendshipLevel) in friendsList)
         {
-            if (npcName == FriendsList[i])
+            if (npcName == name)
             {
                 isFriend = true;
             }
@@ -91,21 +97,31 @@ public class PlayerStats : MonoBehaviour
         {
             energy -= TALK_TO_OTHER;
         }
+
+        if (energy < 0)
+        {
+            energy = 0;
+        }
     }
 
     public void StudyOrClass(string name)
     {
-        energy -= SubjectsDictionary[name];
-        if(name== HEALTHY_SUBJECT)
+        energy -= subjectsDictionary[name];
+        if (name == HEALTHY_SUBJECT)
         {
             maxEnergy++;
+        }
+
+        if (energy < 0)
+        {
+            energy = 0;
         }
     }
 
     public void GainFriend(string name)
-    {        
-        FriendsList.Add(name);
-        if (FriendsList.Count == 1)
+    {
+
+        if (friendsList.Count <= 0)
         {
             maxEnergy += GAIN_FIRST_FRIEND;
         }
@@ -118,12 +134,13 @@ public class PlayerStats : MonoBehaviour
         {
             maxEnergy = TOTAL_MAX_ENERGY;
         }
+
+        friendsList.Add(name, 0);
     }
 
     public void LoseFriend(string name)
     {
-        FriendsList.Remove(name);
-        if (FriendsList.Count == 0)
+        if (friendsList.Count == 1)
         {
             maxEnergy += LOSE_LAST_FRIEND;
         }
@@ -136,5 +153,19 @@ public class PlayerStats : MonoBehaviour
         {
             maxEnergy = TOTAL_MIN_ENERGY;
         }
+
+        friendsList.Remove(name);
+    }
+
+    public void GainItem(string item)
+    {
+        backpack.Add(item);
+    }
+
+    public void UseItem(string item)
+    {
+
+
+        backpack.Remove(item);
     }
 }

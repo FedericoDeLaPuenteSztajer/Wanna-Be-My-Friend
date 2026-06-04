@@ -16,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
-        rb= GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>();
         actualSpeed = normalSpeed;
     }
 
@@ -32,7 +32,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnSprint(InputAction.CallbackContext context)
     {
-        if (context.performed){ 
+        if (context.performed)
+        {
             actualSpeed = sprintSpeed;
         }
         else
