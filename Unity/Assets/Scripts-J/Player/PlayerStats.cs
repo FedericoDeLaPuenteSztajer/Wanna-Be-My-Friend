@@ -12,11 +12,11 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private int maxEnergy = 100;
     public int energy = 0; //When turn 0 or less goes home
 
-    //Mental Health
+    //Mental Health:
     [SerializeField] public int mentalHealth = 100;
 
     //Friends:
-    public Dictionary<string, int> friendsList; // Name/Friendship level (0-5)
+    public Dictionary<string, int> friendsList; // Name/Friendship level (0-5) 
 
     //Energy consumption:
     private const int TALK_TO_FRIEND = 1;
@@ -30,16 +30,22 @@ public class PlayerStats : MonoBehaviour
     private const int LOSE_ONE_FRIEND = -20;
     private const int LOSE_LAST_FRIEND = -65;
 
-    //Backpack
+    //Backpack:
     public List<string> backpack;
+
+    //Player skills:
+    private List<string> skillsList; //Doesn't works by now, only visual -!-
+    public string skill;
 
     void Start()
     {
+        //Initializing:
         energy = maxEnergy;
         friendsList = new Dictionary<string, int>();
         subjectsDictionary = new Dictionary<string, int>();
+        skillsList = new List<string>();
 
-        //Subjects
+        //Subjects:
         subjectsDictionary.Add("grammarClass", 10);
         subjectsDictionary.Add("grammarHomework", 5);
 
@@ -63,12 +69,30 @@ public class PlayerStats : MonoBehaviour
 
         subjectsDictionary.Add("gymSmallEffort", 5);
         subjectsDictionary.Add("gymBigEffort", 50); // maxEnergy+1 -!-
+
+        //Skills:
+        skillsList.Add("Amable y Simpático");
+        skillsList.Add("Sinceridad Bruta");
+        skillsList.Add("Mediador Neutro");
+        skillsList.Add("Amigo Empático");
+        skillsList.Add("Cuerpo Atlético");
+        skillsList.Add("Cerebro Matemático");
+        skillsList.Add("Fanático Total");
+        skillsList.Add("Jóven Enérgico");
+        skillsList.Add("Mente Optimista");
+        skillsList.Add("Corazón Aventurero");
+        skillsList.Add("Favorito del Profesor");
+        skillsList.Add("Aspecto Llamativo");
+        skillsList.Add("Mano Amiga");
+
     }
 
     void Update()
     {
         if (!TEMPORAL_STOP)
-        {energy -= 1;}
+        {
+            energy -= 1;
+        }
     }
 
     public void GoToSleep()
