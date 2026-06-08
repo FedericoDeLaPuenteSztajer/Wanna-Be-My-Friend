@@ -23,7 +23,7 @@ public class PlayerStats : MonoBehaviour
     private const int TALK_TO_OTHER = 5;
 
     private Dictionary<string, int> subjectsDictionary;
-    private const string HEALTHY_SUBJECT = "gymBigEffort";
+    private const string HEALTHY_SUBJECT = "gymBigEffort";  
 
     private const int GAIN_FIRST_FRIEND = 50;
     private const int GAIN_ONE_FRIEND = 10;
@@ -62,18 +62,20 @@ public class PlayerStats : MonoBehaviour
         subjectsDictionary.Add("chemestryHomework", 25);
 
         subjectsDictionary.Add("gymSmallEffort", 5);
-        subjectsDictionary.Add("gymBigEffort", 50); // maxEnergy+1 -!-
+        subjectsDictionary.Add("gymBigEffort", 50); // maxEnergy+1 
     }
 
     void Update()
     {
-        if (!TEMPORAL_STOP)
+        //-!-
+        if (!TEMPORAL_STOP) 
         {energy -= 1;}
     }
 
     public void GoToSleep()
     {
         energy = maxEnergy;
+        //-!-
         TEMPORAL_STOP = true;
     }
 
