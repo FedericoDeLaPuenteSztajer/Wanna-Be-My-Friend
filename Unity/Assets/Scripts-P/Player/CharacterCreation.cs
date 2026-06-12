@@ -46,10 +46,12 @@ public class CharacterCreation : MonoBehaviour
 
     }
 
+    /*
     void Update()
     {
         
     }
+    */
 
     public void OnFinish()  
     {

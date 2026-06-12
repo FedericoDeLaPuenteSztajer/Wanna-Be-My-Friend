@@ -73,14 +73,16 @@ public class PlayerStats : MonoBehaviour
 
     }
 
+    /*
     void Update()
     {
         //-!-
-        /*
+        
         if (!TEMPORAL_STOP) 
         {energy -= 1;}
-        */
+        
     }
+    */
 
     public void GoToSleep()
     {
