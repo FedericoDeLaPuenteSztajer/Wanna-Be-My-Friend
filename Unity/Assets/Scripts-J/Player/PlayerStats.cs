@@ -23,7 +23,7 @@ public class PlayerStats : MonoBehaviour
     private const int TALK_TO_OTHER = 5;
 
     private Dictionary<string, int> subjectsDictionary;
-    private const string HEALTHY_SUBJECT = "gymBigEffort";
+    private const string HEALTHY_SUBJECT = "gymBigEffort";  
 
     private const int GAIN_FIRST_FRIEND = 50;
     private const int GAIN_ONE_FRIEND = 10;
@@ -71,16 +71,16 @@ public class PlayerStats : MonoBehaviour
         subjectsDictionary.Add("gymBigEffort", 50); // maxEnergy+1 -!-
 
         //Skills:
-        skillsList.Add("Amable y Simpático");
+        skillsList.Add("Amable y Simpï¿½tico");
         skillsList.Add("Sinceridad Bruta");
         skillsList.Add("Mediador Neutro");
-        skillsList.Add("Amigo Empático");
-        skillsList.Add("Cuerpo Atlético");
-        skillsList.Add("Cerebro Matemático");
-        skillsList.Add("Fanático Total");
-        skillsList.Add("Jóven Enérgico");
+        skillsList.Add("Amigo Empï¿½tico");
+        skillsList.Add("Cuerpo Atlï¿½tico");
+        skillsList.Add("Cerebro Matemï¿½tico");
+        skillsList.Add("Fanï¿½tico Total");
+        skillsList.Add("Jï¿½ven Enï¿½rgico");
         skillsList.Add("Mente Optimista");
-        skillsList.Add("Corazón Aventurero");
+        skillsList.Add("Corazï¿½n Aventurero");
         skillsList.Add("Favorito del Profesor");
         skillsList.Add("Aspecto Llamativo");
         skillsList.Add("Mano Amiga");
@@ -89,16 +89,20 @@ public class PlayerStats : MonoBehaviour
 
     void Update()
     {
-        if (!TEMPORAL_STOP)
-        {
-            energy -= 1;
-        }
+        //-!-
+        /*
+        if (!TEMPORAL_STOP) 
+        {energy -= 1;}
+        */
     }
 
     public void GoToSleep()
     {
         energy = maxEnergy;
+        //-!-
+        /*
         TEMPORAL_STOP = true;
+        */
     }
 
     public void TalkWithNpc(string npcName)
