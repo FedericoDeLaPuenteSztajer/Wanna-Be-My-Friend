@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-    private bool TEMPORAL_STOP= false;
+    //private bool TEMPORAL_STOP= false; -!-
 
     //Energy:
     [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
@@ -34,8 +34,7 @@ public class PlayerStats : MonoBehaviour
     public List<string> backpack;
 
     //Player skills:
-    private List<string> skillsList; //Doesn't works by now, only visual -!-
-    public string skill;
+    public string skill; //Doesn't works by now, only visual -!-
 
     void Start()
     {
@@ -43,7 +42,6 @@ public class PlayerStats : MonoBehaviour
         energy = maxEnergy;
         friendsList = new Dictionary<string, int>();
         subjectsDictionary = new Dictionary<string, int>();
-        skillsList = new List<string>();
 
         //Subjects:
         subjectsDictionary.Add("grammarClass", 10);
@@ -69,21 +67,6 @@ public class PlayerStats : MonoBehaviour
 
         subjectsDictionary.Add("gymSmallEffort", 5);
         subjectsDictionary.Add("gymBigEffort", 50); // maxEnergy+1 -!-
-
-        //Skills:
-        skillsList.Add("Amable y Simp�tico");
-        skillsList.Add("Sinceridad Bruta");
-        skillsList.Add("Mediador Neutro");
-        skillsList.Add("Amigo Emp�tico");
-        skillsList.Add("Cuerpo Atl�tico");
-        skillsList.Add("Cerebro Matem�tico");
-        skillsList.Add("Fan�tico Total");
-        skillsList.Add("J�ven En�rgico");
-        skillsList.Add("Mente Optimista");
-        skillsList.Add("Coraz�n Aventurero");
-        skillsList.Add("Favorito del Profesor");
-        skillsList.Add("Aspecto Llamativo");
-        skillsList.Add("Mano Amiga");
 
     }
 
