@@ -1,13 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class CharacterCreation : MonoBehaviour
 {
     private int MAX_NAME_LETTERS = 20;
     private List<string> genresList;
-    private List<string> hairsList;
-    private List<string> skillList; //Doesn't works by now, only visual -!- 
+    private List<string> hairsList; //Could also be a Dictionary<name, asset>
+    private List<string> skillsList; //Doesn't works by now, only visual -!- 
 
     void Start()
     {
@@ -30,6 +31,19 @@ public class CharacterCreation : MonoBehaviour
         skillsList.Add("Favorito del Profesor");
         skillsList.Add("Aspecto Llamativo");
         skillsList.Add("Mano Amiga");
+
+        //Genres:
+        genresList.Add("Masculino");
+        genresList.Add("Femenino");
+        genresList.Add("Other");
+
+        //Hairs:
+        hairsList.Add("-1");
+        hairsList.Add("-1");
+        hairsList.Add("-3");
+        hairsList.Add("-4");
+        hairsList.Add("-5");
+
     }
 
     void Update()
@@ -37,15 +51,22 @@ public class CharacterCreation : MonoBehaviour
         
     }
 
-    public void OnFinish()
+    public void OnFinish()  
     {
+        bool able = false;
+
         //Harcoded
-        string name = "aaa";
-        string genreSelection = "aaa";
-        string hairSelection = "aaa";
-        string skillSelection = "aaa";
+        string name = "anne";
+        string genreSelection = "Femenino"; //Female 
+        string hairSelection = "Comun";
+        string skillSelection = "Amable y Simpatico";
 
+        if(name.Length <= MAX_NAME_LETTERS) { able = true; }
 
+        if (able)
+        {
+            //Create character --> Game manager
+        }
 
     }
 }

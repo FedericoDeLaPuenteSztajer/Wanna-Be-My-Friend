@@ -33,7 +33,10 @@ public class PlayerStats : MonoBehaviour
     //Backpack:
     public List<string> backpack;
 
-    //Player skills:
+    //Player personal data: 
+    public string name = "";
+    public string genre = "";
+    public string hair = "";
     public string skill; //Doesn't works by now, only visual -!-
 
     void Start()
