@@ -6,17 +6,27 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     
-    public bool isGameActive;
+    //public bool isGameActive; -!-
 
-    public static double seconds;
-    public static int minutes;
+    //public static double seconds;
+    //public static int minutes;
 
-    void Start()
+    private void Awake()
     {
-        seconds = 0;
-        minutes = 0;
+        //seconds = 0;
+        //minutes = 0;
+
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
-    
+
     /*
     void Update()
     {
@@ -31,17 +41,4 @@ public class GameManager : MonoBehaviour
         
     }
     */
-
-    private void Awake()
-    {
-        if (instance != null && instance != this)
-        {
-            Destroy(gameObject);
-        }
-        else
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject); // Evita que se destruya al cambiar de escena
-        }
-    }
 }
