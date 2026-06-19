@@ -2,23 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerStats : MonoBehaviour
+public class PlayerStatsModifier : MonoBehaviour
 {
     //private bool TEMPORAL_STOP= false; -!-
+    public GameManager gameManagerReference;
 
-    //Energy:
+    // Energy:
     [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
     [SerializeField] private const int TOTAL_MIN_ENERGY = 100;
-    [SerializeField] private int maxEnergy = 100;
-    public int energy = 0; //When turn 0 or less goes home
 
-    //Mental Health:
-    [SerializeField] public int mentalHealth = 100;
-
-    //Friends:
-    public Dictionary<string, int> friendsList; // Name/Friendship level (0-5) 
-
-    //Energy consumption:
+    // Energy consumption:
     private const int TALK_TO_FRIEND = 1;
     private const int TALK_TO_OTHER = 5;
 
@@ -30,23 +23,12 @@ public class PlayerStats : MonoBehaviour
     private const int LOSE_ONE_FRIEND = -20;
     private const int LOSE_LAST_FRIEND = -65;
 
-    //Backpack:
-    public List<string> backpack;
-
-    //Player personal data: 
-    public string name = "";
-    public string genre = "";
-    public string hair = "";
-    public string skill; //Doesn't works by now, only visual -!-
-
     void Start()
     {
-        //Initializing:
-        energy = maxEnergy;
-        friendsList = new Dictionary<string, int>();
+        // Initializing:
         subjectsDictionary = new Dictionary<string, int>();
 
-        //Subjects:
+        // Subjects:
         subjectsDictionary.Add("grammarClass", 10);
         subjectsDictionary.Add("grammarHomework", 5);
 
@@ -79,17 +61,17 @@ public class PlayerStats : MonoBehaviour
         //-!-
         
         if (!TEMPORAL_STOP) 
-        {energy -= 1;}
+        {gameManagerReference.energy -= 1;}
         
     }
     */
 
     public void GoToSleep()
     {
-        energy = maxEnergy;
-        //-!-
+        gameManagerReference.energy = gameManagerReference.maxEnergy;
+
         /*
-        TEMPORAL_STOP = true;
+        TEMPORAL_STOP = true; -!-
         */
     }
 
@@ -97,7 +79,7 @@ public class PlayerStats : MonoBehaviour
     {
         bool isFriend = false;
 
-        foreach (var (name, friendshipLevel) in friendsList)
+        foreach (var (name, friendshipLevel) in gameManagerReference.friendsList)
         {
             if (npcName == name)
             {
@@ -107,81 +89,79 @@ public class PlayerStats : MonoBehaviour
 
         if (isFriend)
         {
-            energy -= TALK_TO_FRIEND;
+            gameManagerReference.energy -= TALK_TO_FRIEND;
         }
         else
         {
-            energy -= TALK_TO_OTHER;
+            gameManagerReference.energy -= TALK_TO_OTHER;
         }
 
-        if (energy < 0)
+        if (gameManagerReference.energy < 0)
         {
-            energy = 0;
+            gameManagerReference.energy = 0;
         }
     }
 
     public void StudyOrClass(string name)
     {
-        energy -= subjectsDictionary[name];
+        gameManagerReference.energy -= subjectsDictionary[name];
         if (name == HEALTHY_SUBJECT)
         {
-            maxEnergy++;
+            gameManagerReference.maxEnergy++;
         }
 
-        if (energy < 0)
+        if (gameManagerReference.energy < 0)
         {
-            energy = 0;
+            gameManagerReference.energy = 0;
         }
     }
 
     public void GainFriend(string name)
     {
 
-        if (friendsList.Count <= 0)
+        if (gameManagerReference.friendsList.Count <= 0)
         {
-            maxEnergy += GAIN_FIRST_FRIEND;
+            gameManagerReference.maxEnergy += GAIN_FIRST_FRIEND;
         }
         else
         {
-            maxEnergy += GAIN_ONE_FRIEND;
+            gameManagerReference.maxEnergy += GAIN_ONE_FRIEND;
         }
 
-        if (maxEnergy > TOTAL_MAX_ENERGY)
+        if (gameManagerReference.maxEnergy > TOTAL_MAX_ENERGY)
         {
-            maxEnergy = TOTAL_MAX_ENERGY;
+            gameManagerReference.maxEnergy = TOTAL_MAX_ENERGY;
         }
 
-        friendsList.Add(name, 0);
+        gameManagerReference.friendsList.Add(name, 0);
     }
 
     public void LoseFriend(string name)
     {
-        if (friendsList.Count == 1)
+        if (gameManagerReference.friendsList.Count == 1)
         {
-            maxEnergy += LOSE_LAST_FRIEND;
+            gameManagerReference.maxEnergy += LOSE_LAST_FRIEND;
         }
         else
         {
-            maxEnergy += LOSE_ONE_FRIEND;
+            gameManagerReference.maxEnergy += LOSE_ONE_FRIEND;
         }
 
-        if (maxEnergy < TOTAL_MIN_ENERGY)
+        if (gameManagerReference.maxEnergy < TOTAL_MIN_ENERGY)
         {
-            maxEnergy = TOTAL_MIN_ENERGY;
+            gameManagerReference.maxEnergy = TOTAL_MIN_ENERGY;
         }
 
-        friendsList.Remove(name);
+        gameManagerReference.friendsList.Remove(name);
     }
 
     public void GainItem(string item)
     {
-        backpack.Add(item);
+        gameManagerReference.backpack.Add(item);
     }
 
     public void UseItem(string item)
     {
-
-
-        backpack.Remove(item);
+        gameManagerReference.backpack.Remove(item);
     }
 }

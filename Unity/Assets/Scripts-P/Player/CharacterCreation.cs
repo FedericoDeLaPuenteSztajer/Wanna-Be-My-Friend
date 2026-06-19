@@ -12,12 +12,12 @@ public class CharacterCreation : MonoBehaviour
 
     void Start()
     {
-        //Initializing:
+        // Initializing:
         skillsList = new List<string>();
         skillsList = new List<string>();
         skillsList = new List<string>();
 
-        //Skills:
+        // Skills:
         skillsList.Add("Amable y Simpatico");
         skillsList.Add("Sinceridad Bruta");
         skillsList.Add("Mediador Neutro");
@@ -32,12 +32,12 @@ public class CharacterCreation : MonoBehaviour
         skillsList.Add("Aspecto Llamativo");
         skillsList.Add("Mano Amiga");
 
-        //Genres:
+        // Genres:
         genresList.Add("Masculino");
         genresList.Add("Femenino");
         genresList.Add("Other");
 
-        //Hairs:
+        // Hairs:
         hairsList.Add("-1");
         hairsList.Add("-1");
         hairsList.Add("-3");
@@ -57,7 +57,7 @@ public class CharacterCreation : MonoBehaviour
     {
         bool able = false;
 
-        //Harcoded
+        // Harcoded
         string name = "anne";
         string genreSelection = "Femenino"; //Female 
         string hairSelection = "Comun";

@@ -6,7 +6,7 @@ using UnityEngine;
 public class PlayerInteract : MonoBehaviour
 {
     // Scripts
-    public PlayerStats playerStatsReference;
+    public PlayerStatsModifier playerStatsModifierReference;
 
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string interactiveTag = "Interactive";
@@ -34,12 +34,13 @@ public class PlayerInteract : MonoBehaviour
 
             GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
             Debug.Log("Interacting with " + interactiveObject);
+            Debug.Log("playerStatsModifierReference = " + playerStatsModifierReference);
 
             switch (interactiveObject.name)
             {
                 case BED:
                     {
-                        playerStatsReference.GoToSleep();
+                        playerStatsModifierReference.GoToSleep();
                         break;
                     }
             }
