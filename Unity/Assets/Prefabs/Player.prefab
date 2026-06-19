@@ -291,7 +291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbdcf110916837c49b7e7c9fd36b895f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameManagerReference: {fileID: 0}
+  gameManagerReference: {fileID: 3386172713746474781}
 --- !u!114 &5389727597204204067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,7 +318,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b834e1689b707047b826089ca78b569, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerStatsModifierReference: {fileID: 0}
+  playerStatsModifierReference: {fileID: 1844632464140248413}
 --- !u!114 &3386172713746474781
 MonoBehaviour:
   m_ObjectHideFlags: 0

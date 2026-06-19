@@ -23,7 +23,7 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
-        timer += 0.001;
+        timer += 0.005;
     }
 
     public void OnInteract()

@@ -454,7 +454,6 @@ GameObject:
   - component: {fileID: 546215746}
   - component: {fileID: 546215745}
   - component: {fileID: 546215744}
-  - component: {fileID: 546215747}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -536,18 +535,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &546215747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 546215743}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f1e4ced27f6c8749b9af44bf700f083, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &760556102
 GameObject:
   m_ObjectHideFlags: 0
@@ -725,7 +712,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e28cbdc20ff06048ac0001dfaea114c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isGameActive: 0
+  name: 
+  genre: 
+  hair: 
+  skill: 
+  energy: 0
+  maxEnergy: 100
+  mentalHealth: 100
+  backpack: []
 --- !u!1 &1307257129
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PlayerStatsModifier : MonoBehaviour
 {
-    //private bool TEMPORAL_STOP= false; -!-
+    private bool TEMPORAL_STOP= false; //-!-
     public GameManager gameManagerReference;
 
     // Energy:
@@ -55,24 +55,24 @@ public class PlayerStatsModifier : MonoBehaviour
 
     }
 
-    /*
+    
     void Update()
     {
         //-!-
         
         if (!TEMPORAL_STOP) 
-        {gameManagerReference.energy -= 1;}
-        
+        {gameManagerReference.energy -= 1; } //-!-
+
     }
-    */
+    
 
     public void GoToSleep()
     {
         gameManagerReference.energy = gameManagerReference.maxEnergy;
 
-        /*
-        TEMPORAL_STOP = true; -!-
-        */
+        
+        TEMPORAL_STOP = true; //-!-
+
     }
 
     public void TalkWithNpc(string npcName)
