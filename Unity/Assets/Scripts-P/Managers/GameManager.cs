@@ -12,10 +12,10 @@ public class GameManager : MonoBehaviour
     //public static int minutes;
 
     // Player personal data: 
-    public string name = "";
-    public string genre = "";
-    public string hair = "";
-    public string skill= ""; //Doesn't works by now, only visual -!-
+    public string name { get; private set; }
+    public string genre { get; private set; }
+    public string hair { get; private set; }
+    public string skill { get; private set; } //Doesn't works by now, only visual -!-
 
     // Energy:
     public int energy = 0; //When turn 0 or less goes home
@@ -64,4 +64,9 @@ public class GameManager : MonoBehaviour
         
     }
     */
+
+    public void GeneratePlayer(double xPos, double yPos)
+    {
+        
+    }
 }

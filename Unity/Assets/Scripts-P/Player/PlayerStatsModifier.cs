@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PlayerStatsModifier : MonoBehaviour
 {
-    private bool TEMPORAL_STOP= false; //-!-
+    //private bool TEMPORAL_STOP= false; //-!-
     public GameManager gameManagerReference;
 
     // Energy:
@@ -60,7 +60,7 @@ public class PlayerStatsModifier : MonoBehaviour
     {
         //-!-
         
-        if (!TEMPORAL_STOP) 
+        if (/*!TEMPORAL_STOP &&*/ gameManagerReference.energy>0) 
         {gameManagerReference.energy -= 1; } //-!-
 
     }
@@ -71,7 +71,7 @@ public class PlayerStatsModifier : MonoBehaviour
         gameManagerReference.energy = gameManagerReference.maxEnergy;
 
         
-        TEMPORAL_STOP = true; //-!-
+        //TEMPORAL_STOP = true; //-!-
 
     }
 
