@@ -7,6 +7,7 @@ public class PlayerInteract : MonoBehaviour
 {
     // Scripts
     public PlayerStatsModifier playerStatsModifierReference;
+    public GameManager gameManagerReference;
 
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string interactiveTag = "Interactive";
@@ -23,12 +24,15 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
-        timer += 0.005;
+        if (gameManagerReference.isLoading)
+        {
+            timer += 0.005;
+        }
     }
 
     public void OnInteract()
     {
-        if (nearInteractiveObjects.Count > 0 && timer >= timeToInteract)
+        if (gameManagerReference.isLoading && nearInteractiveObjects.Count > 0 && timer >= timeToInteract)
         {
             timer = 0;
 

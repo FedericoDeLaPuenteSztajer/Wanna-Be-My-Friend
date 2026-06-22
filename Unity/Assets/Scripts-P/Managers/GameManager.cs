@@ -4,37 +4,18 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public PlayerData playerDataReference;
     public static GameManager instance;
-    //public bool isGameActive; -!-
+    public bool isLoading;
 
     // Time Functionality:
     //public static double seconds;
     //public static int minutes;
 
-    // Player personal data: 
-    public string name { get; private set; }
-    public string genre { get; private set; }
-    public string hair { get; private set; }
-    public string skill { get; private set; } //Doesn't works by now, only visual -!-
-
-    // Energy:
-    public int energy = 0; //When turn 0 or less goes home
-    [SerializeField] public int maxEnergy = 100;
-
-
-    // Mental Health:
-    [SerializeField] public int mentalHealth = 100;
-
-    // Friends:
-    public Dictionary<string, int> friendsList; // Name/Friendship level (0-5)
-
-    // Backpack:
-    public List<string> backpack;
-
     private void Awake()
     {
         // Initializing:
-        energy = maxEnergy;
+        
         friendsList = new Dictionary<string, int>();
         //seconds = 0;
         //minutes = 0;
@@ -65,8 +46,8 @@ public class GameManager : MonoBehaviour
     }
     */
 
-    public void GeneratePlayer(double xPos, double yPos)
+    /*public void GeneratePlayer(double xPos, double yPos)
     {
         
-    }
+    }*/
 }
