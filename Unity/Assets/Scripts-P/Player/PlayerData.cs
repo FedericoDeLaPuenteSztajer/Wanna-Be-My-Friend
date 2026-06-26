@@ -14,7 +14,6 @@ public class PlayerData
     public int energy = 0; //When turn 0 or less goes home
     [SerializeField] public int maxEnergy = 100;
 
-
     // Mental Health:
     [SerializeField] public int mentalHealth = 100;
 
@@ -23,6 +22,12 @@ public class PlayerData
 
     // Backpack:
     public List<string> backpack;
+
+    public PlayerData()
+    {
+        friendsList = new Dictionary<string, int>();
+        backpack = new List<string>();
+    }
 
     public void GenerateIdentity(string name, string genre, string hair, string skill)
     {

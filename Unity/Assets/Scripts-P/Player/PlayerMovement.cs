@@ -24,14 +24,14 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (gameManagerReference.isLoading) { 
+        if (!gameManagerReference.isLoading) {
             rb.velocity = moveInput * actualSpeed;
         }
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (gameManagerReference.isLoading)
+        if (!gameManagerReference.isLoading)
         {
             moveInput = context.ReadValue<Vector2>();
         }

@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    // Script references:
     public PlayerData playerDataReference;
     public static GameManager instance;
-    public bool isLoading;
+    public bool isLoading=true;
 
     // Time Functionality:
     //public static double seconds;
@@ -15,8 +16,8 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         // Initializing:
-        
-        friendsList = new Dictionary<string, int>();
+        playerDataReference = new PlayerData();
+
         //seconds = 0;
         //minutes = 0;
 
@@ -34,20 +35,22 @@ public class GameManager : MonoBehaviour
     /*
     void Update()
     {
-        
-        seconds+ = Time.deltaTime;
+     
+        if(!isLoading){
+            seconds+ = Time.deltaTime;
 
-        if (seconds => 60)
-        {
-            minutes++;
-            seconds = 0;
+            if (seconds => 60)
+            {
+                minutes++;
+                seconds = 0;
+            }
         }
         
     }
     */
 
-    /*public void GeneratePlayer(double xPos, double yPos)
+    public void ChangeScene(double xPlayerPos, double yPlayerPos)
     {
-        
-    }*/
+        //
+    }
 }

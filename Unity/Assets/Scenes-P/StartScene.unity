@@ -712,14 +712,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e28cbdc20ff06048ac0001dfaea114c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  name: 
-  genre: 
-  hair: 
-  skill: 
-  energy: 0
-  maxEnergy: 100
-  mentalHealth: 100
-  backpack: []
+  isLoading: 0
 --- !u!1 &1307257129
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,12 +6,12 @@ using UnityEngine;
 public class PlayerInteract : MonoBehaviour
 {
     // Scripts
-    public PlayerStatsModifier playerStatsModifierReference;
+    public PlayerModifier playerModifierReference;
     public GameManager gameManagerReference;
 
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string interactiveTag = "Interactive";
-    private const double timeToInteract = 1;
+    [SerializeField] private const double timeToInteract = 1;
     private double timer;
 
     // Interactable Object Strings
@@ -24,7 +24,7 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
-        if (gameManagerReference.isLoading)
+        if (!gameManagerReference.isLoading)
         {
             timer += 0.005;
         }
@@ -32,19 +32,18 @@ public class PlayerInteract : MonoBehaviour
 
     public void OnInteract()
     {
-        if (gameManagerReference.isLoading && nearInteractiveObjects.Count > 0 && timer >= timeToInteract)
+        if (!gameManagerReference.isLoading && nearInteractiveObjects.Count > 0 && timer >= timeToInteract)
         {
             timer = 0;
 
             GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
             Debug.Log("Interacting with " + interactiveObject);
-            Debug.Log("playerStatsModifierReference = " + playerStatsModifierReference);
 
             switch (interactiveObject.name)
             {
                 case BED:
                     {
-                        playerStatsModifierReference.GoToSleep();
+                        playerModifierReference.GoToSleep();
                         break;
                     }
             }

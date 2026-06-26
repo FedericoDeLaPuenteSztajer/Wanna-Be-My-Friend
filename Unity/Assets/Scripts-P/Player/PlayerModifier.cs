@@ -4,24 +4,24 @@ using UnityEngine;
 
 public class PlayerModifier : MonoBehaviour
 {
-    //private bool TEMPORAL_STOP= false; //-!-
-    public GameManager gameManagerReference.playerDataReference;
+    // Script references:
+    public GameManager gameManagerReference;
 
     // Energy:
     [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
     [SerializeField] private const int TOTAL_MIN_ENERGY = 100;
 
     // Energy consumption:
-    private const int TALK_TO_FRIEND = 1;
-    private const int TALK_TO_OTHER = 5;
+    [SerializeField] private const int TALK_TO_FRIEND = 1;
+    [SerializeField] private const int TALK_TO_OTHER = 5;
 
     private Dictionary<string, int> subjectsDictionary;
-    private const string HEALTHY_SUBJECT = "gymBigEffort";  
+    [SerializeField] private const string HEALTHY_SUBJECT = "gymBigEffort";
 
-    private const int GAIN_FIRST_FRIEND = 50;
-    private const int GAIN_ONE_FRIEND = 10;
-    private const int LOSE_ONE_FRIEND = -20;
-    private const int LOSE_LAST_FRIEND = -65;
+    [SerializeField] private const int GAIN_FIRST_FRIEND = 50;
+    [SerializeField] private const int GAIN_ONE_FRIEND = 10;
+    [SerializeField] private const int LOSE_ONE_FRIEND = -20;
+    [SerializeField] private const int LOSE_LAST_FRIEND = -65;
 
     void Start()
     {
@@ -56,9 +56,9 @@ public class PlayerModifier : MonoBehaviour
     }
 
     
-    void Update()
+    void Update() // -!-
     {
-        // -!-
+        
         
         if (gameManagerReference.playerDataReference.energy>0) 
         {gameManagerReference.playerDataReference.energy -= 1; } // -!-
