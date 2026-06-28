@@ -8,11 +8,12 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     public PlayerData pd;
 
+    //Obejct references:
+    [SerializeField] private GameObject playerPrefab;
+    public GameObject Player = null;
+
     // Game state:
     public bool isLoading = true;
-
-    //Obejct references:
-    private GameObject playerReference;
 
     // Time Functionality:
     //public static double seconds;
@@ -56,9 +57,8 @@ public class GameManager : MonoBehaviour
 
     public void SetPlayer()
     {
-
-        //
-
+        Player = Instantiate(playerPrefab, new Vector3(0, 0, 0), Quaternion.identity);
+        // Add visuals and data
     }
 
     public void KillPlayer()
@@ -66,8 +66,8 @@ public class GameManager : MonoBehaviour
         //
     }
 
-    public void ChangeScene(double xPlayerPos, double yPlayerPos)
+    public void ChangeScene(double xPlayerPos, double yPlayerPos/*, Scene scene*/)
     {
-        playerReference
+        //
     }
 }

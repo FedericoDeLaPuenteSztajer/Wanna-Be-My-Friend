@@ -8,6 +8,9 @@ public class CharacterCreation : MonoBehaviour
     // Script references:
     public GameManager gm;
 
+    // Object references:
+    // First game scene -!-
+
     // Personal data constants:
     [SerializeField] private const int MAX_NAME_LETTERS = 20;
     private List<string> genresList;
@@ -78,6 +81,7 @@ public class CharacterCreation : MonoBehaviour
         {
             gm.pd.GenerateIdentity(name, genreSelection, hairSelection, hairColorPick, skinColorPick, skillSelection);
             gm.SetPlayer();
+            gm.ChangeScene(0, 0);
         }
 
     }
