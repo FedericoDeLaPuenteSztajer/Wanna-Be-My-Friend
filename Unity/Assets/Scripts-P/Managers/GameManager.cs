@@ -5,9 +5,14 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     // Script references:
-    public PlayerData playerDataReference;
     public static GameManager instance;
-    public bool isLoading=true;
+    public PlayerData pd;
+
+    // Game state:
+    public bool isLoading = true;
+
+    //Obejct references:
+    private GameObject playerReference;
 
     // Time Functionality:
     //public static double seconds;
@@ -16,7 +21,7 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         // Initializing:
-        playerDataReference = new PlayerData();
+        pd = new PlayerData();
 
         //seconds = 0;
         //minutes = 0;
@@ -49,8 +54,20 @@ public class GameManager : MonoBehaviour
     }
     */
 
-    public void ChangeScene(double xPlayerPos, double yPlayerPos)
+    public void SetPlayer()
+    {
+
+        //
+
+    }
+
+    public void KillPlayer()
     {
         //
+    }
+
+    public void ChangeScene(double xPlayerPos, double yPlayerPos)
+    {
+        playerReference
     }
 }

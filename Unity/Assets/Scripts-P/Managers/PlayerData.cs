@@ -8,6 +8,8 @@ public class PlayerData
     public string name;
     public string genre;
     public string hair;
+    public string hairColor;
+    public string skinColor;
     public string skill; //Doesn't works by now, only visual -!-
 
     // Energy:
@@ -29,11 +31,13 @@ public class PlayerData
         backpack = new List<string>();
     }
 
-    public void GenerateIdentity(string name, string genre, string hair, string skill)
+    public void GenerateIdentity(string name, string genre, string hair, string hairColor, string skinColor, string skill)
     {
         this.name = name;
         this.genre = genre;
         this.hair = hair;
+        this.hairColor = hairColor;
+        this.skinColor = skinColor;
         this.skill = skill;
     }
 }

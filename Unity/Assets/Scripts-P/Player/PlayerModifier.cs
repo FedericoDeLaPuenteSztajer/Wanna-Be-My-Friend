@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerModifier : MonoBehaviour
 {
     // Script references:
-    public GameManager gameManagerReference;
+    public GameManager gm;
 
     // Energy:
     [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
@@ -60,22 +60,22 @@ public class PlayerModifier : MonoBehaviour
     {
         
         
-        if (gameManagerReference.playerDataReference.energy>0) 
-        {gameManagerReference.playerDataReference.energy -= 1; } // -!-
+        if (gm.pd.energy>0) 
+        {gm.pd.energy -= 1; } // -!-
 
     }
     
 
     public void GoToSleep()
     {
-        gameManagerReference.playerDataReference.energy = gameManagerReference.playerDataReference.maxEnergy;
+        gm.pd.energy = gm.pd.maxEnergy;
     }
 
     public void TalkWithNpc(string npcName)
     {
         bool isFriend = false;
 
-        foreach (var (name, friendshipLevel) in gameManagerReference.playerDataReference.friendsList)
+        foreach (var (name, friendshipLevel) in gm.pd.friendsList)
         {
             if (npcName == name)
             {
@@ -85,79 +85,79 @@ public class PlayerModifier : MonoBehaviour
 
         if (isFriend)
         {
-            gameManagerReference.playerDataReference.energy -= TALK_TO_FRIEND;
+            gm.pd.energy -= TALK_TO_FRIEND;
         }
         else
         {
-            gameManagerReference.playerDataReference.energy -= TALK_TO_OTHER;
+            gm.pd.energy -= TALK_TO_OTHER;
         }
 
-        if (gameManagerReference.playerDataReference.energy < 0)
+        if (gm.pd.energy < 0)
         {
-            gameManagerReference.playerDataReference.energy = 0;
+            gm.pd.energy = 0;
         }
     }
 
     public void StudyOrClass(string name)
     {
-        gameManagerReference.playerDataReference.energy -= subjectsDictionary[name];
+        gm.pd.energy -= subjectsDictionary[name];
         if (name == HEALTHY_SUBJECT)
         {
-            gameManagerReference.playerDataReference.maxEnergy++;
+            gm.pd.maxEnergy++;
         }
 
-        if (gameManagerReference.playerDataReference.energy < 0)
+        if (gm.pd.energy < 0)
         {
-            gameManagerReference.playerDataReference.energy = 0;
+            gm.pd.energy = 0;
         }
     }
 
     public void GainFriend(string name)
     {
 
-        if (gameManagerReference.playerDataReference.friendsList.Count <= 0)
+        if (gm.pd.friendsList.Count <= 0)
         {
-            gameManagerReference.playerDataReference.maxEnergy += GAIN_FIRST_FRIEND;
+            gm.pd.maxEnergy += GAIN_FIRST_FRIEND;
         }
         else
         {
-            gameManagerReference.playerDataReference.maxEnergy += GAIN_ONE_FRIEND;
+            gm.pd.maxEnergy += GAIN_ONE_FRIEND;
         }
 
-        if (gameManagerReference.playerDataReference.maxEnergy > TOTAL_MAX_ENERGY)
+        if (gm.pd.maxEnergy > TOTAL_MAX_ENERGY)
         {
-            gameManagerReference.playerDataReference.maxEnergy = TOTAL_MAX_ENERGY;
+            gm.pd.maxEnergy = TOTAL_MAX_ENERGY;
         }
 
-        gameManagerReference.playerDataReference.friendsList.Add(name, 0);
+        gm.pd.friendsList.Add(name, 0);
     }
 
     public void LoseFriend(string name)
     {
-        if (gameManagerReference.playerDataReference.friendsList.Count == 1)
+        if (gm.pd.friendsList.Count == 1)
         {
-            gameManagerReference.playerDataReference.maxEnergy += LOSE_LAST_FRIEND;
+            gm.pd.maxEnergy += LOSE_LAST_FRIEND;
         }
         else
         {
-            gameManagerReference.playerDataReference.maxEnergy += LOSE_ONE_FRIEND;
+            gm.pd.maxEnergy += LOSE_ONE_FRIEND;
         }
 
-        if (gameManagerReference.playerDataReference.maxEnergy < TOTAL_MIN_ENERGY)
+        if (gm.pd.maxEnergy < TOTAL_MIN_ENERGY)
         {
-            gameManagerReference.playerDataReference.maxEnergy = TOTAL_MIN_ENERGY;
+            gm.pd.maxEnergy = TOTAL_MIN_ENERGY;
         }
 
-        gameManagerReference.playerDataReference.friendsList.Remove(name);
+        gm.pd.friendsList.Remove(name);
     }
 
     public void GainItem(string item)
     {
-        gameManagerReference.playerDataReference.backpack.Add(item);
+        gm.pd.backpack.Add(item);
     }
 
     public void UseItem(string item)
     {
-        gameManagerReference.playerDataReference.backpack.Remove(item);
+        gm.pd.backpack.Remove(item);
     }
 }

@@ -5,10 +5,14 @@ using UnityEngine;
 
 public class CharacterCreation : MonoBehaviour
 {
-    private int MAX_NAME_LETTERS = 20;
+    // Script references:
+    public GameManager gm;
+
+    // Personal data constants:
+    [SerializeField] private const int MAX_NAME_LETTERS = 20;
     private List<string> genresList;
     private List<string> hairsList; //Could also be a Dictionary<name, asset>
-    private List<string> skillsList; //Doesn't works by now, only visual -!- 
+    private List<string> skillsList; //Only visual by now -!- 
 
     void Start()
     {
@@ -61,13 +65,19 @@ public class CharacterCreation : MonoBehaviour
         string name = "anne";
         string genreSelection = "Femenino"; //Female 
         string hairSelection = "Comun";
+        string hairColorPick = "#FFFFFF";
+        string skinColorPick = "#FFFFFF";
         string skillSelection = "Amable y Simpatico";
 
-        if(name.Length <= MAX_NAME_LETTERS) { able = true; }
+        if(name.Length <= MAX_NAME_LETTERS)
+        { 
+            able = true; 
+        }
 
         if (able)
         {
-            //Create character --> Game manager
+            gm.pd.GenerateIdentity(name, genreSelection, hairSelection, hairColorPick, skinColorPick, skillSelection);
+            gm.SetPlayer();
         }
 
     }
