@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
     public PlayerData pd;
 
     //Obejct references:
-    [SerializeField] private GameObject playerPrefab;
+    [SerializeField] public GameObject playerPrefab;
     public GameObject Player = null;
 
     // Game state:
@@ -57,17 +57,20 @@ public class GameManager : MonoBehaviour
 
     public void SetPlayer()
     {
+        Debug.Log("Second " + playerPrefab);
         Player = Instantiate(playerPrefab, new Vector3(0, 0, 0), Quaternion.identity);
+        DontDestroyOnLoad(Player);
         // Add visuals and data
     }
 
     public void KillPlayer()
     {
-        //
+        Debug.Log("First" +playerPrefab);
     }
 
     public void ChangeScene(double xPlayerPos, double yPlayerPos/*, Scene scene*/)
     {
+        isLoading = true;
         //
     }
 }
