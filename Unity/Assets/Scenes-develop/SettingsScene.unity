@@ -342,7 +342,7 @@ MonoBehaviour:
   m_Direction: 0
   m_MinValue: 0
   m_MaxValue: 10
-  m_WholeNumbers: 0
+  m_WholeNumbers: 1
   m_Value: 4
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1537,8 +1537,8 @@ MonoBehaviour:
     m_NormalColor: {r: 0.12942855, g: 0.25346422, b: 0.45299998, a: 1}
     m_HighlightedColor: {r: 0.18857142, g: 0.36816326, b: 0.66, a: 1}
     m_PressedColor: {r: 0.1882353, g: 0.36862746, b: 0.65882355, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_SelectedColor: {r: 0.26099145, g: 0.35413265, b: 0.6509434, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.15
   m_SpriteState:
@@ -2072,8 +2072,8 @@ MonoBehaviour:
     m_NormalColor: {r: 0.12942855, g: 0.25346422, b: 0.45299998, a: 1}
     m_HighlightedColor: {r: 0.18857142, g: 0.36816326, b: 0.66, a: 1}
     m_PressedColor: {r: 0.1882353, g: 0.36862746, b: 0.65882355, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_SelectedColor: {r: 0.26099145, g: 0.35413265, b: 0.6509434, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.15
   m_SpriteState:
@@ -3084,8 +3084,8 @@ MonoBehaviour:
     m_NormalColor: {r: 0.12942855, g: 0.25346422, b: 0.45299998, a: 1}
     m_HighlightedColor: {r: 0.18857142, g: 0.36816326, b: 0.66, a: 1}
     m_PressedColor: {r: 0.1882353, g: 0.36862746, b: 0.65882355, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_SelectedColor: {r: 0.26099145, g: 0.35413265, b: 0.6509434, a: 1}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.15
   m_SpriteState:
