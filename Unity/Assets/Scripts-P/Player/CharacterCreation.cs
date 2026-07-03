@@ -20,8 +20,8 @@ public class CharacterCreation : MonoBehaviour
     void Start()
     {
         // Initializing:
-        skillsList = new List<string>();
-        skillsList = new List<string>();
+        genresList = new List<string>();
+        hairsList = new List<string>();
         skillsList = new List<string>();
 
         // Skills:
@@ -60,7 +60,7 @@ public class CharacterCreation : MonoBehaviour
     }
     */
 
-    public void OnFinish()  
+    public void OnFinish(string GameplaySimulation)  
     {
         bool able = false;
 
@@ -81,7 +81,7 @@ public class CharacterCreation : MonoBehaviour
         {
             gm.pd.GenerateIdentity(name, genreSelection, hairSelection, hairColorPick, skinColorPick, skillSelection);
             gm.SetPlayer();
-            gm.ChangeScene(0, 0);
+            gm.ChangeScene(-5.85, -0.1, GameplaySimulation); // Harcoded position
         }
 
     }

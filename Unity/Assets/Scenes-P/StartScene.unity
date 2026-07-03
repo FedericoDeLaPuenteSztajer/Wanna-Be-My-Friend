@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 143844667}
   - component: {fileID: 143844666}
   - component: {fileID: 143844669}
+  - component: {fileID: 143844670}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -240,7 +241,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 121383638750a114ea3cc28470846a0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gm: {fileID: 1142960888}
+  CC: {fileID: 0}
   GameplaySimulation: GameplaySimulation
+--- !u!114 &143844670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143844664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52b1a058bc6edcf4fba3adfca3496f35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 1142960888}
 --- !u!1 &247111041
 GameObject:
   m_ObjectHideFlags: 0
@@ -712,6 +728,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e28cbdc20ff06048ac0001dfaea114c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerPrefab: {fileID: 5469339696641202549, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+  Player: {fileID: 0}
   isLoading: 0
 --- !u!1 &1307257129
 GameObject:

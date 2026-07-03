@@ -57,12 +57,9 @@ public class PlayerModifier : MonoBehaviour
 
     
     void Update() // -!-
-    {
-        
-        
+    {        
         if (gm.pd.energy>0) 
         {gm.pd.energy -= 1; } // -!-
-
     }
     
 

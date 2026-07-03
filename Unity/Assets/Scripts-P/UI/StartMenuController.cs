@@ -8,17 +8,21 @@ using UnityEngine.SceneManagement;
 
 public class StartMenuController : MonoBehaviour
 {
-    //public GameManager gm;
+    public GameManager gm;
+    public CharacterCreation CC;
 
-    [SerializeField] private string GameplaySimulation = "GameplaySimulation";
+    [SerializeField] private string GameplaySimulation = "GameplaySimulation"; //First gamplay scene
+
+    private void Awake()
+    {
+        CC = GetComponent<CharacterCreation>();
+    }
 
     public void OnStartClick()
     {
-        GameManager.instance.KillPlayer();
+        //SceneManager.LoadScene(GameplaySimulation);
 
-        SceneManager.LoadScene(GameplaySimulation);
-        GameManager.instance.SetPlayer();
-        //gm.SetPlayer();
+        CC.OnFinish(GameplaySimulation);
     }
 
     public void OnExitClick()
