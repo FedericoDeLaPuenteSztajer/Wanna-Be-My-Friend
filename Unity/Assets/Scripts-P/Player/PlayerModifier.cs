@@ -56,11 +56,11 @@ public class PlayerModifier : MonoBehaviour
     }
 
     
-    void Update() // -!-
+    /*void Update() // -!-
     {        
-        if (gm.pd.energy>0) 
+        if (gm.pd.energy>0)
         {gm.pd.energy -= 1; } // -!-
-    }
+    }*/
     
 
     public void GoToSleep()

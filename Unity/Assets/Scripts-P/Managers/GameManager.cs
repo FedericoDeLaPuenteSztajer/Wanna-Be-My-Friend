@@ -11,8 +11,8 @@ public class GameManager : MonoBehaviour
     public PlayerData pd;
 
     //Obejct references:
-    [SerializeField] public GameObject playerPrefab;
-    public GameObject Player = null;
+    //[SerializeField] public GameObject playerPrefab;
+    public GameObject Player;
 
     // Game State:
     public bool isLoading = true;
@@ -38,6 +38,10 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        //Player = Instantiate(playerPrefab, new Vector3(1, 1, 0), Quaternion.identity);
+        DesactivatePlayer();
+        DontDestroyOnLoad(Player);
     }
 
     /*
@@ -57,19 +61,21 @@ public class GameManager : MonoBehaviour
     }
     */
 
-    public void SetPlayer()
+    public void ActivatePlayer()
     {
-        Player = Instantiate(playerPrefab, new Vector3(0, 0, 0), Quaternion.identity);
-        DontDestroyOnLoad(Player);
-
-        // Add visuals and data -!-
-
-        Debug.Log("New " + Player + " from " + playerPrefab);
+        Player.SetActive(true);
+        Debug.Log("Activated " + Player);
     }
 
-    public void KillPlayer()
+    public void DesactivatePlayer()
     {
-        Debug.Log("Killed: " + Player);
+        if (Player) {
+            Player.SetActive(false);
+            Debug.Log("Desactivated: " + Player);
+        } else
+        {
+            Debug.Log("Desactivated " + Player);
+        }
     }
 
     public void ChangeScene(double xPlayerPos, double yPlayerPos, string scene)

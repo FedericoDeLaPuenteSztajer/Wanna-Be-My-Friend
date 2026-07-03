@@ -79,8 +79,9 @@ public class CharacterCreation : MonoBehaviour
 
         if (able)
         {
+            gm.DesactivatePlayer();
             gm.pd.GenerateIdentity(name, genreSelection, hairSelection, hairColorPick, skinColorPick, skillSelection);
-            gm.SetPlayer();
+            gm.ActivatePlayer();
             gm.ChangeScene(-5.85, -0.1, GameplaySimulation); // Harcoded position
         }
 

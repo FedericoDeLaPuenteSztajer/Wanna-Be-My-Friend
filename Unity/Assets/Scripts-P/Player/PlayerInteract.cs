@@ -10,8 +10,8 @@ public class PlayerInteract : MonoBehaviour
     public GameManager gm;
 
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
-    [SerializeField] private const string interactiveTag = "Interactive";
-    [SerializeField] private const double timeToInteract = 1;
+    [SerializeField] private const string INTERACTIVE_TAG = "Interactive";
+    [SerializeField] private const double TIME_TO_INTERACT = 1;
     private double timer;
 
     // Interactable Object Strings
@@ -24,7 +24,7 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
-        if (!gm.isLoading)
+        if (!gm.isLoading && timer <= TIME_TO_INTERACT)
         {
             timer += 0.005;
         }
@@ -32,7 +32,7 @@ public class PlayerInteract : MonoBehaviour
 
     public void OnInteract()
     {
-        if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= timeToInteract)
+        if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
             timer = 0;
 
@@ -54,7 +54,7 @@ public class PlayerInteract : MonoBehaviour
     {
         try
         {
-            if (collision.gameObject.CompareTag(interactiveTag) && !nearInteractiveObjects.Contains(collision.gameObject))
+            if (collision.gameObject.CompareTag(INTERACTIVE_TAG) && !nearInteractiveObjects.Contains(collision.gameObject))
             {
                 nearInteractiveObjects.Add(collision.gameObject);
                 Debug.Log("Added " + collision.gameObject.name + " to nearInteractiveObjects");
@@ -70,7 +70,7 @@ public class PlayerInteract : MonoBehaviour
     {
         try
         {
-            if (collision.gameObject.CompareTag(interactiveTag))
+            if (collision.gameObject.CompareTag(INTERACTIVE_TAG))
             {
                 nearInteractiveObjects.Remove(collision.gameObject);
                 Debug.Log("Revomed " + collision.gameObject.name + " from nearInteractiveObjects");
