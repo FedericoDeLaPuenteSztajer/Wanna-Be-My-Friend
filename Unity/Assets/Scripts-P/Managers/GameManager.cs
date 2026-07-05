@@ -10,9 +10,9 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     public PlayerData pd;
 
-    //Obejct references:
+    // Obejct references:
     //[SerializeField] public GameObject playerPrefab;
-    public GameObject Player;
+    [SerializeField] public GameObject Player;
 
     // Game State:
     public bool isLoading = true;
@@ -29,16 +29,11 @@ public class GameManager : MonoBehaviour
         //seconds = 0;
         //minutes = 0;
 
-        if (instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
 
+        // GameManager Instance:
+        DontDestroyOnLoad(gameObject);
+
+        // Player Instance:
         //Player = Instantiate(playerPrefab, new Vector3(1, 1, 0), Quaternion.identity);
         DesactivatePlayer();
         DontDestroyOnLoad(Player);
@@ -81,9 +76,11 @@ public class GameManager : MonoBehaviour
     public void ChangeScene(double xPlayerPos, double yPlayerPos, string scene)
     {
         isLoading = true;
-
+        DesactivatePlayer();
+        //
         SceneManager.LoadScene(scene);
-
+        //
+        ActivatePlayer();
         isLoading = false;
 
         Debug.Log("Scene " + scene + " loaded");
