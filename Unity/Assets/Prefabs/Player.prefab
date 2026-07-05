@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 1844632464140248413}
   - component: {fileID: 5389727597204204067}
   - component: {fileID: 3400778259243858957}
+  - component: {fileID: 3386172713746474781}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -290,10 +291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbdcf110916837c49b7e7c9fd36b895f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxEnergy: 100
-  energy: 0
-  mentalHealth: 100
-  FriendsList: []
+  gameManagerReference: {fileID: 3386172713746474781}
 --- !u!114 &5389727597204204067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320,4 +318,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b834e1689b707047b826089ca78b569, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactiveTag: Interactive
+  playerStatsModifierReference: {fileID: 1844632464140248413}
+--- !u!114 &3386172713746474781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5469339696641202549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e28cbdc20ff06048ac0001dfaea114c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  name: 
+  genre: 
+  hair: 
+  skill: 
+  energy: 0
+  maxEnergy: 100
+  mentalHealth: 100
+  backpack: []

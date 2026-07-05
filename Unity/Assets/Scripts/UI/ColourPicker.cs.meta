@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Unity/Assets/Scripts/UI/ColourPicker.cs.meta
 guid: 36bcd0515dfb86742ab53873c38206eb
+========
+guid: 52b1a058bc6edcf4fba3adfca3496f35
+>>>>>>>> player:Unity/Assets/Scripts/Player/CharacterCreation.cs.meta
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2

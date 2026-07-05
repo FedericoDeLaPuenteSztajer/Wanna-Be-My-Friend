@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Unity/Assets/Scripts/UI/ColourPicker.cs.meta
+guid: 221eb8430f414f0479a7041132089fdf
+========
+guid: 52b1a058bc6edcf4fba3adfca3496f35
+>>>>>>>> player:Unity/Assets/Scripts/Player/CharacterCreation.cs.meta
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

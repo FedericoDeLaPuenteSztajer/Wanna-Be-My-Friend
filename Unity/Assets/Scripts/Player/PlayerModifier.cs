@@ -1,0 +1,159 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerModifier : MonoBehaviour
+{
+    // Script references:
+    public GameManager gm;
+
+    // Energy:
+    [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
+    [SerializeField] private const int TOTAL_MIN_ENERGY = 100;
+
+    // Energy consumption:
+    [SerializeField] private const int TALK_TO_FRIEND = 1;
+    [SerializeField] private const int TALK_TO_OTHER = 5;
+
+    private Dictionary<string, int> subjectsDictionary;
+    [SerializeField] private const string HEALTHY_SUBJECT = "gymBigEffort";
+
+    [SerializeField] private const int GAIN_FIRST_FRIEND = 50;
+    [SerializeField] private const int GAIN_ONE_FRIEND = 10;
+    [SerializeField] private const int LOSE_ONE_FRIEND = -20;
+    [SerializeField] private const int LOSE_LAST_FRIEND = -65;
+
+    void Start()
+    {
+        // Initializing:
+        subjectsDictionary = new Dictionary<string, int>
+        {
+            { "grammarClass", 10 },
+            { "grammarHomework", 5 },
+
+            { "englishClass", 10 },
+            { "englishHomework", 5 },
+
+            { "historyClass", 10 },
+            { "historyHomework", 5 },
+
+            { "geographyClass", 10 },
+            { "geographyHomework", 5 },
+
+            { "mathClass", 25 },
+            { "mathHomework", 35 },
+
+            { "biologyClass", 25 },
+            { "biologyHomework", 15 },
+
+            { "chemestryClass", 25 },
+            { "chemestryHomework", 25 },
+
+            { "gymSmallEffort", 5 },
+            { "gymBigEffort", 50 } // maxEnergy+1 -!-
+        };
+    }
+
+    
+    /*void Update() // -!-
+    {        
+        if (gm.pd.energy>0)
+        {gm.pd.energy -= 1; } // -!-
+    }*/
+    
+
+    public void GoToSleep()
+    {
+        gm.pd.energy = gm.pd.maxEnergy;
+    }
+
+    public void TalkWithNpc(string npcName)
+    {
+        bool isFriend = false;
+
+        foreach (var (name, friendshipLevel) in gm.pd.friendsList)
+        {
+            if (npcName == name)
+            {
+                isFriend = true;
+            }
+        }
+
+        if (isFriend)
+        {
+            gm.pd.energy -= TALK_TO_FRIEND;
+        }
+        else
+        {
+            gm.pd.energy -= TALK_TO_OTHER;
+        }
+
+        if (gm.pd.energy < 0)
+        {
+            gm.pd.energy = 0;
+        }
+    }
+
+    public void StudyOrClass(string name)
+    {
+        gm.pd.energy -= subjectsDictionary[name];
+        if (name == HEALTHY_SUBJECT)
+        {
+            gm.pd.maxEnergy++;
+        }
+
+        if (gm.pd.energy < 0)
+        {
+            gm.pd.energy = 0;
+        }
+    }
+
+    public void GainFriend(string name)
+    {
+
+        if (gm.pd.friendsList.Count <= 0)
+        {
+            gm.pd.maxEnergy += GAIN_FIRST_FRIEND;
+        }
+        else
+        {
+            gm.pd.maxEnergy += GAIN_ONE_FRIEND;
+        }
+
+        if (gm.pd.maxEnergy > TOTAL_MAX_ENERGY)
+        {
+            gm.pd.maxEnergy = TOTAL_MAX_ENERGY;
+        }
+
+        gm.pd.friendsList.Add(name, 0);
+    }
+
+    public void LoseFriend(string name)
+    {
+        if (gm.pd.friendsList.Count == 1)
+        {
+            gm.pd.maxEnergy += LOSE_LAST_FRIEND;
+        }
+        else
+        {
+            gm.pd.maxEnergy += LOSE_ONE_FRIEND;
+        }
+
+        if (gm.pd.maxEnergy < TOTAL_MIN_ENERGY)
+        {
+            gm.pd.maxEnergy = TOTAL_MIN_ENERGY;
+        }
+
+        gm.pd.friendsList.Remove(name);
+    }
+
+    public void GainItem(string item)
+    {
+        gm.pd.backpack.Add(item);
+    }
+
+    public void UseItem(string item)
+    {
+        gm.pd.backpack.Remove(item);
+    }
+}

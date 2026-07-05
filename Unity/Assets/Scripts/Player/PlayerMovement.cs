@@ -7,6 +7,8 @@ using static UnityEngine.InputSystem.DefaultInputActions;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public GameManager gameManagerReference;
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
 
@@ -22,12 +24,17 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        rb.velocity = moveInput * actualSpeed;
+        if (!gameManagerReference.isLoading) {
+            rb.velocity = moveInput * actualSpeed;
+        }
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        moveInput = context.ReadValue<Vector2>();
+        if (!gameManagerReference.isLoading)
+        {
+            moveInput = context.ReadValue<Vector2>();
+        }
     }
 
     public void OnSprint(InputAction.CallbackContext context)
