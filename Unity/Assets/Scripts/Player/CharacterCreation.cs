@@ -17,9 +17,11 @@ public class CharacterCreation : MonoBehaviour
     private List<string> hairsList; //Could also be a Dictionary<name, asset>
     private List<string> skillsList; //Only visual by now -!- 
 
-    void Start()
+    public void Start()
     {
         // Initializing:
+        gm = FindObjectOfType<GameManager>();
+
         genresList = new List<string>
         {
             "Masculino",

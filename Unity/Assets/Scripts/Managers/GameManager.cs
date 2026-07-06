@@ -28,8 +28,13 @@ public class GameManager : MonoBehaviour
 
         //seconds = 0;
         //minutes = 0;
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
-
+        instance = this;
         // GameManager Instance:
         DontDestroyOnLoad(gameObject);
 

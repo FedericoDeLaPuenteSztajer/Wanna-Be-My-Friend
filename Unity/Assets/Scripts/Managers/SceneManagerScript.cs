@@ -11,6 +11,12 @@ public class SceneManagerScript : MonoBehaviour
     public GameManager gm;
     public CharacterCreation Cc;
 
+    public void Start()
+    {
+        // Initializing:
+        gm = FindObjectOfType<GameManager>();
+    }
+
     public void OnCommonScene(string sceneName)
     {
         gm.ChangeScene(0, 0, sceneName);

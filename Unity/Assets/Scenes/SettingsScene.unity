@@ -339,9 +339,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 335929534}
+      - m_Target: {fileID: 335929535}
         m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
-        m_MethodName: LoadScene
+        m_MethodName: OnCommonScene
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -477,6 +477,7 @@ GameObject:
   - component: {fileID: 335929531}
   - component: {fileID: 335929530}
   - component: {fileID: 335929534}
+  - component: {fileID: 335929535}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -576,10 +577,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 335929528}
   m_Enabled: 1
   m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 221eb8430f414f0479a7041132089fdf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 0}
+--- !u!114 &335929535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 335929528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameSceneName: Level-1
+  gm: {fileID: 0}
+  Cc: {fileID: 0}
 --- !u!1 &359695716
 GameObject:
   m_ObjectHideFlags: 0
@@ -1162,9 +1177,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 335929534}
+      - m_Target: {fileID: 335929535}
         m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
-        m_MethodName: LoadScene
+        m_MethodName: OnCommonScene
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
