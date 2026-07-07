@@ -8,10 +8,10 @@ public class GameManager : MonoBehaviour
 {
     // Script references:
     public static GameManager instance;
-    public PlayerData pd;
+    [SerializeField] public PlayerData pd;
+    [SerializeField] public PlayerManager pm;
 
     // Obejct references:
-    //[SerializeField] public GameObject playerPrefab;
     [SerializeField] public GameObject Player;
 
     // Game State:
@@ -24,10 +24,10 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         // Initializing:
-        pd = new PlayerData();
 
         //seconds = 0;
         //minutes = 0;
+
         if (instance != null && instance != this)
         {
             Destroy(gameObject);
@@ -35,13 +35,10 @@ public class GameManager : MonoBehaviour
         }
 
         instance = this;
-        // GameManager Instance:
         DontDestroyOnLoad(gameObject);
 
-        // Player Instance:
-        //Player = Instantiate(playerPrefab, new Vector3(1, 1, 0), Quaternion.identity);
-        DesactivatePlayer();
-        DontDestroyOnLoad(Player);
+        Debug.Log("3. " + Player);
+        //DesactivatePlayer();
     }
 
     /*
@@ -63,27 +60,34 @@ public class GameManager : MonoBehaviour
 
     public void ActivatePlayer()
     {
-        Player.SetActive(true);
+        //Player.SetActive(true);
+        Player.GetComponent<SpriteRenderer>().enabled = true;
+        isLoading = false;
+
         Debug.Log("Activated " + Player);
     }
 
     public void DesactivatePlayer()
     {
         if (Player) {
-            Player.SetActive(false);
-            Debug.Log("Desactivated: " + Player);
+            //Player.SetActive(false);
+            Player.GetComponent<SpriteRenderer>().enabled = false;
+            isLoading = true;
+
+            Debug.Log("Desactivated: " + Player.name);
         } else
         {
-            Debug.Log("Desactivated " + Player);
+            Debug.Log("Desactivated " + Player.name);
         }
     }
 
-    public void ChangeScene(double xPlayerPos, double yPlayerPos, string scene)
+    public void ChangeScene(float xPlayerPos, float yPlayerPos, string scene)
     {
         isLoading = true;
         DesactivatePlayer();
         //
         SceneManager.LoadScene(scene);
+        Player.transform.position = new Vector3(xPlayerPos, yPlayerPos, 0);
         //
         ActivatePlayer();
         isLoading = false;
