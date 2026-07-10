@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 //using System.Diagnostics;
@@ -23,6 +24,10 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        //-!-
+        Debug.Log("Cantidad de GameManagers: " +
+        FindObjectsOfType<GameManager>(true).Length);
+
         // Initializing:
 
         //seconds = 0;
@@ -89,4 +94,12 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Scene " + scene + " loaded");
     }
+
+    //-!-
+    private void OnDestroy()
+    {
+        Debug.Log("GAME MANAGER DESTRUIDO");
+        Debug.Log(Environment.StackTrace);
+    }
 }
+
