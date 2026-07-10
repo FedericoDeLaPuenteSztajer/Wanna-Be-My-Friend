@@ -65,6 +65,9 @@ public class CharacterCreation : MonoBehaviour
     {
         bool able = false;
 
+        Debug.Log($"gm: {gm}");
+        Debug.Log($"pd: {gm?.pd}");
+
         // Harcoded
         string name = "anne";
         string genreSelection = "Femenino"; //Female 

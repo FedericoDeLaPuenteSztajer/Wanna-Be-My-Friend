@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
-
 //using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -11,8 +10,7 @@ public class GameManager : MonoBehaviour
 {
     // Script references:
     public static GameManager instance;
-    [SerializeField] public PlayerData pd;
-    [SerializeField] public PlayerManager pm;
+    public PlayerData pd;
 
     // Obejct references:
     [SerializeField] public GameObject Player;
@@ -41,6 +39,8 @@ public class GameManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
         DesactivatePlayer();
+
+        pd = new PlayerData();
     }
 
     /*
@@ -92,13 +92,6 @@ public class GameManager : MonoBehaviour
         }
 
         Debug.Log("Scene " + scene + " loaded");
-    }
-
-    //-!-
-    private void OnDestroy()
-    {
-        Debug.Log("GAME MANAGER DESTRUIDO");
-        Debug.Log(Environment.StackTrace);
     }
 }
 
