@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+
 //using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -24,12 +26,7 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        //-!-
-        Debug.Log("Cantidad de GameManagers: " +
-        FindObjectsOfType<GameManager>(true).Length);
-
         // Initializing:
-
         //seconds = 0;
         //minutes = 0;
 
@@ -37,11 +34,9 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
 
-            Debug.Log("DESTRUIDO");
+            Debug.Log("GameManager destroyed");
             return;
         }
-
-        Debug.Log("VIVO");
 
         instance = this;
         DontDestroyOnLoad(gameObject);
@@ -89,8 +84,12 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(scene);
         Player.transform.position = new Vector3(xPlayerPos, yPlayerPos, 0);
         //
-        ActivatePlayer();
-        isLoading = false;
+
+        if (!scene.EndsWith("UI"))
+        {
+            ActivatePlayer();
+            isLoading = false;
+        }
 
         Debug.Log("Scene " + scene + " loaded");
     }
