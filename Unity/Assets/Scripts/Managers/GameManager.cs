@@ -31,14 +31,16 @@ public class GameManager : MonoBehaviour
         if (instance != null && instance != this)
         {
             Destroy(gameObject);
+
+            Debug.Log("DESTRUIDO");
             return;
         }
 
+        Debug.Log("VIVO");
+
         instance = this;
         DontDestroyOnLoad(gameObject);
-
-        Debug.Log("3. " + Player);
-        //DesactivatePlayer();
+        DesactivatePlayer();
     }
 
     /*
@@ -60,7 +62,6 @@ public class GameManager : MonoBehaviour
 
     public void ActivatePlayer()
     {
-        //Player.SetActive(true);
         Player.GetComponent<SpriteRenderer>().enabled = true;
         isLoading = false;
 
@@ -69,16 +70,10 @@ public class GameManager : MonoBehaviour
 
     public void DesactivatePlayer()
     {
-        if (Player) {
-            //Player.SetActive(false);
-            Player.GetComponent<SpriteRenderer>().enabled = false;
-            isLoading = true;
-
-            Debug.Log("Desactivated: " + Player.name);
-        } else
-        {
-            Debug.Log("Desactivated " + Player.name);
-        }
+        Player.GetComponent<SpriteRenderer>().enabled = false;
+        isLoading = true;
+        
+        Debug.Log("Desactivated " + Player.name);
     }
 
     public void ChangeScene(float xPlayerPos, float yPlayerPos, string scene)
