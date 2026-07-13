@@ -447,7 +447,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e28cbdc20ff06048ac0001dfaea114c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pm: {fileID: 684348487}
   Player: {fileID: 684348476}
   isLoading: 1
 --- !u!1 &402280595
@@ -554,7 +553,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 546215743}
-  m_Enabled: 0
+  m_Enabled: 1
 --- !u!20 &546215745
 Camera:
   m_ObjectHideFlags: 0
