@@ -7,6 +7,8 @@ using static UnityEngine.InputSystem.DefaultInputActions;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public PlayerSoundController playerSoundController;
+    
     public GameManager gameManagerReference;
 
     private Rigidbody2D rb;
@@ -34,6 +36,7 @@ public class PlayerMovement : MonoBehaviour
         if (!gameManagerReference.isLoading)
         {
             moveInput = context.ReadValue<Vector2>();
+            playerSoundController.playMovimiento();
         }
     }
 
