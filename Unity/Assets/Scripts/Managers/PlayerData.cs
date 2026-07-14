@@ -2,42 +2,118 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerData
+[CreateAssetMenu(fileName= "New PlayerData", menuName="PlayerData")]
+public class PlayerData : ScriptableObject
 {
     // Player personal data: 
-    public string name;
-    public string genre;
-    public string hair;
-    public string hairColor;
-    public string skinColor;
-    public string skill; //Doesn't works by now, only visual -!-
+    [SerializeField] private string playerName;
+    [SerializeField] private string playerGenre;
+    [SerializeField] private string playerHair;
+    [SerializeField] private string playerHairColor;
+    [SerializeField] string playerSkinColor; 
+    [SerializeField] private string playerSkill; //Doesn't works by now, only visual -!-
 
     // Energy:
-    public int energy = 0; //When turn 0 or less goes home
-    [SerializeField] public int maxEnergy = 100;
+    [SerializeField] private int playerEnergy = 0; //When turn 0 or less goes home
+    [SerializeField] private int playerMaxEnergy = 100;
 
     // Mental Health:
-    [SerializeField] public int mentalHealth = 100;
+    [SerializeField] private int playerMentalHealth = 100;
 
     // Friends:
-    public Dictionary<string, int> friendsList; // Name/Friendship level (0-5)
+    [SerializeField]
+    private List<FriendData> playerFriendsList = new List<FriendData>(); // Name/Friendship level (0-5)
 
     // Backpack:
-    public List<string> backpack;
+    [SerializeField]
+    private List<string> PlayerBackpack = new List<string>();
 
-    public PlayerData()
+    // Player personal data
+    public string PlayerName
     {
-        friendsList = new Dictionary<string, int>();
-        backpack = new List<string>();
+        get => playerName;
+        set => playerName = value;
     }
 
-    public void GenerateIdentity(string name, string genre, string hair, string hairColor, string skinColor, string skill)
+    public string PlayerGenre
     {
-        this.name = name;
-        this.genre = genre;
-        this.hair = hair;
-        this.hairColor = hairColor;
-        this.skinColor = skinColor;
-        this.skill = skill;
+        get => playerGenre;
+        set => playerGenre = value;
+    }
+
+    public string PlayerHair
+    {
+        get => playerHair;
+        set => playerHair = value;
+    }
+
+    public string PlayerHairColor
+    {
+        get => playerHairColor;
+        set => playerHairColor = value;
+    }
+
+    public string PlayerSkinColor
+    {
+        get => playerSkinColor;
+        set => playerSkinColor = value;
+    }
+
+    public string PlayerSkill
+    {
+        get => playerSkill;
+        set => playerSkill = value;
+    }
+
+    // Energy
+    public int PlayerEnergy
+    {
+        get => playerEnergy;
+        set => playerEnergy = Mathf.Clamp(value, 0, maxEnergy); // Makes sure energy not subpasses maxEnergy
+    }
+
+    public int PlayerMaxEnergy
+    {
+        get => playerMaxEnergy;
+        set => playerMaxEnergy = Mathf.Max(0, value);
+    }
+
+    // Mental Health
+    public int PlayerMentalHealth
+    {
+        get => playerMentalHealth;
+        set => playerMentalHealth = Mathf.Clamp(value, 0, 100);
+    }
+
+    // Friends
+    public List<FriendData> PlayerFriendsList
+    {
+        get => playerFriendsList;
+        set => playerFriendsList = value;
+    }
+
+    // Backpack
+    public List<string> PlayerBackpack
+    {
+        get => playerBackpack;
+        set => playerBackpack = value;
+    }
+
+    public void GenerateIdentity(string playerName, string playerGenre, string playerHair, string playerHairColor, string playerSkinColor, string playerSkill)
+    {
+        this.playerName = playerName;
+        this.playerGenre = playerGenre;
+        this.playerHair = playerHair;
+        this.playerHairColor = playerHairColor;
+        this.playerSkinColor = playerSkinColor;
+        this.playerSkill = playerSkill;
     }
 }
+
+[System.Serializable]
+public class FriendData
+{
+    public string friendName;
+    public int friendshipLevel;
+}
+
