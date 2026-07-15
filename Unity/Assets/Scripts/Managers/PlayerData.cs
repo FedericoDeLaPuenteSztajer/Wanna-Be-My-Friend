@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName= "New PlayerData", menuName="PlayerData")]
-public class PlayerData : ScriptableObject
+public class PlayerData : ScriptableObject  
 {
-    // Player personal data: 
+    // Personal Data: 
     [SerializeField] private string playerName;
     [SerializeField] private string playerGenre;
     [SerializeField] private string playerHair;
@@ -26,10 +26,10 @@ public class PlayerData : ScriptableObject
 
     // Backpack:
     [SerializeField]
-    private List<string> PlayerBackpack = new List<string>();
+    private List<string> playerBackpack = new List<string>();
 
-    // Player personal data
-    public string PlayerName
+    // Personal Data
+    /*public string PlayerName
     {
         get => playerName;
         set => playerName = value;
@@ -64,18 +64,18 @@ public class PlayerData : ScriptableObject
         get => playerSkill;
         set => playerSkill = value;
     }
+    */
 
     // Energy
-    public int PlayerEnergy
-    {
-        get => playerEnergy;
-        set => playerEnergy = Mathf.Clamp(value, 0, maxEnergy); // Makes sure energy not subpasses maxEnergy
-    }
-
     public int PlayerMaxEnergy
     {
         get => playerMaxEnergy;
         set => playerMaxEnergy = Mathf.Max(0, value);
+    }
+    public int PlayerEnergy
+    {
+        get => playerEnergy;
+        set => playerEnergy = Mathf.Clamp(value, 0, PlayerMaxEnergy); // Makes sure energy not subpasses maxEnergy
     }
 
     // Mental Health
@@ -108,6 +108,19 @@ public class PlayerData : ScriptableObject
         this.playerSkinColor = playerSkinColor;
         this.playerSkill = playerSkill;
     }
+
+    public FriendData GetFriendData(string friendName)
+    {
+        FriendData friendData = null;
+
+        for (int i=0; i< playerFriendsList.Count; i++)
+        {
+            friendData = (playerFriendsList[i].friendName == friendName ? playerFriendsList[i] : null); 
+        }
+
+        return friendData;
+    }
+
 }
 
 [System.Serializable]
@@ -115,5 +128,10 @@ public class FriendData
 {
     public string friendName;
     public int friendshipLevel;
-}
 
+    public FriendData(string friendName, int friendshipLevel)
+    {
+        this.friendName = friendName;
+        this.friendshipLevel = friendshipLevel;
+    }
+}
