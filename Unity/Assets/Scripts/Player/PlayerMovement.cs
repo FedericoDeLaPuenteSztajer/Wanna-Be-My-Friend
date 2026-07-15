@@ -9,7 +9,7 @@ public class PlayerMovement : MonoBehaviour
 {
     public PlayerSoundController playerSoundController;
     
-    public GameManager gameManagerReference;
+    public GameManager gm;
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
@@ -26,14 +26,14 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (!gameManagerReference.isLoading) {
+        if (!gm.isLoading) {
             rb.velocity = moveInput * actualSpeed;
         }
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (!gameManagerReference.isLoading)
+        if (!gm.isLoading)
         {
             moveInput = context.ReadValue<Vector2>();
             playerSoundController.playMovimiento();

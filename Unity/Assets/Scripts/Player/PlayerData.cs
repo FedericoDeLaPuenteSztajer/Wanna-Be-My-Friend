@@ -2,15 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName= "New PlayerData", menuName="PlayerData")]
-public class PlayerData : ScriptableObject  
+[CreateAssetMenu(fileName = "New PlayerData", menuName = "PlayerData")]
+public class PlayerData : ScriptableObject
 {
+    // Constraints:
+    [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
+    [SerializeField] private const int TOTAL_MIN_ENERGY = 100;
+
     // Personal Data: 
     [SerializeField] private string playerName;
     [SerializeField] private string playerGenre;
-    [SerializeField] private string playerHair;
-    [SerializeField] private string playerHairColor;
-    [SerializeField] string playerSkinColor; 
     [SerializeField] private string playerSkill; //Doesn't works by now, only visual -!-
 
     // Energy:
@@ -28,49 +29,33 @@ public class PlayerData : ScriptableObject
     [SerializeField]
     private List<string> playerBackpack = new List<string>();
 
+    // Sprites:
+    [SerializeField] public PlayerSpriteData spriteData;
+
     // Personal Data
-    /*public string PlayerName
+    public string PlayerName
     {
         get => playerName;
-        set => playerName = value;
+        //set => playerName = value;
     }
 
     public string PlayerGenre
     {
         get => playerGenre;
-        set => playerGenre = value;
-    }
-
-    public string PlayerHair
-    {
-        get => playerHair;
-        set => playerHair = value;
-    }
-
-    public string PlayerHairColor
-    {
-        get => playerHairColor;
-        set => playerHairColor = value;
-    }
-
-    public string PlayerSkinColor
-    {
-        get => playerSkinColor;
-        set => playerSkinColor = value;
+        //set => playerGenre = value;
     }
 
     public string PlayerSkill
     {
         get => playerSkill;
-        set => playerSkill = value;
+        //set => playerSkill = value;
     }
-    */
 
     // Energy
     public int PlayerMaxEnergy
     {
         get => playerMaxEnergy;
-        set => playerMaxEnergy = Mathf.Max(0, value);
+        set => playerMaxEnergy = Mathf.Max(TOTAL_MIN_ENERGY, TOTAL_MAX_ENERGY); // Makes sure never turns more or less than the range 
     }
     public int PlayerEnergy
     {
@@ -82,7 +67,7 @@ public class PlayerData : ScriptableObject
     public int PlayerMentalHealth
     {
         get => playerMentalHealth;
-        set => playerMentalHealth = Mathf.Clamp(value, 0, 100);
+        set => playerMentalHealth = Mathf.Clamp(value, 0, 100); // Makes sure energy not subpasses the maximun 
     }
 
     // Friends
@@ -103,19 +88,22 @@ public class PlayerData : ScriptableObject
     {
         this.playerName = playerName;
         this.playerGenre = playerGenre;
+        this.playerSkill = playerSkill;
+
+        /*
         this.playerHair = playerHair;
         this.playerHairColor = playerHairColor;
         this.playerSkinColor = playerSkinColor;
-        this.playerSkill = playerSkill;
+        */
     }
 
     public FriendData GetFriendData(string friendName)
     {
         FriendData friendData = null;
 
-        for (int i=0; i< playerFriendsList.Count; i++)
+        for (int i = 0; i < playerFriendsList.Count; i++)
         {
-            friendData = (playerFriendsList[i].friendName == friendName ? playerFriendsList[i] : null); 
+            friendData = (playerFriendsList[i].friendName == friendName ? playerFriendsList[i] : null);
         }
 
         return friendData;

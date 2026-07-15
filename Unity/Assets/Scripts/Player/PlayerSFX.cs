@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerSoundController : MonoBehaviour{
+
+    /* NEEDS TO BE TRANSLATED TO ENGLISH -!- */
+
     public AudioSource audioSource;
     public AudioClip sonidoMov1;
     public AudioClip sonidoMov2;
-    // Start is called before the first frame update
 
     public void playMovimiento(){ 
         audioSource.PlayOneShot(sonidoMov1);
@@ -14,3 +16,4 @@ public class PlayerSoundController : MonoBehaviour{
 
     }
 }
+

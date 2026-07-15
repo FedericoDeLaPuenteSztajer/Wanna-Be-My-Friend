@@ -8,9 +8,6 @@ public class CharacterCreation : MonoBehaviour
     // Script references:
     public GameManager gm;
 
-    // Object references:
-    // First game scene -!-
-
     // Personal data constants:
     [SerializeField] private const int MAX_NAME_LETTERS = 20;
     private List<string> genresList;

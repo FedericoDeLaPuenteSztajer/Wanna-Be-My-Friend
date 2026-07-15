@@ -7,10 +7,6 @@ public class PlayerModifier : MonoBehaviour
     // Script references:
     public GameManager gm;
 
-    // Energy:
-    [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
-    [SerializeField] private const int TOTAL_MIN_ENERGY = 100;
-
     // Energy consumption:
     [SerializeField] private const int TALK_TO_FRIEND = 1;
     [SerializeField] private const int TALK_TO_OTHER = 5;
@@ -50,7 +46,7 @@ public class PlayerModifier : MonoBehaviour
             { "chemestryHomework", 25 },
 
             { "gymSmallEffort", 5 },
-            { "gymBigEffort", 50 } // maxEnergy+1 -!-
+            { "gymBigEffort", 50 } // maxEnergy+1
         };
     }
 
@@ -87,12 +83,7 @@ public class PlayerModifier : MonoBehaviour
         if (name == HEALTHY_SUBJECT)
         {
             gm.pd.PlayerMaxEnergy++;
-        }
-
-        if (gm.pd.PlayerMaxEnergy > TOTAL_MAX_ENERGY)
-        {
-            gm.pd.PlayerMaxEnergy = TOTAL_MAX_ENERGY;
-        }
+        } 
     }
 
     public void GainFriend(string characterName)
@@ -105,12 +96,7 @@ public class PlayerModifier : MonoBehaviour
         else
         {
             gm.pd.PlayerMaxEnergy += GAIN_ONE_FRIEND;
-        }
-
-        if (gm.pd.PlayerMaxEnergy > TOTAL_MAX_ENERGY)
-        {
-            gm.pd.PlayerMaxEnergy = TOTAL_MAX_ENERGY;
-        }
+        } 
 
         gm.pd.PlayerFriendsList.Add(new FriendData(characterName, 0));
     }
@@ -124,12 +110,7 @@ public class PlayerModifier : MonoBehaviour
         else
         {
             gm.pd.PlayerMaxEnergy += LOSE_ONE_FRIEND;
-        }
-
-        if (gm.pd.PlayerMaxEnergy < TOTAL_MIN_ENERGY)
-        {
-            gm.pd.PlayerMaxEnergy = TOTAL_MIN_ENERGY;
-        }
+        } 
 
         gm.pd.PlayerFriendsList.Remove(gm.pd.GetFriendData(friendName));
     }

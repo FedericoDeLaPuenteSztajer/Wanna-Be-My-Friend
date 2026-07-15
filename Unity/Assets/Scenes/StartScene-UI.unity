@@ -447,6 +447,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e28cbdc20ff06048ac0001dfaea114c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pd: {fileID: 11400000, guid: 018acc6131f73b1418ce4c9aa3f43bc6, type: 2}
   Player: {fileID: 684348476}
   isLoading: 1
 --- !u!1 &402280595
