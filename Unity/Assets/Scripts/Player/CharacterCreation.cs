@@ -83,5 +83,8 @@ public class CharacterCreation : MonoBehaviour
 
         // Action:
         gm.pd.GenerateIdentity(playerName, playerGenre, playerSkill, hairID, hairColorHEX, skinColorHEX, shirtID, pantsID, shoesID);
+
+        Debug.Log("PlayerName: " + gm.pd.PlayerName);
+        Debug.Log("Player indentity generated.");
     }
 }

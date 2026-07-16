@@ -90,12 +90,14 @@ public class PlayerData : ScriptableObject
         this.playerGenre = playerGenre;
         this.playerSkill = playerSkill;
 
-        spriteData.HairID = hairID;
-        spriteData.HairColorHEX = hairColorHEX;
-        spriteData.SkinColorHEX = skinColorHEX;
-        spriteData.ShirtID = shirtID;
-        spriteData.PantsID = pantsID;
-        spriteData.ShoesID = shoesID;
+        /*
+                spriteData.HairID = hairID;
+                spriteData.HairColorHEX = hairColorHEX;
+                spriteData.SkinColorHEX = skinColorHEX;
+                spriteData.ShirtID = shirtID;
+                spriteData.PantsID = pantsID;
+                spriteData.ShoesID = shoesID;
+                */
     }
 
     public FriendData GetFriendData(string friendName)
