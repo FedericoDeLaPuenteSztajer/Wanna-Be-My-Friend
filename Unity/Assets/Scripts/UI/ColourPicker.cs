@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 public class ColourPicker : MonoBehaviour, IPointerClickHandler
 {
     public Color output;
-    // Especificamos la librería directamente aquí
+    // Especificamos la librerÃ­a directamente aquÃ­
     public UnityEngine.UI.Image imagenQueCambiara;
 
     public void OnPointerClick(PointerEventData eventData)
