@@ -39,7 +39,7 @@ public class CharacterCreation : MonoBehaviour
             "Femenino",
             "Other"
         };
-        hairsList = new List<string>
+        skillsList = new List<string>
         {
             "Amable y Simpatico",
             "Sinceridad Bruta",
@@ -55,7 +55,7 @@ public class CharacterCreation : MonoBehaviour
             "Aspecto Llamativo",
             "Mano Amiga"
         };
-        skillsList = new List<string> {
+        hairsList = new List<string> {
             "Comun",
             "2.",
             "3.",
