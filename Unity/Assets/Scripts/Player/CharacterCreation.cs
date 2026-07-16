@@ -82,9 +82,11 @@ public class CharacterCreation : MonoBehaviour
         }
 
         // Action:
-        gm.pd.GenerateIdentity(playerName, playerGenre, playerSkill, hairID, hairColorHEX, skinColorHEX, shirtID, pantsID, shoesID);
+        gm.playerData.GenerateIdentity(playerName, playerGenre, playerSkill, hairID, hairColorHEX, skinColorHEX, shirtID, pantsID, shoesID);
+        gm.spriteData.ChangeAspect(hairID, hairColorHEX, skinColorHEX, shirtID, pantsID, shoesID);
 
-        Debug.Log("PlayerName: " + gm.pd.PlayerName);
+        Debug.Log("SpriteData: " + gm.playerData.PlayerName);
+        Debug.Log("SpriteData: " + gm.spriteData.HairID);
         Debug.Log("Player indentity generated.");
     }
 }

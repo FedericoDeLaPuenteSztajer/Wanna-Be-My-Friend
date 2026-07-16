@@ -52,14 +52,14 @@ public class PlayerModifier : MonoBehaviour
 
     public void GoToSleep()
     {
-        gm.pd.PlayerEnergy = gm.pd.PlayerMaxEnergy;
+        gm.playerData.PlayerEnergy = gm.playerData.PlayerMaxEnergy;
     }
 
     public void TalkWithNpc(string npcName)
     {
         bool isFriend = false;
 
-        foreach (FriendData friendData in gm.pd.PlayerFriendsList)
+        foreach (FriendData friendData in gm.playerData.PlayerFriendsList)
         {
             if (npcName == friendData.friendName)
             {
@@ -69,59 +69,59 @@ public class PlayerModifier : MonoBehaviour
 
         if (isFriend)
         {
-            gm.pd.PlayerEnergy -= TALK_TO_FRIEND;
+            gm.playerData.PlayerEnergy -= TALK_TO_FRIEND;
         }
         else
         {
-            gm.pd.PlayerEnergy -= TALK_TO_OTHER;
+            gm.playerData.PlayerEnergy -= TALK_TO_OTHER;
         }
     }
 
     public void StudyOrClass(string name)
     {
-        gm.pd.PlayerEnergy -= subjectsDictionary[name];
+        gm.playerData.PlayerEnergy -= subjectsDictionary[name];
         if (name == HEALTHY_SUBJECT)
         {
-            gm.pd.PlayerMaxEnergy++;
+            gm.playerData.PlayerMaxEnergy++;
         } 
     }
 
     public void GainFriend(string characterName)
     {
 
-        if (gm.pd.PlayerFriendsList.Count <= 0)
+        if (gm.playerData.PlayerFriendsList.Count <= 0)
         {
-            gm.pd.PlayerMaxEnergy += GAIN_FIRST_FRIEND;
+            gm.playerData.PlayerMaxEnergy += GAIN_FIRST_FRIEND;
         }
         else
         {
-            gm.pd.PlayerMaxEnergy += GAIN_ONE_FRIEND;
+            gm.playerData.PlayerMaxEnergy += GAIN_ONE_FRIEND;
         } 
 
-        gm.pd.PlayerFriendsList.Add(new FriendData(characterName, 0));
+        gm.playerData.PlayerFriendsList.Add(new FriendData(characterName, 0));
     }
 
     public void LoseFriend(string friendName)
     {
-        if (gm.pd.PlayerFriendsList.Count == 1)
+        if (gm.playerData.PlayerFriendsList.Count == 1)
         {
-            gm.pd.PlayerMaxEnergy += LOSE_LAST_FRIEND;
+            gm.playerData.PlayerMaxEnergy += LOSE_LAST_FRIEND;
         }
         else
         {
-            gm.pd.PlayerMaxEnergy += LOSE_ONE_FRIEND;
+            gm.playerData.PlayerMaxEnergy += LOSE_ONE_FRIEND;
         } 
 
-        gm.pd.PlayerFriendsList.Remove(gm.pd.GetFriendData(friendName));
+        gm.playerData.PlayerFriendsList.Remove(gm.playerData.GetFriendData(friendName));
     }
 
     public void GainItem(string item)
     {
-        gm.pd.PlayerBackpack.Add(item);
+        gm.playerData.PlayerBackpack.Add(item);
     }
 
     public void UseItem(string item)
     {
-        gm.pd.PlayerBackpack.Remove(item);
+        gm.playerData.PlayerBackpack.Remove(item);
     }
 }

@@ -9,8 +9,7 @@ public class PlayerData : ScriptableObject
     [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
     [SerializeField] private const int TOTAL_MIN_ENERGY = 100;
 
-    // Sprites:
-    [SerializeField] public SpriteData spriteData;
+
 
     // Personal Data: 
     [SerializeField] private string playerName = "none";
@@ -89,15 +88,6 @@ public class PlayerData : ScriptableObject
         this.playerName = playerName;
         this.playerGenre = playerGenre;
         this.playerSkill = playerSkill;
-
-        /*
-                spriteData.HairID = hairID;
-                spriteData.HairColorHEX = hairColorHEX;
-                spriteData.SkinColorHEX = skinColorHEX;
-                spriteData.ShirtID = shirtID;
-                spriteData.PantsID = pantsID;
-                spriteData.ShoesID = shoesID;
-                */
     }
 
     public FriendData GetFriendData(string friendName)

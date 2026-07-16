@@ -10,7 +10,8 @@ public class GameManager : MonoBehaviour
 {
     // Script references:
     public static GameManager instance;
-    public PlayerData pd;
+    [SerializeField] public PlayerData playerData;
+    [SerializeField] public SpriteData spriteData;
 
     // Obejct references:
     [SerializeField] public GameObject Player;
@@ -39,8 +40,6 @@ public class GameManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
         DesactivatePlayer();
-
-        pd = new PlayerData();
     }
 
     /*
