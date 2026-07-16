@@ -9,10 +9,13 @@ public class PlayerData : ScriptableObject
     [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
     [SerializeField] private const int TOTAL_MIN_ENERGY = 100;
 
+    // Sprites:
+    [SerializeField] public SpriteData spriteData;
+
     // Personal Data: 
-    [SerializeField] private string playerName;
-    [SerializeField] private string playerGenre;
-    [SerializeField] private string playerSkill; //Doesn't works by now, only visual -!-
+    [SerializeField] private string playerName = "none";
+    [SerializeField] private string playerGenre = "none";
+    [SerializeField] private string playerSkill = "none"; //Doesn't works by now, only visual -!-
 
     // Energy:
     [SerializeField] private int playerEnergy = 0; //When turn 0 or less goes home
@@ -28,9 +31,6 @@ public class PlayerData : ScriptableObject
     // Backpack:
     [SerializeField]
     private List<string> playerBackpack = new List<string>();
-
-    // Sprites:
-    [SerializeField] public PlayerSpriteData spriteData;
 
     // Personal Data
     public string PlayerName
@@ -84,17 +84,18 @@ public class PlayerData : ScriptableObject
         set => playerBackpack = value;
     }
 
-    public void GenerateIdentity(string playerName, string playerGenre, string playerHair, string playerHairColor, string playerSkinColor, string playerSkill)
+    public void GenerateIdentity(string playerName, string playerGenre, string playerSkill, int hairID, string hairColorHEX, string skinColorHEX, int shirtID, int pantsID, int shoesID)
     {
         this.playerName = playerName;
         this.playerGenre = playerGenre;
         this.playerSkill = playerSkill;
 
-        /*
-        this.playerHair = playerHair;
-        this.playerHairColor = playerHairColor;
-        this.playerSkinColor = playerSkinColor;
-        */
+        spriteData.HairID = hairID;
+        spriteData.HairColorHEX = hairColorHEX;
+        spriteData.SkinColorHEX = skinColorHEX;
+        spriteData.ShirtID = shirtID;
+        spriteData.PantsID = pantsID;
+        spriteData.ShoesID = shoesID;
     }
 
     public FriendData GetFriendData(string friendName)

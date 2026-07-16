@@ -10,9 +10,11 @@ public class CharacterCreation : MonoBehaviour
 
     // Personal data constants:
     [SerializeField] private const int MAX_NAME_LETTERS = 20;
+    [SerializeField] private const int MIN_NAME_LETTERS = 2;
+
     private List<string> genresList;
-    private List<string> hairsList; //Could also be a Dictionary<name, asset>
-    private List<string> skillsList; //Only visual by now -!- 
+    private List<string> hairsList; // Could also be a Dictionary<name, asset>
+    private List<string> skillsList; // Only visual by now -!- 
 
     public void Start()
     {
@@ -41,7 +43,7 @@ public class CharacterCreation : MonoBehaviour
             "Aspecto Llamativo",
             "Mano Amiga"
         };
-        skillsList = new List<string> { 
+        skillsList = new List<string> {
             "Comun",
             "2.",
             "3.",
@@ -51,42 +53,35 @@ public class CharacterCreation : MonoBehaviour
 
     }
 
-    /*
-    void Update()
-    {
-        
-    }
-    */
-
-    public void NewCharacter(string scene/*, Dictionary<string, string> data*/) 
+    public void NewCharacter()
     {
         bool able = false;
 
-        Debug.Log($"gm: {gm}");
-        Debug.Log($"pd: {gm?.pd}");
+        // Data Read (Hardcoded): -!-s
 
-        // Harcoded
-        string name = "anne";
-        string genreSelection = "Femenino"; //Female 
-        string hairSelection = "Comun";
-        string hairColorPick = "#FFFFFF";
-        string skinColorPick = "#FFFFFF";
-        string skillSelection = "Amable y Simpatico";
+        // Personal data
+        string playerName = "Anne";
+        string playerGenre = "Femenino";
+        string playerSkill = "Amable y Simpatico";
 
-        if(name.Length <= MAX_NAME_LETTERS)
-        { 
-            able = true; 
-        }
+        // Sprites
+        int hairID = 1;
+        string hairColorHEX = "#806ee9";
+        string skinColorHEX = "#ffd8b4";
+        int shirtID = 0;
+        int pantsID = 0;
+        int shoesID = 0;
 
-        if (able)
+        // Validations:
+        able = (name.Length <= MAX_NAME_LETTERS && name.Length >= MIN_NAME_LETTERS);
+
+        if (!able)
         {
-            gm.pd.GenerateIdentity(name, genreSelection, hairSelection, hairColorPick, skinColorPick, skillSelection);
-            // 
-        }
-        else
-        {
-            Debug.Log("Name too long, try again");
+            Debug.Log("Name must be between 2 and 20 characters, try again"); // Make it an advice to player -!- 
+            return;
         }
 
+        // Action:
+        gm.pd.GenerateIdentity(playerName, playerGenre, playerSkill, hairID, hairColorHEX, skinColorHEX, shirtID, pantsID, shoesID);
     }
 }

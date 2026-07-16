@@ -594,7 +594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gm: {fileID: 0}
-  Cc: {fileID: 0}
+  cc: {fileID: 335929534}
 --- !u!1 &359695716
 GameObject:
   m_ObjectHideFlags: 0

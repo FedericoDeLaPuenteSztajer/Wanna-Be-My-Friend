@@ -9,7 +9,7 @@ public class SceneManagerScript : MonoBehaviour
 {
     // Script References:
     public GameManager gm;
-    public CharacterCreation Cc;
+    public CharacterCreation cc;
 
     public void Start()
     {
@@ -23,9 +23,9 @@ public class SceneManagerScript : MonoBehaviour
     }
     public void OnCreateCharacterScene(string sceneName)
     {
-        //Read data
+        //Read data -!-
         
-        Cc.NewCharacter(sceneName/*, data*/);
+        cc.NewCharacter();
         gm.ChangeScene(0, 0, sceneName);
     }
 

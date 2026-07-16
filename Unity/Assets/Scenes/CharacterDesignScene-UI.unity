@@ -4148,7 +4148,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gm: {fileID: 0}
-  Cc: {fileID: 1572588720}
+  cc: {fileID: 1572588720}
 --- !u!114 &1572588720
 MonoBehaviour:
   m_ObjectHideFlags: 0
