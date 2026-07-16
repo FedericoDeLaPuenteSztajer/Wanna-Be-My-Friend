@@ -24,12 +24,10 @@ public class PlayerData : ScriptableObject
     [SerializeField] private int playerMentalHealth = 100;
 
     // Friends:
-    [SerializeField]
-    private List<FriendData> playerFriendsList = new List<FriendData>(); // Name/Friendship level (0-5)
+    [SerializeField] private List<FriendData> playerFriendsList = new List<FriendData>(); // Name/Friendship level (0-5)
 
     // Backpack:
-    [SerializeField]
-    private List<string> playerBackpack = new List<string>();
+    [SerializeField] private List<string> playerBackpack = new List<string>();
 
     // Personal Data
     public string PlayerName
@@ -96,7 +94,7 @@ public class PlayerData : ScriptableObject
 
         for (int i = 0; i < playerFriendsList.Count; i++)
         {
-            friendData = (playerFriendsList[i].friendName == friendName ? playerFriendsList[i] : null);
+            friendData = playerFriendsList[i].friendName == friendName ? playerFriendsList[i] : null;
         }
 
         return friendData;
@@ -107,8 +105,8 @@ public class PlayerData : ScriptableObject
 [System.Serializable]
 public class FriendData
 {
-    public string friendName;
-    public int friendshipLevel;
+    [SerializeField] public string friendName;
+    [SerializeField] public int friendshipLevel;
 
     public FriendData(string friendName, int friendshipLevel)
     {

@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     [SerializeField] public PlayerData playerData;
     [SerializeField] public SpriteData spriteData;
+    [SerializeField] public PlayerManager playerManager;
+    [SerializeField] public SpritesDictionary spritesDictionary;
 
     // Obejct references:
     [SerializeField] public GameObject Player;
@@ -62,6 +64,12 @@ public class GameManager : MonoBehaviour
     public void ActivatePlayer()
     {
         Player.GetComponent<SpriteRenderer>().enabled = true;
+        
+        for (int i = 0; i < playerManager.allChildren.Length; i++)
+        {
+            playerManager.allChildren[i].GetComponent<SpriteRenderer>().enabled = true;
+        }
+        
         isLoading = false;
 
         Debug.Log("Activated " + Player);
@@ -70,6 +78,12 @@ public class GameManager : MonoBehaviour
     public void DesactivatePlayer()
     {
         Player.GetComponent<SpriteRenderer>().enabled = false;
+        
+        for (int i = 0; i < playerManager.allChildren.Length; i++)
+        {
+            playerManager.allChildren[i].GetComponent<SpriteRenderer>().enabled = false;
+        }
+
         isLoading = true;
         
         Debug.Log("Desactivated " + Player.name);

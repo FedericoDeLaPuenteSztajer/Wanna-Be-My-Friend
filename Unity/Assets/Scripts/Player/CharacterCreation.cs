@@ -8,13 +8,25 @@ public class CharacterCreation : MonoBehaviour
     // Script references:
     public GameManager gm;
 
-    // Personal data constants:
+    // Constants:
     [SerializeField] private const int MAX_NAME_LETTERS = 20;
     [SerializeField] private const int MIN_NAME_LETTERS = 2;
+    [SerializeField] private List<string> genresList;
+    [SerializeField] private List<string> hairsList;
+    [SerializeField] private List<string> skillsList;
 
-    private List<string> genresList;
-    private List<string> hairsList; // Could also be a Dictionary<name, asset>
-    private List<string> skillsList; // Only visual by now -!- 
+    // Personal Data:
+    public string playerName = "none";
+    public string playerGenre = "none";
+    public string playerSkill = "none";
+
+    // Sprites:
+    public int hairID = 1;
+    public string hairColorHEX = "#000000";
+    public string skinColorHEX = "#ffffff";
+    public int shirtID = 0;
+    public int pantsID = 0;
+    public int shoesID = 0;
 
     public void Start()
     {
