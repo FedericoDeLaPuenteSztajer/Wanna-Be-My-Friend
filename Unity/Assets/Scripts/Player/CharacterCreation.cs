@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -12,21 +11,14 @@ public class CharacterCreation : MonoBehaviour
     [SerializeField] private const int MAX_NAME_LETTERS = 20;
     [SerializeField] private const int MIN_NAME_LETTERS = 2;
     [SerializeField] private List<string> genresList;
-    [SerializeField] private List<string> hairsList;
     [SerializeField] private List<string> skillsList;
 
     // Personal Data:
-    public string playerName = "none";
-    public string playerGenre = "none";
-    public string playerSkill = "none";
+    public Dictionary<string, string> personalDataList;
 
     // Sprites:
-    public int hairID = 1;
-    public string hairColorHEX = "#000000";
-    public string skinColorHEX = "#ffffff";
-    public int shirtID = 0;
-    public int pantsID = 0;
-    public int shoesID = 0;
+    public Dictionary<string, int> spritesIDList;
+    public Dictionary<string, string> spritesColorList;
 
     public void Start()
     {
@@ -55,34 +47,29 @@ public class CharacterCreation : MonoBehaviour
             "Aspecto Llamativo",
             "Mano Amiga"
         };
-        hairsList = new List<string> {
-            "Comun",
-            "2.",
-            "3.",
-            "4.",
-            "5."
+        personalDataList = new Dictionary<string, string>
+        {
+            ["playerName"] = "none",
+            ["playerGenre"] = "none",
+            ["playerSkill"] = "none"
         };
-
+        spritesIDList = new Dictionary<string, int>
+        {
+            ["hairID"] = 0,
+            ["shirtID"] = 0,
+            ["pantsID"] = 0,
+            ["shoesID"] = 0
+        };
+        spritesColorList = new Dictionary<string, string>
+        {
+            ["hairColorHEX"] = "#000000",
+            ["skinColorHEX"] = "#ffffff",
+        };
     }
 
     public void NewCharacter()
     {
         bool able = false;
-
-        // Data Read (Hardcoded): -!-s
-
-        // Personal data
-        string playerName = "Anne";
-        string playerGenre = "Femenino";
-        string playerSkill = "Amable y Simpatico";
-
-        // Sprites
-        int hairID = 1;
-        string hairColorHEX = "#806ee9";
-        string skinColorHEX = "#ffd8b4";
-        int shirtID = 0;
-        int pantsID = 0;
-        int shoesID = 0;
 
         // Validations:
         able = (name.Length <= MAX_NAME_LETTERS && name.Length >= MIN_NAME_LETTERS);
@@ -94,8 +81,8 @@ public class CharacterCreation : MonoBehaviour
         }
 
         // Action:
-        gm.playerData.GenerateIdentity(playerName, playerGenre, playerSkill, hairID, hairColorHEX, skinColorHEX, shirtID, pantsID, shoesID);
-        gm.spriteData.ChangeAspect(hairID, hairColorHEX, skinColorHEX, shirtID, pantsID, shoesID);
+        gm.playerData.GenerateIdentity(personalDataList);
+        gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
 
         Debug.Log("SpriteData: " + gm.playerData.PlayerName);
         Debug.Log("SpriteData: " + gm.spriteData.HairID);

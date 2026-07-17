@@ -399,6 +399,7 @@ GameObject:
   m_Component:
   - component: {fileID: 400818512}
   - component: {fileID: 400818513}
+  - component: {fileID: 400818514}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -436,9 +437,22 @@ MonoBehaviour:
   playerData: {fileID: 11400000, guid: 93fc6d636d529154d8378f3ebc22d6de, type: 2}
   spriteData: {fileID: 11400000, guid: edaa68c03c8cddf41a21af501083da6c, type: 2}
   playerManager: {fileID: 684348487}
-  spritesDictionary: {fileID: 11400000, guid: 78ea4da1917c0b847b58216d9a7a9cd3, type: 2}
+  renderCharacter: {fileID: 400818514}
   Player: {fileID: 684348476}
   isLoading: 1
+--- !u!114 &400818514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400818511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caef2b1f400db2c42991fc48bf627420, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spritesDictionary: {fileID: 11400000, guid: 78ea4da1917c0b847b58216d9a7a9cd3, type: 2}
 --- !u!1 &402280595
 GameObject:
   m_ObjectHideFlags: 0
@@ -703,6 +717,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 400818513}
     - target: {fileID: 5389727597204204067, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+      propertyPath: normalSpeed
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5389727597204204067, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+      propertyPath: sprintSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5389727597204204067, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
       propertyPath: gameManagerReference
       value: 
       objectReference: {fileID: 400818513}
@@ -778,7 +800,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd00a0fa7dbe7f049ae85e87c53aa895, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerObject: {fileID: 0}
+  PlayerObject: {fileID: 684348505}
   allChildren: []
 --- !u!82 &684348488
 AudioSource:

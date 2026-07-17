@@ -1,31 +1,22 @@
+using System.Collections.Generic;
 using UnityEngine;
+
+// Contains all the design data of the characters
 
 [CreateAssetMenu(fileName = "new SpriteData", menuName = "Sprite Data")]
 public class SpriteData : ScriptableObject
 {
     [SerializeField] private int hairID = 0;
-    [SerializeField] private string hairColorHEX = "#FFFFFF";
-    [SerializeField] private string skinColorHEX = "#FFFFFF";
     [SerializeField] private int shirtID = 0;
     [SerializeField] private int pantsID = 0;
     [SerializeField] private int shoesID = 0;
+    [SerializeField] private string hairColorHEX = "#000000";
+    [SerializeField] private string skinColorHEX = "#FFFFFF";
 
     public int HairID
     {
         get => hairID;
         //set => hairID = value;
-    }
-
-    public string HairColorHEX
-    {
-        get => hairColorHEX;
-        //set => hairColorHEX = value;
-    }
-
-    public string SkinColorHEX
-    {
-        get => skinColorHEX;
-        //set => skinColorHEX = value;
     }
 
     public int ShirtID
@@ -46,13 +37,25 @@ public class SpriteData : ScriptableObject
         //set => shoesID = value;
     }
 
-    public void ChangeAspect(int hairID, string hairColorHEX, string skinColorHEX, int shirtID, int pantsID, int shoesID)
+    public string HairColorHEX
     {
-        this.hairID = hairID;
-        this.hairColorHEX = hairColorHEX;
-        this.skinColorHEX = skinColorHEX;
-        this.shirtID = shirtID;
-        this.pantsID = pantsID;
-        this.shoesID = shoesID;
+        get => hairColorHEX;
+        //set => hairColorHEX = value;
+    }
+
+    public string SkinColorHEX
+    {
+        get => skinColorHEX;
+        //set => skinColorHEX = value;
+    }
+
+    public void ChangeAspect(Dictionary<string, int> spritesIDList, Dictionary<string, string> spritesColorList)
+    {
+        hairID = spritesIDList["hairID"];
+        shirtID = spritesIDList["shirtID"];
+        pantsID = spritesIDList["pantsID"];
+        shoesID = spritesIDList["shoesID"];
+        hairColorHEX = spritesColorList["hairColorHEX"];
+        skinColorHEX = spritesColorList["skinColorHEX"];
     }
 }

@@ -1,13 +1,16 @@
-using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class ColourPicker : MonoBehaviour, IPointerClickHandler
 {
+    [SerializeField] public string toModify;
     public Color output;
     // Especificamos la librería directamente aquí
     public UnityEngine.UI.Image imagenQueCambiara;
+
+    [SerializeField] public CharacterCreation characterCreation;
 
     public void OnPointerClick(PointerEventData eventData)
     {
@@ -17,9 +20,11 @@ public class ColourPicker : MonoBehaviour, IPointerClickHandler
         if (imagenQueCambiara != null)
         {
             imagenQueCambiara.color = output;
+
+            // Assuming it's an spriteColor
+            characterCreation.spritesColorList[toModify] = output.ToString();
         }
     }
-
 
     Color Pick(Vector2 screenPoint, UnityEngine.UI.Image imageToPick)
     {
@@ -38,6 +43,4 @@ public class ColourPicker : MonoBehaviour, IPointerClickHandler
 
         return t.GetPixel(pixelX, pixelY);
     }
-
-
 }

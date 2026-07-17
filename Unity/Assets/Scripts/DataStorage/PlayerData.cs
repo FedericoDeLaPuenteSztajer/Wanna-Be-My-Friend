@@ -1,6 +1,7 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+
+// Contains all the relevant data of Player (But not his design).
 
 [CreateAssetMenu(fileName = "New PlayerData", menuName = "PlayerData")]
 public class PlayerData : ScriptableObject
@@ -81,11 +82,11 @@ public class PlayerData : ScriptableObject
         set => playerBackpack = value;
     }
 
-    public void GenerateIdentity(string playerName, string playerGenre, string playerSkill, int hairID, string hairColorHEX, string skinColorHEX, int shirtID, int pantsID, int shoesID)
+    public void GenerateIdentity(Dictionary<string, string> personalDataList)
     {
-        this.playerName = playerName;
-        this.playerGenre = playerGenre;
-        this.playerSkill = playerSkill;
+        playerName = personalDataList["playerName"];
+        playerGenre = personalDataList["playerGenre"];
+        playerSkill = personalDataList["playerSkill"];
     }
 
     public FriendData GetFriendData(string friendName)
@@ -99,7 +100,6 @@ public class PlayerData : ScriptableObject
 
         return friendData;
     }
-
 }
 
 [System.Serializable]

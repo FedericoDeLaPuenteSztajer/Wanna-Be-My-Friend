@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// Contains all the Sprites for characters of the entire game. 
+
 [CreateAssetMenu(fileName = "new SpritesDictionary", menuName = "Sprites Dictionary")]
 public class SpritesDictionary : ScriptableObject
 {
@@ -32,17 +34,29 @@ public class SpritesDictionary : ScriptableObject
         get => shoes;
         set => shoes = value;
     }
+
+    public SpriteEntry GetSpriteEntry(int ID, List<SpriteEntry> list)
+    {
+        SpriteEntry spriteEntry = null;
+
+        for (int i = 0; i < list.Count; i++)
+        {
+            spriteEntry = list[i].ID == ID ? list[i] : null;
+        }
+
+        return spriteEntry;
+    }
 }
 
 [System.Serializable]
 public class SpriteEntry
 {
-    [SerializeField] public int id;
+    [SerializeField] public int ID;
     [SerializeField] public Sprite sprite;
 
-    public SpriteEntry(int id, Sprite sprite)
+    public SpriteEntry(int ID, Sprite sprite)
     {
-        this.id = id;
+        this.ID = ID;
         this.sprite = sprite;
     }
 }
