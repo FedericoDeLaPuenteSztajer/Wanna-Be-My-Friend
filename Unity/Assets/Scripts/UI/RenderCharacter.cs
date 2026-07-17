@@ -1,41 +1,41 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class RenderCharacter : MonoBehaviour
 {
+
+    [SerializeField] public SpriteData spriteData;
     [SerializeField] public SpritesDictionary spritesDictionary;
 
-    public void Render(GameObject character, Transform[] childrenList, SpriteData spriteData)
+    //
+    [SerializeField] public SpriteRenderer hairRenderer;
+    [SerializeField] public SpriteRenderer bodyRenderer;
+    [SerializeField] public SpriteRenderer shirtRenderer;
+    [SerializeField] public SpriteRenderer pantsRenderer;
+    [SerializeField] public SpriteRenderer shoesRenderer;
+
+    public void UpdateAppearance()
     {
-        ColorUtility.TryParseHtmlString(spriteData.SkinColorHEX, out Color realSkinColor);
-        ColorUtility.TryParseHtmlString(spriteData.HairColorHEX, out Color realHairColor);
+        hairRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.HairID, spritesDictionary.Hairs);
 
-        //
-        character.GetComponent<SpriteRenderer>().color = realSkinColor;
+        shirtRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.ShirtID, spritesDictionary.Shirts);
 
-        for (int i = 0; i < childrenList.Length; i++)
-        {
-            if (childrenList[i].name == "Hair")
-            {
-                childrenList[i].GetComponent<SpriteRenderer>().color = realHairColor;
-                childrenList[i].GetComponent<SpriteRenderer>().sprite = spritesDictionary.GetSpriteEntry(spriteData.HairID, spritesDictionary.Hairs).sprite;
-            }
-            else if (childrenList[i].name == "Shirt")
-            {
-                childrenList[i].GetComponent<SpriteRenderer>().sprite = spritesDictionary.GetSpriteEntry(spriteData.ShirtID, spritesDictionary.Shirts).sprite;
+        pantsRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.PantsID, spritesDictionary.Pants);
 
-            }
-            else if (childrenList[i].name == "Pants")
-            {
-                childrenList[i].GetComponent<SpriteRenderer>().sprite = spritesDictionary.GetSpriteEntry(spriteData.PantsID, spritesDictionary.Pants).sprite;
+        shoesRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.ShoesID, spritesDictionary.Shoes);
 
-            }
-            else if (childrenList[i].name == "Shoes")
-            {
-                childrenList[i].GetComponent<SpriteRenderer>().sprite = spritesDictionary.GetSpriteEntry(spriteData.ShoesID, spritesDictionary.Shoes).sprite;
+        ColorUtility.TryParseHtmlString(
+            spriteData.HairColorHEX,
+            out Color hairColor);
 
-            }
-        }
+        ColorUtility.TryParseHtmlString(
+            spriteData.SkinColorHEX,
+            out Color skinColor);
+
+        hairRenderer.color = hairColor;
+        bodyRenderer.color = skinColor;
+
+        Debug.Log("Appareance Updated.");
     }
+
 }

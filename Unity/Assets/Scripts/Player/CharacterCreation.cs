@@ -55,7 +55,7 @@ public class CharacterCreation : MonoBehaviour
         };
         spritesIDList = new Dictionary<string, int>
         {
-            ["hairID"] = 0,
+            ["hairID"] = 1,
             ["shirtID"] = 0,
             ["pantsID"] = 0,
             ["shoesID"] = 0

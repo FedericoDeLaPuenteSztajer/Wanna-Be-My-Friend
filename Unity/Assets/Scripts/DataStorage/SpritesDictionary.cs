@@ -35,16 +35,21 @@ public class SpritesDictionary : ScriptableObject
         set => shoes = value;
     }
 
-    public SpriteEntry GetSpriteEntry(int ID, List<SpriteEntry> list)
+    public Sprite GetSpriteByID(int ID, List<SpriteEntry> list)
     {
-        SpriteEntry spriteEntry = null;
+                Debug.Log("ID: "+ID);
+        
 
         for (int i = 0; i < list.Count; i++)
         {
-            spriteEntry = list[i].ID == ID ? list[i] : null;
+            if (list[i].ID == ID)
+            {
+                Debug.Log("Entro");
+                return list[i].sprite;
+            }
         }
 
-        return spriteEntry;
+        return null;
     }
 }
 

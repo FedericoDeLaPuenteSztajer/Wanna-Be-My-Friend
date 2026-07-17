@@ -13,17 +13,17 @@ MonoBehaviour:
   m_Name: SpritesDictionary
   m_EditorClassIdentifier: 
   hairs:
-  - id: 0
+  - ID: 0
     sprite: {fileID: 0}
-  - id: 1
+  - ID: 1
     sprite: {fileID: 21300000, guid: fdf0fbfff2a44fd4c932e07434ddbf1f, type: 3}
-  - id: 2
+  - ID: 2
     sprite: {fileID: 21300000, guid: d76bad7c947efbd4a81a211112549a5f, type: 3}
-  - id: 3
+  - ID: 3
     sprite: {fileID: 21300000, guid: 54ece5f5e9fa5024284894c3a306e6e2, type: 3}
-  - id: 4
+  - ID: 4
     sprite: {fileID: 21300000, guid: 690404e25b0305142a17a34222423eef, type: 3}
-  - id: 5
+  - ID: 5
     sprite: {fileID: 21300000, guid: 11a2fa5af96dd014d8553b5a6cfab9c0, type: 3}
   shirts: []
   pants: []

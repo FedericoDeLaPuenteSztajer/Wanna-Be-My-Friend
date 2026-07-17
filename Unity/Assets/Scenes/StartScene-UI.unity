@@ -452,7 +452,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caef2b1f400db2c42991fc48bf627420, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  spriteData: {fileID: 11400000, guid: edaa68c03c8cddf41a21af501083da6c, type: 2}
   spritesDictionary: {fileID: 11400000, guid: 78ea4da1917c0b847b58216d9a7a9cd3, type: 2}
+  hairRenderer: {fileID: 1610636143}
+  bodyRenderer: {fileID: 671931545}
+  shirtRenderer: {fileID: 1313075137}
+  pantsRenderer: {fileID: 1799484151}
+  shoesRenderer: {fileID: 1990236992}
 --- !u!1 &402280595
 GameObject:
   m_ObjectHideFlags: 0
@@ -770,6 +776,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 684348497}
   m_SourcePrefab: {fileID: 100100000, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+--- !u!212 &671931545 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 4410320538682133387, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}
+  m_PrefabInstance: {fileID: 671931544}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &684348476 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5469339696641202549, guid: 43bc6555e28d38146b0c1d4de7adb031, type: 3}

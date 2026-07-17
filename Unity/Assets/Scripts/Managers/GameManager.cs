@@ -70,6 +70,8 @@ public class GameManager : MonoBehaviour
             playerManager.allChildren[i].GetComponent<SpriteRenderer>().enabled = true;
         }
 
+        renderCharacter.UpdateAppearance(/*Player, playerManager.allChildren, spriteData*/);
+
         isLoading = false;
 
         Debug.Log("Activated " + Player);
