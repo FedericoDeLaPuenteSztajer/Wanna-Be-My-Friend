@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+// Contains the data for creating a new main character and then creates it
+
 public class CharacterCreation : MonoBehaviour
 {
     // Script references:
