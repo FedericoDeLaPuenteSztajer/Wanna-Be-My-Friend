@@ -100,6 +100,7 @@ public class GameManager : MonoBehaviour
         Player.transform.position = new Vector3(xPlayerPos, yPlayerPos, 0);
         //
 
+        // UI scenes must end with "-UI"
         if (!scene.EndsWith("UI"))
         {
             ActivatePlayer();
