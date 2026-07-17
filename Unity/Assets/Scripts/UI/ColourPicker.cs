@@ -22,7 +22,7 @@ public class ColourPicker : MonoBehaviour, IPointerClickHandler
             imagenQueCambiara.color = output;
 
             // Assuming it's an spriteColor
-            characterCreation.spritesColorList[toModify] = output.ToString();
+            characterCreation.spritesColorList[toModify] = output;
         }
     }
 

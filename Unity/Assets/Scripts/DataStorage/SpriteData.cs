@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Contains all the design data of the characters
+// Contains all the design data of the character
 
 [CreateAssetMenu(fileName = "new SpriteData", menuName = "Sprite Data")]
 public class SpriteData : ScriptableObject
@@ -10,8 +10,8 @@ public class SpriteData : ScriptableObject
     [SerializeField] private int shirtID = 0;
     [SerializeField] private int pantsID = 0;
     [SerializeField] private int shoesID = 0;
-    [SerializeField] private string hairColorHEX = "#000000";
-    [SerializeField] private string skinColorHEX = "#FFFFFF";
+    [SerializeField] private Color hairColorRGBA = new Color(100.100f, 100.0f, 100.0f);
+    [SerializeField] private Color skinColorRGBA = new Color(1.0f, 1.0f, 1.0f);
 
     public int HairID
     {
@@ -37,25 +37,25 @@ public class SpriteData : ScriptableObject
         //set => shoesID = value;
     }
 
-    public string HairColorHEX
+    public Color HairColorRGBA
     {
-        get => hairColorHEX;
-        //set => hairColorHEX = value;
+        get => hairColorRGBA;
+        //set => hairColorRGBA = value;
     }
 
-    public string SkinColorHEX
+    public Color SkinColorRGBA
     {
-        get => skinColorHEX;
-        //set => skinColorHEX = value;
+        get => skinColorRGBA;
+        //set => skinColorRGBA = value;
     }
 
-    public void ChangeAspect(Dictionary<string, int> spritesIDList, Dictionary<string, string> spritesColorList)
+    public void ChangeAspect(Dictionary<string, int> spritesIDList, Dictionary<string, Color> spritesColorList)
     {
         hairID = spritesIDList["hairID"];
         shirtID = spritesIDList["shirtID"];
         pantsID = spritesIDList["pantsID"];
         shoesID = spritesIDList["shoesID"];
-        hairColorHEX = spritesColorList["hairColorHEX"];
-        skinColorHEX = spritesColorList["skinColorHEX"];
+        hairColorRGBA = spritesColorList["hairColorRGBA"];
+        skinColorRGBA = spritesColorList["skinColorRGBA"];
     }
 }

@@ -18,7 +18,7 @@ public class CharacterCreation : MonoBehaviour
 
     // Sprites:
     public Dictionary<string, int> spritesIDList;
-    public Dictionary<string, string> spritesColorList;
+    public Dictionary<string, Color> spritesColorList;
 
     public void Start()
     {
@@ -60,10 +60,10 @@ public class CharacterCreation : MonoBehaviour
             ["pantsID"] = 0,
             ["shoesID"] = 0
         };
-        spritesColorList = new Dictionary<string, string>
+        spritesColorList = new Dictionary<string, Color>
         {
-            ["hairColorHEX"] = "#000000",
-            ["skinColorHEX"] = "#ffffff",
+            ["hairColorRGBA"] = new Color(0.0f, 0.0f, 0.0f),
+            ["skinColorRGBA"] = new Color(1.0f, 1.0f, 1.0f)
         };
     }
 
@@ -72,7 +72,7 @@ public class CharacterCreation : MonoBehaviour
         bool able = false;
 
         // Validations:
-        able = (name.Length <= MAX_NAME_LETTERS && name.Length >= MIN_NAME_LETTERS);
+        able = name.Length <= MAX_NAME_LETTERS && name.Length >= MIN_NAME_LETTERS;
 
         if (!able)
         {
@@ -84,8 +84,6 @@ public class CharacterCreation : MonoBehaviour
         gm.playerData.GenerateIdentity(personalDataList);
         gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
 
-        Debug.Log("SpriteData: " + gm.playerData.PlayerName);
-        Debug.Log("SpriteData: " + gm.spriteData.HairID);
         Debug.Log("Player indentity generated.");
     }
 }

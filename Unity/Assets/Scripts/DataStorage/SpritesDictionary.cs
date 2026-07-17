@@ -37,14 +37,10 @@ public class SpritesDictionary : ScriptableObject
 
     public Sprite GetSpriteByID(int ID, List<SpriteEntry> list)
     {
-                Debug.Log("ID: "+ID);
-        
-
         for (int i = 0; i < list.Count; i++)
         {
             if (list[i].ID == ID)
             {
-                Debug.Log("Entro");
                 return list[i].sprite;
             }
         }

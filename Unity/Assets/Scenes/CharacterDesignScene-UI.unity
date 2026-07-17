@@ -1071,7 +1071,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36bcd0515dfb86742ab53873c38206eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toModify: skinColorHEX
+  toModify: skinColorRGBA
   output: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 0}
   imagenQueCambiara: {fileID: 107065931}
   characterCreation: {fileID: 1572588720}
@@ -3081,7 +3081,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36bcd0515dfb86742ab53873c38206eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toModify: hairColorHEX
+  toModify: hairColorRGBA
   output: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 0}
   imagenQueCambiara: {fileID: 1094188375}
   characterCreation: {fileID: 1572588720}
