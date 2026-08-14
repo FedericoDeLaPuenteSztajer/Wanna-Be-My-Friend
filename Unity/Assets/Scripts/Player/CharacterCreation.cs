@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 // Contains the data for creating a new main character and then creates it
@@ -8,6 +9,7 @@ public class CharacterCreation : MonoBehaviour
 {
     // Script references:
     public GameManager gm;
+    [SerializeField] private TMP_InputField nameInput;
 
     // Constants:
     [SerializeField] private const int MAX_NAME_LETTERS = 20;
@@ -71,21 +73,22 @@ public class CharacterCreation : MonoBehaviour
 
     public void NewCharacter()
     {
-        bool able = false;
+        string playerName = nameInput.text;
 
-        // Validations:
-        able = name.Length <= MAX_NAME_LETTERS && name.Length >= MIN_NAME_LETTERS;
+        bool able = playerName.Length >= MIN_NAME_LETTERS &&
+                    playerName.Length <= MAX_NAME_LETTERS;
 
         if (!able)
         {
-            Debug.Log("Name must be between 2 and 20 characters, try again"); // Make it an advice to player -!- 
+            Debug.Log("Name must be between 2 and 20 characters, try again");
             return;
         }
 
-        // Action:
+        personalDataList["playerName"] = playerName;
+
         gm.playerData.GenerateIdentity(personalDataList);
         gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
 
-        Debug.Log("Player indentity generated.");
+        Debug.Log("Player identity generated.");
     }
 }
