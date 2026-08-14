@@ -53,6 +53,7 @@ public class PlayerModifier : MonoBehaviour
     public void GoToSleep()
     {
         gm.playerData.PlayerEnergy = gm.playerData.PlayerMaxEnergy;
+        gm.playerData.AdvanceDay(); // isLoading = true -!- 
     }
 
     public void TalkWithNpc(string npcName)
@@ -83,7 +84,7 @@ public class PlayerModifier : MonoBehaviour
         if (name == HEALTHY_SUBJECT)
         {
             gm.playerData.PlayerMaxEnergy++;
-        } 
+        }
     }
 
     public void GainFriend(string characterName)
@@ -96,7 +97,7 @@ public class PlayerModifier : MonoBehaviour
         else
         {
             gm.playerData.PlayerMaxEnergy += GAIN_ONE_FRIEND;
-        } 
+        }
 
         gm.playerData.PlayerFriendsList.Add(new FriendData(characterName, 0));
     }
@@ -110,7 +111,7 @@ public class PlayerModifier : MonoBehaviour
         else
         {
             gm.playerData.PlayerMaxEnergy += LOSE_ONE_FRIEND;
-        } 
+        }
 
         gm.playerData.PlayerFriendsList.Remove(gm.playerData.GetFriendData(friendName));
     }

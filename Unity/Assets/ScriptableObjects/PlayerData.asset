@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be423564b05d9a147b9d960f4d228628, type: 3}
   m_Name: PlayerData
   m_EditorClassIdentifier: 
-  spriteData: {fileID: 11400000, guid: edaa68c03c8cddf41a21af501083da6c, type: 2}
   playerName: none
   playerGenre: none
   playerSkill: none
-  playerEnergy: 0
+  playerEnergy: 100
   playerMaxEnergy: 100
   playerMentalHealth: 100
+  playerCurrentDay: 1
   playerFriendsList: []
   playerBackpack: []
