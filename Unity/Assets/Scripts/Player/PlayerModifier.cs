@@ -53,7 +53,7 @@ public class PlayerModifier : MonoBehaviour
     public void GoToSleep()
     {
         gm.playerData.PlayerEnergy = gm.playerData.PlayerMaxEnergy;
-        gm.playerData.AdvanceDay();
+        gm.playerData.AdvanceDay(); // isLoading = true -!- 
     }
 
     public void TalkWithNpc(string npcName)
