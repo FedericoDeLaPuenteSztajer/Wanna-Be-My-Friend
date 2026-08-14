@@ -4166,6 +4166,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gm: {fileID: 0}
+  nameInput: {fileID: 360189040}
   genresList: []
   skillsList: []
 --- !u!1 &1623874320
