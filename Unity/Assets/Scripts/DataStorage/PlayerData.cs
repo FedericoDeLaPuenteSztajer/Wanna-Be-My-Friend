@@ -24,6 +24,9 @@ public class PlayerData : ScriptableObject
     // Mental Health:
     [SerializeField] private int playerMentalHealth = 100;
 
+    // Time:
+    [SerializeField] private int playerCurrentDay = 1;
+
     // Friends:
     [SerializeField] private List<FriendData> playerFriendsList = new List<FriendData>(); // Name/Friendship level (0-5)
 
@@ -68,6 +71,12 @@ public class PlayerData : ScriptableObject
         set => playerMentalHealth = Mathf.Clamp(value, 0, 100); // Makes sure energy not subpasses the maximun 
     }
 
+    // Time
+    public int PlayerCurrentDay
+    {
+        get => playerCurrentDay;
+    }
+
     // Friends
     public List<FriendData> PlayerFriendsList
     {
@@ -87,6 +96,11 @@ public class PlayerData : ScriptableObject
         playerName = personalDataList["playerName"];
         playerGenre = personalDataList["playerGenre"];
         playerSkill = personalDataList["playerSkill"];
+    }
+
+    public void AdvanceDay()
+    {
+        playerCurrentDay++;
     }
 
     public FriendData GetFriendData(string friendName)
