@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] public SpriteData spriteData;
     [SerializeField] public PlayerManager playerManager;
     [SerializeField] public RenderCharacter renderCharacter;
+    [SerializeField] public TimeManager timeManager;
 
     // Obejct references:
     [SerializeField] public GameObject Player;
