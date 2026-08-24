@@ -39,25 +39,15 @@ public class TimeManager : MonoBehaviour
 
     public int CurrentMinute => Mathf.FloorToInt(totalCurrentTimeMinutes % 60f);
 
-    // ============================================================
-    // DAY LIMITS
-    // ============================================================
+    // Day Limits 
 
-    public float DayStartMinutes =>
-        dayStartHour * 60f + dayStartMinute;
+    public float DayStartMinutes => dayStartHour * 60f + dayStartMinute;
+    public float DayEndMinutes => dayEndHour * 60f + dayEndMinute;
 
-    public float DayEndMinutes =>
-        dayEndHour * 60f + dayEndMinute;
+    public float RemainingMinutes => Mathf.Max(0f, DayEndMinutes - totalCurrentTimeMinutes);
+    public bool HasTimeRemaining => totalCurrentTimeMinutes < DayEndMinutes;
 
-    public float RemainingMinutes =>
-        Mathf.Max(0f, DayEndMinutes - totalCurrentTimeMinutes);
-
-    public bool HasTimeRemaining =>
-        totalCurrentTimeMinutes < DayEndMinutes;
-
-    // ============================================================
-    // TIME STATE
-    // ============================================================
+    // Time State
 
     private bool isTimePaused;
     private bool isDayFinished;
@@ -65,34 +55,21 @@ public class TimeManager : MonoBehaviour
     public bool IsTimePaused => isTimePaused;
     public bool IsDayFinished => isDayFinished;
 
-    // ============================================================
-    // EVENTS
-    // ============================================================
+    // Events
 
-    /// <summary>
-    /// Se ejecuta cada vez que cambia el tiempo.
-    /// Parámetros: hora y minuto actuales.
-    /// </summary>
+    // It executes when time changes. Parameters: Current hour and minute
     public event Action<int, int> OnTimeChanged;
 
-    /// <summary>
-    /// Se ejecuta cuando el tiempo llega al final de la jornada.
-    /// </summary>
+    // It executes when day comes to an end
     public event Action OnTimeExpired;
 
-    /// <summary>
-    /// Se ejecuta cuando el tiempo se pausa.
-    /// </summary>
+    // It executes when time stops
     public event Action OnTimePaused;
 
-    /// <summary>
-    /// Se ejecuta cuando el tiempo vuelve a avanzar.
-    /// </summary>
+    // It executes when time resumes
     public event Action OnTimeResumed;
 
-    // ============================================================
-    // UNITY
-    // ============================================================
+    // Methods
 
     private void Awake()
     {
