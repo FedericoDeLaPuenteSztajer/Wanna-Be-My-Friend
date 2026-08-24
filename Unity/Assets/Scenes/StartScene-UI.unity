@@ -425,7 +425,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2102538379}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &400818513
@@ -444,7 +445,6 @@ MonoBehaviour:
   spriteData: {fileID: 11400000, guid: edaa68c03c8cddf41a21af501083da6c, type: 2}
   playerManager: {fileID: 994162241}
   renderCharacter: {fileID: 400818514}
-  dayCycleManager: {fileID: 400818515}
   Player: {fileID: 994162238}
   isLoading: 1
 --- !u!114 &400818514
@@ -1508,7 +1508,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 400818512}
     m_Modifications:
     - target: {fileID: 1141247622959001454, guid: 5cd79aeab31552f488c29e128138dc8d, type: 3}
       propertyPath: gm
@@ -1540,15 +1540,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5285506267800203097, guid: 5cd79aeab31552f488c29e128138dc8d, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5285506267800203097, guid: 5cd79aeab31552f488c29e128138dc8d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5285506267800203097, guid: 5cd79aeab31552f488c29e128138dc8d, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5285506267800203097, guid: 5cd79aeab31552f488c29e128138dc8d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1571,6 +1571,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5cd79aeab31552f488c29e128138dc8d, type: 3}
+--- !u!4 &2102538379 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5285506267800203097, guid: 5cd79aeab31552f488c29e128138dc8d, type: 3}
+  m_PrefabInstance: {fileID: 2102538378}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1579,4 +1584,3 @@ SceneRoots:
   - {fileID: 143844665}
   - {fileID: 402280598}
   - {fileID: 400818512}
-  - {fileID: 2102538378}
