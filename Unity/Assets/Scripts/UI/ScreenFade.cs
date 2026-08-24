@@ -18,7 +18,8 @@ public class ScreenFade : MonoBehaviour
 
     private IEnumerator BedFadeRoutine()
     {
-        isLoading = true; // Frenás el movimiento del jugador
+        GameManager.instance.isLoading = true;
+        // Frenás el movimiento del jugador
         float timer = 0f;
 
         // 1. PANTALLA A NEGRO (Fade In)
@@ -50,7 +51,8 @@ public class ScreenFade : MonoBehaviour
         }
         fadeSprite.color = new Color(0f, 0f, 0f, 0f); // Transparente otra vez
 
-        isLoading = false; // Devolvés el control al jugador
+        GameManager.instance.isLoading = false;
+        // Devolvés el control al jugador
         Debug.Log("El jugador se despertó.");
     }
 }
