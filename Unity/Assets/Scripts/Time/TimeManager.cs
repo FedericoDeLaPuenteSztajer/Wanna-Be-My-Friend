@@ -21,38 +21,39 @@ public class TimeManager : MonoBehaviour
     15:00 Final
     */
 
-    // Config
+    // 
+    // Configuration
     [Header("Day Configuration")]
-    [SerializeField] private float dayStartHour = 8;
-    [SerializeField] private float dayStartMinute = 0;
-
-    [SerializeField] private float dayEndHour = 15;
-    [SerializeField] private float dayEndMinute = 0;
+    [SerializeField] private int dayStartHour = 8;
+    [SerializeField] private int dayStartMinute = 0;
+    [SerializeField] private int dayEndHour = 15;
+    [SerializeField] private int dayEndMinute = 0;
 
     // Current Time
-    private float currentTimeMinutes;
+    private float totalCurrentTimeMinutes;
 
-    /// <summary>
-    /// Hora actual expresada en minutos desde las 00:00.
-    /// Ejemplo: 08:30 = 510 minutos.
-    /// </summary>
-    public float TotalCurrentTimeMinutes => currentTimeMinutes;
+    //
+    public float CurrentTimeMinutes => totalCurrentTimeMinutes;
 
-    public int TotalCurrentHour => Mathf.FloorToInt(currentTimeMinutes / 60f);
+    public int CurrentHour => Mathf.FloorToInt(totalCurrentTimeMinutes / 60f);
 
-    public int TotalCurrentMinute => Mathf.FloorToInt(currentTimeMinutes % 60f);
+    public int CurrentMinute => Mathf.FloorToInt(totalCurrentTimeMinutes % 60f);
 
     // ============================================================
     // DAY LIMITS
     // ============================================================
 
-    public float TotalDayStartMinutes => dayStartHour * 60f + dayStartMinute;
+    public float DayStartMinutes =>
+        dayStartHour * 60f + dayStartMinute;
 
-    public float TotalDayEndMinutes => dayEndHour * 60f + dayEndMinute;
+    public float DayEndMinutes =>
+        dayEndHour * 60f + dayEndMinute;
 
-    public float RemainingMinutes => Mathf.Max(0f, DayEndMinutes - currentTimeMinutes);
+    public float RemainingMinutes =>
+        Mathf.Max(0f, DayEndMinutes - totalCurrentTimeMinutes);
 
-    public bool HasTimeRemaining => currentTimeMinutes < DayEndMinutes;
+    public bool HasTimeRemaining =>
+        totalCurrentTimeMinutes < DayEndMinutes;
 
     // ============================================================
     // TIME STATE
@@ -89,6 +90,10 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     public event Action OnTimeResumed;
 
+    // ============================================================
+    // UNITY
+    // ============================================================
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -122,7 +127,7 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     private void AdvanceRealTime()
     {
-        currentTimeMinutes += Time.deltaTime / 60f;
+        totalCurrentTimeMinutes += Time.deltaTime / 60f;
 
         CheckTimeLimit();
         NotifyTimeChanged();
@@ -148,7 +153,7 @@ public class TimeManager : MonoBehaviour
 
         if (RemainingMinutes < minutes)
         {
-            currentTimeMinutes = DayEndMinutes;
+            totalCurrentTimeMinutes = DayEndMinutes;
 
             CheckTimeLimit();
             NotifyTimeChanged();
@@ -156,7 +161,7 @@ public class TimeManager : MonoBehaviour
             return false;
         }
 
-        currentTimeMinutes += minutes;
+        totalCurrentTimeMinutes += minutes;
 
         CheckTimeLimit();
         NotifyTimeChanged();
@@ -203,7 +208,7 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     public void StartDay()
     {
-        currentTimeMinutes = DayStartMinutes;
+        totalCurrentTimeMinutes = DayStartMinutes;
 
         isTimePaused = false;
         isDayFinished = false;
@@ -222,7 +227,7 @@ public class TimeManager : MonoBehaviour
         isDayFinished = true;
         isTimePaused = true;
 
-        currentTimeMinutes = DayEndMinutes;
+        totalCurrentTimeMinutes = DayEndMinutes;
 
         NotifyTimeChanged();
         OnTimeExpired?.Invoke();
@@ -234,10 +239,10 @@ public class TimeManager : MonoBehaviour
 
     private void CheckTimeLimit()
     {
-        if (currentTimeMinutes < DayEndMinutes)
+        if (totalCurrentTimeMinutes < DayEndMinutes)
             return;
 
-        currentTimeMinutes = DayEndMinutes;
+        totalCurrentTimeMinutes = DayEndMinutes;
 
         if (isDayFinished)
             return;
