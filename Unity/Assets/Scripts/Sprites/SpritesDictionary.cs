@@ -7,16 +7,16 @@ using UnityEngine;
 public class SpritesDictionary : ScriptableObject
 {
     [SerializeField]
-    private List<SpriteEntry> hairs;
+    public List<SpriteEntry> hairs { get; private set; }
 
     [SerializeField]
-    private List<SpriteEntry> shirts;
+    public List<SpriteEntry> shirts { get; private set; }
 
     [SerializeField]
-    private List<SpriteEntry> pants;
+    public List<SpriteEntry> pants { get; private set; }
 
     [SerializeField]
-    private List<SpriteEntry> shoes;
+    public List<SpriteEntry> shoes { get; private set; }
 
     public Sprite GetSpriteByID(int ID, List<SpriteEntry> list)
     {
@@ -37,6 +37,7 @@ public class SpriteEntry
 {
     [SerializeField]
     public int ID;
+
     [SerializeField]
     public Sprite sprite;
 

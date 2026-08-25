@@ -17,15 +17,12 @@ public class RenderCharacter : MonoBehaviour
 
     public void UpdateAppearance()
     {
-        hairRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.HairID, spritesDictionary.hairs);
-        shirtRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.ShirtID, spritesDictionary.shirts);
-        pantsRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.PantsID, spritesDictionary.pants);
-        shoesRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.ShoesID, spritesDictionary.shoes);
-        //
-        //Debug.Log("HairColorRGBA: "+ spriteData.HairColorRGBA);
-        //Debug.Log("SkinColorRGBA: "+ spriteData.SkinColorRGBA);
-        hairRenderer.color = spriteData.HairColorRGBA;
-        bodyRenderer.color = spriteData.SkinColorRGBA;
+        hairRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.hairID, spritesDictionary.hairs);
+        shirtRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.shirtID, spritesDictionary.shirts);
+        pantsRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.pantsID, spritesDictionary.pants);
+        shoesRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.shoesID, spritesDictionary.shoes);
+        hairRenderer.color = spriteData.hairColorRGBA;
+        bodyRenderer.color = spriteData.skinColorRGBA;
 
     }
 
