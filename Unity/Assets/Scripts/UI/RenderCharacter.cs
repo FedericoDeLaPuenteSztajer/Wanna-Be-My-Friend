@@ -4,10 +4,11 @@ using UnityEngine;
 public class RenderCharacter : MonoBehaviour
 {
 
+    [Header("Scriptable Objects")]
     [SerializeField] public SpriteData spriteData;
     [SerializeField] public SpritesDictionary spritesDictionary;
 
-    //
+    [Header("Body Parts")]
     [SerializeField] public SpriteRenderer hairRenderer;
     [SerializeField] public SpriteRenderer bodyRenderer;
     [SerializeField] public SpriteRenderer shirtRenderer;
@@ -16,13 +17,13 @@ public class RenderCharacter : MonoBehaviour
 
     public void UpdateAppearance()
     {
-        hairRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.HairID, spritesDictionary.Hairs);
-        shirtRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.ShirtID, spritesDictionary.Shirts);
-        pantsRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.PantsID, spritesDictionary.Pants);
-        shoesRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.ShoesID, spritesDictionary.Shoes);
+        hairRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.HairID, spritesDictionary.hairs);
+        shirtRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.ShirtID, spritesDictionary.shirts);
+        pantsRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.PantsID, spritesDictionary.pants);
+        shoesRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.ShoesID, spritesDictionary.shoes);
         //
-        Debug.Log("HairColorRGBA: "+ spriteData.HairColorRGBA);//spriteData.SkinColorRGBA
-        Debug.Log("SkinColorRGBA: "+ spriteData.SkinColorRGBA);
+        //Debug.Log("HairColorRGBA: "+ spriteData.HairColorRGBA);
+        //Debug.Log("SkinColorRGBA: "+ spriteData.SkinColorRGBA);
         hairRenderer.color = spriteData.HairColorRGBA;
         bodyRenderer.color = spriteData.SkinColorRGBA;
 

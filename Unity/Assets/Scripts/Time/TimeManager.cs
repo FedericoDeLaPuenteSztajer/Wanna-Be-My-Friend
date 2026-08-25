@@ -30,13 +30,9 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private int dayEndMinute = 0;
 
     // Current Time
-    private float totalCurrentTimeMinutes;
-
-    //
-    public float CurrentTimeMinutes => totalCurrentTimeMinutes;
+    public float totalCurrentTimeMinutes {get; private set;} 
 
     public int CurrentHour => Mathf.FloorToInt(totalCurrentTimeMinutes / 60f);
-
     public int CurrentMinute => Mathf.FloorToInt(totalCurrentTimeMinutes % 60f);
 
     // Day Limits 
@@ -69,8 +65,6 @@ public class TimeManager : MonoBehaviour
     // It executes when time resumes
     public event Action OnTimeResumed;
 
-    // Methods
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -85,8 +79,9 @@ public class TimeManager : MonoBehaviour
 
     private void Update()
     {
-        if (isTimePaused || isDayFinished)
-            return;
+        if (!isTimePaused || !isDayFinished){
+            //
+        }
 
         AdvanceRealTime();
     }

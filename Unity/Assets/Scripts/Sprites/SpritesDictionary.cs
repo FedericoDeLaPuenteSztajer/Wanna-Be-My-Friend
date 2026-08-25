@@ -1,39 +1,22 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Contains all the Sprites for characters of the entire game. 
+// Contains all the Sprites for characters of the entire game.
 
 [CreateAssetMenu(fileName = "new SpritesDictionary", menuName = "Sprites Dictionary")]
 public class SpritesDictionary : ScriptableObject
 {
-    [SerializeField] private List<SpriteEntry> hairs;
-    [SerializeField] private List<SpriteEntry> shirts;
-    [SerializeField] private List<SpriteEntry> pants;
-    [SerializeField] private List<SpriteEntry> shoes;
+    [SerializeField]
+    private List<SpriteEntry> hairs;
 
-    public List<SpriteEntry> Hairs
-    {
-        get => hairs;
-        set => hairs = value;
-    }
+    [SerializeField]
+    private List<SpriteEntry> shirts;
 
-    public List<SpriteEntry> Shirts
-    {
-        get => shirts;
-        set => shirts = value;
-    }
+    [SerializeField]
+    private List<SpriteEntry> pants;
 
-    public List<SpriteEntry> Pants
-    {
-        get => pants;
-        set => pants = value;
-    }
-
-    public List<SpriteEntry> Shoes
-    {
-        get => shoes;
-        set => shoes = value;
-    }
+    [SerializeField]
+    private List<SpriteEntry> shoes;
 
     public Sprite GetSpriteByID(int ID, List<SpriteEntry> list)
     {
@@ -52,8 +35,10 @@ public class SpritesDictionary : ScriptableObject
 [System.Serializable]
 public class SpriteEntry
 {
-    [SerializeField] public int ID;
-    [SerializeField] public Sprite sprite;
+    [SerializeField]
+    public int ID;
+    [SerializeField]
+    public Sprite sprite;
 
     public SpriteEntry(int ID, Sprite sprite)
     {
