@@ -406,6 +406,7 @@ GameObject:
   - component: {fileID: 400818513}
   - component: {fileID: 400818514}
   - component: {fileID: 400818515}
+  - component: {fileID: 400818516}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -480,6 +481,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeCanvasGroup: {fileID: 0}
   fadeDuration: 1
+--- !u!114 &400818516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400818511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d884457e7ae8b604c95d0263b47dca1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dayStartHour: 8
+  dayStartMinute: 0
+  dayEndHour: 22
+  dayEndMinute: 0
 --- !u!1 &402280595
 GameObject:
   m_ObjectHideFlags: 0
