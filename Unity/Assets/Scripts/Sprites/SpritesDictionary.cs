@@ -6,20 +6,15 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "new SpritesDictionary", menuName = "Sprites Dictionary")]
 public class SpritesDictionary : ScriptableObject
 {
-    [SerializeField]
-    public List<SpriteEntry> hairs { get; private set; }
-
-    [SerializeField]
-    public List<SpriteEntry> shirts { get; private set; }
-
-    [SerializeField]
-    public List<SpriteEntry> pants { get; private set; }
-
-    [SerializeField]
-    public List<SpriteEntry> shoes { get; private set; }
+    [field: SerializeField] public List<SpriteEntry> hairs { get; private set; }
+    [field: SerializeField] public List<SpriteEntry> shirts { get; private set; }
+    [field: SerializeField] public List<SpriteEntry> pants { get; private set; }
+    [field: SerializeField] public List<SpriteEntry> shoes { get; private set; }
 
     public Sprite GetSpriteByID(int ID, List<SpriteEntry> list)
     {
+        if (list == null) return null;
+
         for (int i = 0; i < list.Count; i++)
         {
             if (list[i].ID == ID)
@@ -27,7 +22,6 @@ public class SpritesDictionary : ScriptableObject
                 return list[i].sprite;
             }
         }
-
         return null;
     }
 }
@@ -35,11 +29,8 @@ public class SpritesDictionary : ScriptableObject
 [System.Serializable]
 public class SpriteEntry
 {
-    [SerializeField]
-    public int ID;
-
-    [SerializeField]
-    public Sprite sprite;
+    [SerializeField] public int ID;
+    [SerializeField] public Sprite sprite;
 
     public SpriteEntry(int ID, Sprite sprite)
     {
