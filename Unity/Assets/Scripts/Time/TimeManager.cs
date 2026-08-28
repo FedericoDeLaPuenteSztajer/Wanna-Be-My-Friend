@@ -5,54 +5,54 @@ using UnityEngine;
 
 public class TimeManager : MonoBehaviour
 {
-    public static TimeManager Instance { get; private set; }
+    //public static TimeManager Instance { get; private set; } -!-
+    [SerializeField] public GameManager gameManager;
 
-    /*
-    08:00 Inicio
-    08:00 + 10m = 08:10 → Recreo 1
-    08:10 + 90m = 09:40 → Clase 1
-    09:40 + 10m = 09:50 → Recreo 2
-    09:50 + 90m = 11:20 → Clase 2 
-    11:20 + 10m = 11:30 → Recreo 3
-    11:30 + 100m = 13:10 → Almuerzo
-    13:10 + 10m = 13:20 → Recreo 4
-    13:20 + 90m = 14:50 → Clase 3 
-    14:50 + 10m = 15:00 → Recreo 5
+    /* Schedule
+    08:00 Start
+    08:00 + 10m = 08:10 → Break 1
+    08:10 + 90m = 09:40 → Class 1
+    09:40 + 10m = 09:50 → Break 2
+    09:50 + 90m = 11:20 → Class 2
+    11:20 + 10m = 11:30 → Break 3
+    11:30 + 100m = 13:10 → Lunch
+    13:10 + 10m = 13:20 → Break 4
+    13:20 + 90m = 14:50 → Class 3
+    14:50 + 10m = 15:00 → Break 5
     15:00 Final
     */
 
-    // 
     // Configuration
     [Header("Day Configuration")]
-    [SerializeField] private int dayStartHour = 8;
-    [SerializeField] private int dayStartMinute = 0;
-    [SerializeField] private int dayEndHour = 15;
-    [SerializeField] private int dayEndMinute = 0;
+    [SerializeField]
+    private int dayStartHour = 8;
 
-    // Current Time
-    public float totalCurrentTimeMinutes {get; private set;} 
+    [SerializeField]
+    private int dayStartMinute = 0;
 
-    public int CurrentHour => Mathf.FloorToInt(totalCurrentTimeMinutes / 60f);
-    public int CurrentMinute => Mathf.FloorToInt(totalCurrentTimeMinutes % 60f);
+    [SerializeField]
+    private int dayEndHour = 15;
 
-    // Day Limits 
+    [SerializeField]
+    private int dayEndMinute = 0;
 
-    public float DayStartMinutes => dayStartHour * 60f + dayStartMinute;
-    public float DayEndMinutes => dayEndHour * 60f + dayEndMinute;
+    // Current Time:
+    public float totalCurrentTimeMinutes { get; private set; }
+    public int currentHour => Mathf.FloorToInt(totalCurrentTimeMinutes / 60f);
+    public int currentMinute => Mathf.FloorToInt(totalCurrentTimeMinutes % 60f);
 
-    public float RemainingMinutes => Mathf.Max(0f, DayEndMinutes - totalCurrentTimeMinutes);
-    public bool HasTimeRemaining => totalCurrentTimeMinutes < DayEndMinutes;
+    // Day Limits:
+    public float dayStartMinutes => dayStartHour * 60f + dayStartMinute;
+    public float dayEndMinutes => dayEndHour * 60f + dayEndMinute;
 
-    // Time State
+    public float remainingMinutes => Mathf.Max(0f, DayEndMinutes - totalCurrentTimeMinutes);
+    public bool hasTimeRemaining => totalCurrentTimeMinutes < DayEndMinutes;
 
-    private bool isTimePaused;
-    private bool isDayFinished;
+    // Time State:
+    public bool isTimePaused { get; private set; }
+    public bool isDayFinished { get; private set; }
 
-    public bool IsTimePaused => isTimePaused;
-    public bool IsDayFinished => isDayFinished;
-
-    // Events
-
+    /* Events: -!-
     // It executes when time changes. Parameters: Current hour and minute
     public event Action<int, int> OnTimeChanged;
 
@@ -64,7 +64,9 @@ public class TimeManager : MonoBehaviour
 
     // It executes when time resumes
     public event Action OnTimeResumed;
-
+    */
+    
+    /* -!-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -76,14 +78,15 @@ public class TimeManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
+    */
 
     private void Update()
     {
-        if (!isTimePaused || !isDayFinished){
-            //
+        if (!isTimePaused || !isDayFinished)
+        {
+            totalCurrentTimeMinutes += Time.deltaTime / 60f;
         }
 
-        AdvanceRealTime();
     }
 
     // ============================================================
@@ -97,7 +100,7 @@ public class TimeManager : MonoBehaviour
     /// 1 segundo real = 1 segundo del juego.
     /// 10 minutos reales = 10 minutos del juego.
     /// </summary>
-    private void AdvanceRealTime()
+    private void ConsumeTime()
     {
         totalCurrentTimeMinutes += Time.deltaTime / 60f;
 
@@ -115,7 +118,7 @@ public class TimeManager : MonoBehaviour
     /// Se utiliza para actividades que tienen una duración fija,
     /// como asistir a una clase o estudiar.
     /// </summary>
-    public bool ConsumeTime(float minutes)
+    public bool AdvanceRealTime(float minutes)
     {
         if (minutes <= 0f)
             return false;
@@ -147,12 +150,6 @@ public class TimeManager : MonoBehaviour
 
     public void PauseTime()
     {
-        if (isDayFinished)
-            return;
-
-        if (isTimePaused)
-            return;
-
         isTimePaused = true;
 
         OnTimePaused?.Invoke();
