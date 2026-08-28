@@ -6,7 +6,8 @@ using UnityEngine;
 public class TimeManager : MonoBehaviour
 {
     //public static TimeManager Instance { get; private set; } -!-
-    [SerializeField] public GameManager gameManager;
+    [SerializeField]
+    public GameManager gameManager;
 
     /* Schedule
     08:00 Start
@@ -45,8 +46,8 @@ public class TimeManager : MonoBehaviour
     public float dayStartMinutes => dayStartHour * 60f + dayStartMinute;
     public float dayEndMinutes => dayEndHour * 60f + dayEndMinute;
 
-    public float remainingMinutes => Mathf.Max(0f, DayEndMinutes - totalCurrentTimeMinutes);
-    public bool hasTimeRemaining => totalCurrentTimeMinutes < DayEndMinutes;
+    public float remainingMinutes => Mathf.Max(0f, dayEndMinutes - totalCurrentTimeMinutes);
+    public bool hasTimeRemaining => totalCurrentTimeMinutes < dayEndMinutes;
 
     // Time State:
     public bool isTimePaused { get; private set; }
@@ -65,7 +66,7 @@ public class TimeManager : MonoBehaviour
     // It executes when time resumes
     public event Action OnTimeResumed;
     */
-    
+
     /* -!-
     private void Awake()
     {
@@ -85,63 +86,24 @@ public class TimeManager : MonoBehaviour
         if (!isTimePaused || !isDayFinished)
         {
             totalCurrentTimeMinutes += Time.deltaTime / 60f;
+            if (!hasTimeRemaining)
+            {
+                isDayFinished = true;
+            }
         }
-
     }
 
-    // ============================================================
-    // REAL TIME
-    // ============================================================
-
-    /// <summary>
-    /// Avanza el reloj del juego exactamente a la misma velocidad
-    /// que el tiempo real.
-    ///
-    /// 1 segundo real = 1 segundo del juego.
-    /// 10 minutos reales = 10 minutos del juego.
-    /// </summary>
-    private void ConsumeTime()
+    public bool AdvanceCertainTime(float minutesAdvanced)
     {
-        totalCurrentTimeMinutes += Time.deltaTime / 60f;
+        bool hasAvanced = false;
 
-        CheckTimeLimit();
-        NotifyTimeChanged();
-    }
-
-    // ============================================================
-    // TIME CONSUMPTION
-    // ============================================================
-
-    /// <summary>
-    /// Consume una cantidad determinada de minutos.
-    ///
-    /// Se utiliza para actividades que tienen una duración fija,
-    /// como asistir a una clase o estudiar.
-    /// </summary>
-    public bool AdvanceRealTime(float minutes)
-    {
-        if (minutes <= 0f)
-            return false;
-
-        if (isDayFinished)
-            return false;
-
-        if (RemainingMinutes < minutes)
+        if (minutesAdvanced <= 0f || isDayFinished)
         {
-            totalCurrentTimeMinutes = DayEndMinutes;
-
-            CheckTimeLimit();
-            NotifyTimeChanged();
-
-            return false;
+            totalCurrentTimeMinutes += minutesAdvanced;
+            hasAvanced = true;
         }
 
-        totalCurrentTimeMinutes += minutes;
-
-        CheckTimeLimit();
-        NotifyTimeChanged();
-
-        return true;
+        return hasAvanced;
     }
 
     // ============================================================
