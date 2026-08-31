@@ -7,31 +7,44 @@ using UnityEngine;
 public class PlayerData : ScriptableObject
 {
     // Constraints:
-    [SerializeField] private const int TOTAL_MAX_ENERGY = 250;
-    [SerializeField] private const int TOTAL_MIN_ENERGY = 100;
+    [SerializeField]
+    private const int TOTAL_MAX_ENERGY = 250;
 
+    [SerializeField]
+    private const int TOTAL_MIN_ENERGY = 100;
 
+    // Personal Data:
+    [SerializeField]
+    private string playerName = "none";
 
-    // Personal Data: 
-    [SerializeField] private string playerName = "none";
-    [SerializeField] private string playerGenre = "none";
-    [SerializeField] private string playerSkill = "none"; //Doesn't works by now, only visual -!-
+    [SerializeField]
+    private string playerGenre = "none";
+
+    [SerializeField]
+    private string playerSkill = "none"; //Doesn't works by now, only visual -!-
 
     // Energy:
-    [SerializeField] private int playerEnergy = 0; //When turn 0 or less goes home
-    [SerializeField] private int playerMaxEnergy = 100;
+    [SerializeField]
+    private int playerEnergy = 0; //When turn 0 or less goes home
+
+    [SerializeField]
+    private int playerMaxEnergy = 100;
 
     // Mental Health:
-    [SerializeField] private int playerMentalHealth = 100;
+    [SerializeField]
+    private int playerMentalHealth = 100;
 
     // Time:
-    [SerializeField] private int playerCurrentDay = 1;
+    [SerializeField]
+    private int playerCurrentDay = 1;
 
     // Friends:
-    [SerializeField] private List<FriendData> playerFriendsList = new List<FriendData>(); // Name/Friendship level (0-5)
+    [SerializeField]
+    private List<FriendData> playerFriendsList = new List<FriendData>(); // Name/Friendship level (0-5)
 
     // Backpack:
-    [SerializeField] private List<string> playerBackpack = new List<string>();
+    [SerializeField]
+    private List<string> playerBackpack = new List<string>();
 
     // Personal Data
     public string PlayerName
@@ -56,7 +69,7 @@ public class PlayerData : ScriptableObject
     public int PlayerMaxEnergy
     {
         get => playerMaxEnergy;
-        set => playerMaxEnergy = Mathf.Max(TOTAL_MIN_ENERGY, TOTAL_MAX_ENERGY); // Makes sure never turns more or less than the range 
+        set => playerMaxEnergy = Mathf.Max(TOTAL_MIN_ENERGY, TOTAL_MAX_ENERGY); // Makes sure never turns more or less than the range
     }
     public int PlayerEnergy
     {
@@ -68,7 +81,7 @@ public class PlayerData : ScriptableObject
     public int PlayerMentalHealth
     {
         get => playerMentalHealth;
-        set => playerMentalHealth = Mathf.Clamp(value, 0, 100); // Makes sure energy not subpasses the maximun 
+        set => playerMentalHealth = Mathf.Clamp(value, 0, 100); // Makes sure energy not subpasses the maximun
     }
 
     // Time
@@ -109,7 +122,8 @@ public class PlayerData : ScriptableObject
 
         for (int i = 0; i < playerFriendsList.Count; i++)
         {
-            friendData = playerFriendsList[i].friendName == friendName ? playerFriendsList[i] : null;
+            friendData =
+                playerFriendsList[i].friendName == friendName ? playerFriendsList[i] : null;
         }
 
         return friendData;
@@ -119,8 +133,11 @@ public class PlayerData : ScriptableObject
 [System.Serializable]
 public class FriendData
 {
-    [SerializeField] public string friendName;
-    [SerializeField] public int friendshipLevel;
+    [SerializeField]
+    public string friendName;
+
+    [SerializeField]
+    public int friendshipLevel;
 
     public FriendData(string friendName, int friendshipLevel)
     {
