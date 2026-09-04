@@ -12,3 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a084e3d908783d49800c7cc8117381a, type: 3}
   m_Name: SpritesDictionary
   m_EditorClassIdentifier: 
+  hairs:
+  - ID: 1
+    sprite: {fileID: 21300000, guid: fdf0fbfff2a44fd4c932e07434ddbf1f, type: 3}
+  shirts: []
+  pants: []
+  shoes: []

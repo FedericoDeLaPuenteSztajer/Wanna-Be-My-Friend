@@ -49,7 +49,6 @@ public class SpritesDictionary : ScriptableObject
         {
             if (list[i].ID == ID)
             {
-                Debug.Log("Hair id: "+list[i].sprite);
                 return list[i].sprite;
             }
         }

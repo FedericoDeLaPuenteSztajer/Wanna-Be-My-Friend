@@ -73,22 +73,21 @@ public class CharacterCreation : MonoBehaviour
 
     public void NewCharacter()
     {
-        string playerName = nameInput.text;
+        bool able = false;
 
-        bool able = playerName.Length >= MIN_NAME_LETTERS &&
-                    playerName.Length <= MAX_NAME_LETTERS;
+        // Validations:
+        able = name.Length <= MAX_NAME_LETTERS && name.Length >= MIN_NAME_LETTERS;
 
         if (!able)
         {
-            Debug.Log("Name must be between 2 and 20 characters, try again");
+            Debug.Log("Name must be between 2 and 20 characters, try again"); // Make it an advice to player -!- 
             return;
         }
 
-        personalDataList["playerName"] = playerName;
-
+        // Action:
         gm.playerData.GenerateIdentity(personalDataList);
         gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
 
-        Debug.Log("Player identity generated.");
+        Debug.Log("Player indentity generated.");
     }
 }
