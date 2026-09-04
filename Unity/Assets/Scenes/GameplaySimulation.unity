@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 390223848}
   - component: {fileID: 390223847}
   - component: {fileID: 390223846}
+  - component: {fileID: 390223849}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -215,6 +216,21 @@ Transform:
   - {fileID: 1392275195}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &390223849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 390223845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8f1f2508978af54785f8ce1854d2a51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeSprite: {fileID: 1392275196}
+  fadeDuration: 1
+  waitTime: 2
 --- !u!1001 &828094170
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -269,13 +285,33 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3532038029814508261, guid: 2183566c8c82d3d42a44d042cd24f218, type: 3}
       propertyPath: m_IsTrigger
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1042615283292123057, guid: 2183566c8c82d3d42a44d042cd24f218, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 828094172}
   m_SourcePrefab: {fileID: 100100000, guid: 2183566c8c82d3d42a44d042cd24f218, type: 3}
+--- !u!1 &828094171 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1042615283292123057, guid: 2183566c8c82d3d42a44d042cd24f218, type: 3}
+  m_PrefabInstance: {fileID: 828094170}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &828094172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 828094171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c33a7a72870f0c41b4f132fccd0c65a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1392275194
 GameObject:
   m_ObjectHideFlags: 0
