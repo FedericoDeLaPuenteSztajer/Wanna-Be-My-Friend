@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,16 +8,40 @@ using UnityEngine;
 public class SpritesDictionary : ScriptableObject
 {
     [SerializeField]
-    public List<SpriteEntry> hairs { get; private set; }
+    private List<SpriteEntry> hairs;
 
     [SerializeField]
-    public List<SpriteEntry> shirts { get; private set; }
+    private List<SpriteEntry> shirts;
 
     [SerializeField]
-    public List<SpriteEntry> pants { get; private set; }
+    private List<SpriteEntry> pants;
 
     [SerializeField]
-    public List<SpriteEntry> shoes { get; private set; }
+    private List<SpriteEntry> shoes;
+
+    public List<SpriteEntry> Hairs
+    {
+        get => hairs;
+        //set => hairs = value;
+    }
+
+    public List<SpriteEntry> Shirts
+    {
+        get => shirts;
+        //set => hairs = value;
+    }
+
+    public List<SpriteEntry> Pants
+    {
+        get => pants;
+        //set => hairs = value;
+    }
+
+    public List<SpriteEntry> Shoes
+    {
+        get => shoes;
+        //set => hairs = value;
+    }
 
     public Sprite GetSpriteByID(int ID, List<SpriteEntry> list)
     {
@@ -24,6 +49,7 @@ public class SpritesDictionary : ScriptableObject
         {
             if (list[i].ID == ID)
             {
+                Debug.Log("Hair id: "+list[i].sprite);
                 return list[i].sprite;
             }
         }

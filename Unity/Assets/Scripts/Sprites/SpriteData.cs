@@ -4,7 +4,7 @@ using UnityEngine;
 // Contains all the design data of the character
 
 [CreateAssetMenu(fileName = "new SpriteData", menuName = "Sprite Data")]
-public class SpriteData : ScriptableObject 
+public class SpriteData : ScriptableObject
 {
     [SerializeField] public int hairID {get; private set;} = 0;
     [SerializeField] public int shirtID {get; private set;} = 0;
