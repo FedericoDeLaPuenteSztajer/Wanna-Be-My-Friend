@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/GameplaySimulation.unity
     guid: 36494025131ee2e4596640ae50ed2086
   - enabled: 1
-    path: Assets/Scenes/CharacterDesignScene-UI.unity
+    path: Assets/Scenes/DESIGNER_CharacterDesignScene-UI.unity
     guid: ebae2346bf75a594597b7f29bb4b6613
   - enabled: 0
     path: Assets/Scenes-develop/SettingsScene.unity
