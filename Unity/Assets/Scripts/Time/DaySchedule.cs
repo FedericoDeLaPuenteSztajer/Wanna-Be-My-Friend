@@ -15,7 +15,7 @@ public class DaySchedule : ScriptableObject
             Lunch,
         }
 
-        [Header("Event info")]
+        [Header("Event Data")]
         public ScheduleType type;
         public string eventName;
 
