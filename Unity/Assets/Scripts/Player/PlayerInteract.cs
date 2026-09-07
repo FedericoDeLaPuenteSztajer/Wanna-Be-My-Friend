@@ -1,7 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-
-
 //using System.Diagnostics;
 using UnityEngine;
 
@@ -32,15 +30,21 @@ public class PlayerInteract : MonoBehaviour
         }
     }
 
-    public void OnInteract()
+public void OnInteract()
     {
         Debug.Log("ON INTERACT SE EJECUTÓ");
+
+        Debug.Log("gm.isLoading = " + gm.isLoading);
+        Debug.Log("Objetos cercanos = " + nearInteractiveObjects.Count);
+        Debug.Log("Timer = " + timer);
+
         if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
             timer = 0;
 
             GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
-            Debug.Log("Interacting with " + interactiveObject);
+
+            Debug.Log("Interacting with " + interactiveObject.name);
 
             switch (interactiveObject.name)
             {
@@ -53,6 +57,7 @@ public class PlayerInteract : MonoBehaviour
             }
         }
     }
+
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
