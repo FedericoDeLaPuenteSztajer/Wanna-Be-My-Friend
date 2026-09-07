@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 
+
 //using System.Diagnostics;
 using UnityEngine;
 
@@ -45,6 +46,7 @@ public class PlayerInteract : MonoBehaviour
             {
                 case BED:
                     {
+                        Debug.Log("SE DETECTÓ LA CAMA");
                         playerModifierReference.GoToSleep();
                         break;
                     }
