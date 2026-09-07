@@ -6,7 +6,7 @@ public class ScreenFade : MonoBehaviour
 {
     [Header("Configuración")]
     [SerializeField] private SpriteRenderer fadeSprite;
-    [SerializeField] private float defaultFadeDuration = 1f;
+    [SerializeField] private float defaultFadeDuration = 0.5f;
     [SerializeField] private float defaultWaitTime = 0f;
 
     private bool isFading = false;
