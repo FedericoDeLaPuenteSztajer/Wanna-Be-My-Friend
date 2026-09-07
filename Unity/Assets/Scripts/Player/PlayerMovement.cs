@@ -8,7 +8,7 @@ using static UnityEngine.InputSystem.DefaultInputActions;
 public class PlayerMovement : MonoBehaviour
 {
     public PlayerSoundController playerSoundController;
-    
+
     public GameManager gm;
 
     private Rigidbody2D rb;
@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float normalSpeed = 5f;
     [SerializeField] private float sprintSpeed = 10f;
+
     private float actualSpeed = 0f;
 
     void Start()
@@ -26,16 +27,22 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (!gm.isLoading) {
+        if (!gm.isLoading)
+        {
             rb.velocity = moveInput * actualSpeed;
+        }
+        else
+        {
+            rb.velocity = Vector2.zero;
         }
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
+        moveInput = context.ReadValue<Vector2>();
+
         if (!gm.isLoading)
         {
-            moveInput = context.ReadValue<Vector2>();
             playerSoundController.playMovimiento();
         }
     }
@@ -51,6 +58,4 @@ public class PlayerMovement : MonoBehaviour
             actualSpeed = normalSpeed;
         }
     }
-
-
 }

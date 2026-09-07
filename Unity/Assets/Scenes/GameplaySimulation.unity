@@ -229,8 +229,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fadeSprite: {fileID: 1392275196}
-  fadeDuration: 1
-  waitTime: 2
+  defaultFadeDuration: 1
+  defaultWaitTime: 0
 --- !u!1001 &828094170
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -312,6 +312,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c33a7a72870f0c41b4f132fccd0c65a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fadeDuration: 2
+  sleepTime: 4
 --- !u!1 &1392275194
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,68 +3,69 @@ using UnityEngine;
 
 public class ScreenFade : MonoBehaviour
 {
-    [Header("Configuración del Fade")]
+    [Header("Configuración")]
     [SerializeField] private SpriteRenderer fadeSprite;
-    [SerializeField] private float fadeDuration = 1.0f;
-    [SerializeField] private float waitTime = 2.0f;
+
+    [SerializeField] private float defaultFadeDuration = 1f;
+    [SerializeField] private float defaultWaitTime = 0f;
 
     private bool isFading = false;
 
-    public void StartBedFade()
+    public void StartFade()
     {
-        // Si ya está ocurriendo un fade, no hacer otro
+        StartFade(defaultFadeDuration, defaultWaitTime);
+    }
+
+    public void StartFade(float fadeDuration)
+    {
+        StartFade(fadeDuration, defaultWaitTime);
+    }
+     
+    public void StartFade(float fadeDuration, float waitTime)
+    {
         if (isFading)
             return;
 
-        StartCoroutine(BedFadeRoutine());
+        StartCoroutine(FadeRoutine(fadeDuration, waitTime));
     }
 
-    private IEnumerator BedFadeRoutine()
+    private IEnumerator FadeRoutine(float fadeDuration, float waitTime)
     {
         isFading = true;
 
         GameManager.instance.isLoading = true;
+        // FADE A NEGRO
 
-        float timer = 0f; //PANTALLA A NEGRO
-
-        while (timer < fadeDuration)
-        {
-            timer += Time.deltaTime;
-
-            float alpha = Mathf.Clamp01(timer / fadeDuration);
-
-            fadeSprite.color = new Color(0f, 0f, 0f, alpha);
-
-            yield return null;
-        }
-
-        fadeSprite.color = new Color(0f, 0f, 0f, 1f);// Nos aseguramos de llegar a negro completo
-        
-
-        Debug.Log("El jugador está durmiendo...");
+        yield return Fade(0f, 1f, fadeDuration);
         // ESPERA EN NEGRO
 
-        yield return new WaitForSeconds(waitTime);// 3. VOLVER A MOSTRAR
+        yield return new WaitForSeconds(waitTime);
+        // FADE A NORMALIDAD
 
-        timer = 0f;
-
-        while (timer < fadeDuration)
-        {
-            timer += Time.deltaTime;
-
-            float alpha = Mathf.Clamp01(1f - (timer / fadeDuration));
-
-            fadeSprite.color = new Color(0f, 0f, 0f, alpha);
-
-            yield return null;
-        }
-
-        fadeSprite.color = new Color(0f, 0f, 0f, 0f);// Transparente x completo        
+        yield return Fade(1f, 0f, fadeDuration);
 
         GameManager.instance.isLoading = false;
 
         isFading = false;
+    }
 
-        Debug.Log("El jugador se despertó.");
+    private IEnumerator Fade(float startAlpha, float endAlpha, float duration)
+    {
+        float timer = 0f;
+
+        while (timer < duration)
+        {
+            timer += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(timer / duration);
+            float alpha = Mathf.Lerp(startAlpha, endAlpha, progress);
+
+            fadeSprite.color = new Color(0f, 0f, 0f, alpha);
+
+            yield return null;
+        }
+
+        // valor final
+        fadeSprite.color = new Color(0f, 0f, 0f, endAlpha);
     }
 }
