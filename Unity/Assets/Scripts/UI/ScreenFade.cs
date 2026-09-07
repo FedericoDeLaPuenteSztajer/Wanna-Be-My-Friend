@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -5,7 +6,6 @@ public class ScreenFade : MonoBehaviour
 {
     [Header("Configuración")]
     [SerializeField] private SpriteRenderer fadeSprite;
-
     [SerializeField] private float defaultFadeDuration = 1f;
     [SerializeField] private float defaultWaitTime = 0f;
 
@@ -20,27 +20,34 @@ public class ScreenFade : MonoBehaviour
     {
         StartFade(fadeDuration, defaultWaitTime);
     }
-     
+
     public void StartFade(float fadeDuration, float waitTime)
     {
         if (isFading)
             return;
 
-        StartCoroutine(FadeRoutine(fadeDuration, waitTime));
+        StartCoroutine(FadeRoutine(fadeDuration, waitTime, null));
     }
 
-    private IEnumerator FadeRoutine(float fadeDuration, float waitTime)
+    public void StartFade(float fadeDuration, float waitTime, Action action)
+    {
+        if (isFading)
+            return;
+
+        StartCoroutine(FadeRoutine(fadeDuration, waitTime, action));
+    }
+
+    private IEnumerator FadeRoutine(float fadeDuration, float waitTime, Action action)
     {
         isFading = true;
 
         GameManager.instance.isLoading = true;
-        // FADE A NEGRO
 
         yield return Fade(0f, 1f, fadeDuration);
-        // ESPERA EN NEGRO
+
+        action?.Invoke();
 
         yield return new WaitForSeconds(waitTime);
-        // FADE A NORMALIDAD
 
         yield return Fade(1f, 0f, fadeDuration);
 
@@ -65,7 +72,6 @@ public class ScreenFade : MonoBehaviour
             yield return null;
         }
 
-        // valor final
         fadeSprite.color = new Color(0f, 0f, 0f, endAlpha);
     }
 }

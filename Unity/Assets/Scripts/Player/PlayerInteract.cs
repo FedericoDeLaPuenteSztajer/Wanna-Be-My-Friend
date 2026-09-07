@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+
 //using System.Diagnostics;
 using UnityEngine;
 
@@ -32,6 +33,7 @@ public class PlayerInteract : MonoBehaviour
 
     public void OnInteract()
     {
+        Debug.Log("ON INTERACT SE EJECUTÓ");
         if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
             timer = 0;
