@@ -31,25 +31,38 @@ public class ScreenFade : MonoBehaviour
 
     public void StartFade(float fadeDuration, float waitTime, Action action)
     {
+        Debug.Log("START FADE SE EJECUTÓ");
+
         if (isFading)
+        {
+            Debug.Log("YA HAY UN FADE EN CURSO");
             return;
+        }
 
         StartCoroutine(FadeRoutine(fadeDuration, waitTime, action));
     }
 
     private IEnumerator FadeRoutine(float fadeDuration, float waitTime, Action action)
     {
+        Debug.Log("FADE ROUTINE SE EJECUTÓ");
+
         isFading = true;
 
         GameManager.instance.isLoading = true;
 
+        Debug.Log("FADE: isLoading = TRUE");
+
         yield return Fade(0f, 1f, fadeDuration);
+
+        Debug.Log("PANTALLA NEGRA");
 
         action?.Invoke();
 
         yield return new WaitForSeconds(waitTime);
 
         yield return Fade(1f, 0f, fadeDuration);
+
+        Debug.Log("FADE TERMINADO");
 
         GameManager.instance.isLoading = false;
 
