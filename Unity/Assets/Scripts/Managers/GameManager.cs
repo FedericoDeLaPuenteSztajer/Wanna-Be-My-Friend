@@ -89,4 +89,9 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Scene " + scene + " loaded");
     }
+
+    public void StartGame(){
+        
+    }
+
 }

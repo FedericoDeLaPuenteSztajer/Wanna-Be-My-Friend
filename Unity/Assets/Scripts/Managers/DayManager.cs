@@ -6,8 +6,11 @@ public class DayManager : MonoBehaviour
 {
     // Script References
     [Header("Script")]
-    [SerializeField] private GameManager gameManager;
-    [SerializeField] private TimeManager timeManager;
+    [SerializeField]
+    private GameManager gameManager;
+
+    [SerializeField]
+    private TimeManager timeManager;
 
     // ScriptableObject References
     [Header("ScriptableObjects")]
@@ -15,22 +18,22 @@ public class DayManager : MonoBehaviour
     private DaySchedule daySchedule;
 
     [Header("Day State")]
-    [SerializeField] public int CurrentDay => gameManager.playerData.PlayerCurrentDay;
+    [SerializeField]
+    public int CurrentDay => gameManager.playerData.PlayerCurrentDay;
 
     // Schedule State
     private int currentScheduleIndex = -1;
 
-    public DaySchedule.ScheduleEntry CurrentScheduleEntry
+    public DaySchedule.ScheduleEntry CurrentScheduleEntry()
     {
-        get
-        {
-            if (currentScheduleIndex < 0 || currentScheduleIndex >= daySchedule.Schedule.Count)
-            {
-                return null;
-            }
+        DaySchedule.ScheduleEntry scheduleEntry = null;
 
-            return daySchedule.Schedule[currentScheduleIndex];
+        if (!(currentScheduleIndex < 0 || currentScheduleIndex >= daySchedule.Schedule.Count))
+        {
+            scheduleEntry = daySchedule.Schedule[currentScheduleIndex];
         }
+
+        return scheduleEntry;
     }
 
     public bool IsInScheduledEvent => CurrentScheduleEntry != null;
@@ -45,9 +48,6 @@ public class DayManager : MonoBehaviour
     public event Action<int> OnDayStarted;
     public event Action<int> OnDayEnded;
 
-    // ============================================================
-    // UNITY
-    // ============================================================
 
     private void Start()
     {
