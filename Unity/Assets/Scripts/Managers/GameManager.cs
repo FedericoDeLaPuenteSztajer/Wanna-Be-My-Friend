@@ -90,8 +90,11 @@ public class GameManager : MonoBehaviour
         Debug.Log("Scene " + scene + " loaded");
     }
 
-    public void StartGame(){
-        
+    public void StartGameplay(){
+
+        // The choosen save state is read -!-
+        // DayManager starts registering schedule and time -!-
+
     }
 
 }
