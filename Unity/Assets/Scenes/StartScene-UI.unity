@@ -1196,6 +1196,10 @@ PrefabInstance:
       propertyPath: gm
       value: 
       objectReference: {fileID: 400818513}
+    - target: {fileID: 5162709865837918016, guid: 5cd79aeab31552f488c29e128138dc8d, type: 3}
+      propertyPath: screenFade
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5285506267800203097, guid: 5cd79aeab31552f488c29e128138dc8d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -52,6 +52,8 @@ public class PlayerModifier : MonoBehaviour
 
     public void GoToSleep()
     {
+        ScreenFade screenFade = FindObjectOfType<ScreenFade>();
+
         if (screenFade != null)
         {
             screenFade.StartFade(1f, 2f, () =>
