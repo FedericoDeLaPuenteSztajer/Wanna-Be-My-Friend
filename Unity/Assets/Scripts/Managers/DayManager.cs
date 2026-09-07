@@ -4,32 +4,27 @@ using UnityEngine;
 
 public class DayManager : MonoBehaviour
 {
-    /*
-    [Header("References")]
+    // Script References
+    [Header("Script")]
+    [SerializeField] private GameManager gameManager;
     [SerializeField] private TimeManager timeManager;
-    [SerializeField] private DaySchedule daySchedule;
 
-    // ============================================================
-    // DAY STATE
-    // ============================================================
+    // ScriptableObject References
+    [Header("ScriptableObjects")]
+    [SerializeField]
+    private DaySchedule daySchedule;
 
     [Header("Day State")]
-    [SerializeField] private int currentDay = 1;
+    [SerializeField] public int CurrentDay => gameManager.playerData.PlayerCurrentDay;
 
-    public int CurrentDay => currentDay;
-
-    // ============================================================
-    // SCHEDULE STATE
-    // ============================================================
-
+    // Schedule State
     private int currentScheduleIndex = -1;
 
     public DaySchedule.ScheduleEntry CurrentScheduleEntry
     {
         get
         {
-            if (currentScheduleIndex < 0 ||
-                currentScheduleIndex >= daySchedule.Schedule.Count)
+            if (currentScheduleIndex < 0 || currentScheduleIndex >= daySchedule.Schedule.Count)
             {
                 return null;
             }
@@ -106,9 +101,7 @@ public class DayManager : MonoBehaviour
 
         if (currentScheduleIndex >= 0)
         {
-            OnScheduleEntryEnded?.Invoke(
-                daySchedule.Schedule[currentScheduleIndex]
-            );
+            OnScheduleEntryEnded?.Invoke(daySchedule.Schedule[currentScheduleIndex]);
 
             currentScheduleIndex = -1;
         }
@@ -134,18 +127,14 @@ public class DayManager : MonoBehaviour
 
         if (currentScheduleIndex >= 0)
         {
-            OnScheduleEntryEnded?.Invoke(
-                daySchedule.Schedule[currentScheduleIndex]
-            );
+            OnScheduleEntryEnded?.Invoke(daySchedule.Schedule[currentScheduleIndex]);
         }
 
         currentScheduleIndex = newScheduleIndex;
 
         if (currentScheduleIndex >= 0)
         {
-            OnScheduleEntryStarted?.Invoke(
-                daySchedule.Schedule[currentScheduleIndex]
-            );
+            OnScheduleEntryStarted?.Invoke(daySchedule.Schedule[currentScheduleIndex]);
         }
     }
 
@@ -155,8 +144,7 @@ public class DayManager : MonoBehaviour
         {
             DaySchedule.ScheduleEntry entry = daySchedule.Schedule[i];
 
-            if (currentTime >= entry.totalStartTimeMinutes &&
-                currentTime < entry.totalEndMinutes)
+            if (currentTime >= entry.totalStartTimeMinutes && currentTime < entry.totalEndMinutes)
             {
                 return i;
             }
@@ -184,22 +172,19 @@ public class DayManager : MonoBehaviour
 
     public bool IsClass()
     {
-        return CurrentScheduleEntry != null &&
-               CurrentScheduleEntry.type ==
-               DaySchedule.ScheduleEntry.ScheduleType.Class;
+        return CurrentScheduleEntry != null
+            && CurrentScheduleEntry.type == DaySchedule.ScheduleEntry.ScheduleType.Class;
     }
 
     public bool IsBreak()
     {
-        return CurrentScheduleEntry != null &&
-               CurrentScheduleEntry.type ==
-               DaySchedule.ScheduleEntry.ScheduleType.Break;
+        return CurrentScheduleEntry != null
+            && CurrentScheduleEntry.type == DaySchedule.ScheduleEntry.ScheduleType.Break;
     }
 
     public bool IsLunch()
     {
-        return CurrentScheduleEntry != null &&
-               CurrentScheduleEntry.type ==
-               DaySchedule.ScheduleEntry.ScheduleType.Lunch;
-    }*/
+        return CurrentScheduleEntry != null
+            && CurrentScheduleEntry.type == DaySchedule.ScheduleEntry.ScheduleType.Lunch;
+    }
 }

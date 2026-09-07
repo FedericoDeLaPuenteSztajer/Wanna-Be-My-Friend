@@ -34,6 +34,7 @@ public class DaySchedule : ScriptableObject
         public int totalEndMinutes => totalStartTimeMinutes + durationMinutes;
     }
 
+    // Schedule
     [Header("Schedule")]
     [SerializeField]
     private List<ScheduleEntry> schedule = new List<ScheduleEntry>();

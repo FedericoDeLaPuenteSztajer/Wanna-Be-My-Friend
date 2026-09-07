@@ -8,15 +8,19 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    // Script references:
+    // Script References:
     public static GameManager instance;
-    [SerializeField] public PlayerData playerData;
-    [SerializeField] public SpriteData spriteData;
+
     [SerializeField] public PlayerManager playerManager;
     [SerializeField] public RenderCharacter renderCharacter;
 
-    // Obejct references:
-    [SerializeField] public GameObject Player;
+    // ScriptableObject References:
+    [SerializeField] public PlayerData playerData;
+    [SerializeField] public SpriteData spriteData;
+
+    // Obejct References:
+    [SerializeField]
+    public GameObject Player;
 
     // Game State:
     public bool isLoading = true;
@@ -45,7 +49,8 @@ public class GameManager : MonoBehaviour
             playerManager.allChildren[i].GetComponent<SpriteRenderer>().enabled = true;
         }
 
-        renderCharacter.UpdateAppearance(/*Player, playerManager.allChildren, spriteData*/);
+        renderCharacter.UpdateAppearance( /*Player, playerManager.allChildren, spriteData*/
+        );
 
         isLoading = false;
 
@@ -85,4 +90,3 @@ public class GameManager : MonoBehaviour
         Debug.Log("Scene " + scene + " loaded");
     }
 }
-
