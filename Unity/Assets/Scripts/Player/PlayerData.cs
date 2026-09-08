@@ -116,6 +116,11 @@ public class PlayerData : ScriptableObject
         playerCurrentDay++;
     }
 
+    public void ResetDay()
+    {
+        playerCurrentDay = 1;
+    }
+
     public FriendData GetFriendData(string friendName)
     {
         FriendData friendData = null;
