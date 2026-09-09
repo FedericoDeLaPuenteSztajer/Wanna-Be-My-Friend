@@ -54,13 +54,7 @@ public class DayManager : MonoBehaviour
 
     public void StartDay()
     {
-        if (timeManager == null || daySchedule == null)
-        {
-            Debug.LogError("DayManager requires a TimeManager and a DaySchedule.");
-            return;
-        }
-
-        currentScheduleIndex = -1;
+        currentScheduleIndex = -1; // Look further -!-
 
         timeManager.StartDay();
 
