@@ -8,7 +8,6 @@ public class DayManager : MonoBehaviour
     [Header("Script")]
     [SerializeField]
     private GameManager gameManager;
-
     [SerializeField]
     private TimeManager timeManager;
 
@@ -23,12 +22,13 @@ public class DayManager : MonoBehaviour
 
     // Schedule State
     private int currentScheduleIndex = -1;
+    public bool IsInScheduledEvent => CurrentScheduleEntry != null; // Possible glitch, CurrentScheduleEntry not declared -!-
 
     public DaySchedule.ScheduleEntry CurrentScheduleEntry()
     {
         DaySchedule.ScheduleEntry scheduleEntry = null;
 
-        if (!(currentScheduleIndex < 0 || currentScheduleIndex >= daySchedule.Schedule.Count))
+        if (currentScheduleIndex > 0 && currentScheduleIndex <= daySchedule.Schedule.Count)
         {
             scheduleEntry = daySchedule.Schedule[currentScheduleIndex];
         }
@@ -36,41 +36,21 @@ public class DayManager : MonoBehaviour
         return scheduleEntry;
     }
 
-    public bool IsInScheduledEvent => CurrentScheduleEntry != null;
-
-    // ============================================================
-    // EVENTS
-    // ============================================================
-
     public event Action<DaySchedule.ScheduleEntry> OnScheduleEntryStarted;
     public event Action<DaySchedule.ScheduleEntry> OnScheduleEntryEnded;
 
     public event Action<int> OnDayStarted;
     public event Action<int> OnDayEnded;
 
-
-    private void Start()
-    {
-        StartDay();
-    }
-
     private void Update()
     {
-        if (timeManager == null || daySchedule == null)
-            return;
-
         if (timeManager.isDayFinished)
         {
             EndDay();
-            return;
+        }else{
+            UpdateSchedule();
         }
-
-        UpdateSchedule();
     }
-
-    // ============================================================
-    // DAY MANAGEMENT
-    // ============================================================
 
     public void StartDay()
     {
