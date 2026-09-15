@@ -36,56 +36,31 @@ public class DayManager : MonoBehaviour
         return scheduleEntry;
     }
 
-    public event Action<DaySchedule.ScheduleEntry> OnScheduleEntryStarted;
-    public event Action<DaySchedule.ScheduleEntry> OnScheduleEntryEnded;
-
-    public event Action<int> OnDayStarted;
-    public event Action<int> OnDayEnded;
-
     private void Update()
     {
-        if (timeManager.isDayFinished)
+        if (!timeManager.isDayFinished)
         {
-            EndDay();
-        }else{
             UpdateSchedule();
+        }else{
+            EndDay();
         }
     }
 
     public void StartDay()
     {
-        currentScheduleIndex = -1; // Look further -!-
-
+        currentScheduleIndex = 0; // When day starts
         timeManager.StartDay();
 
-        currentDay++;
+        CurrentDay++;
 
         UpdateSchedule();
-
-        OnDayStarted?.Invoke(currentDay);
     }
 
     public void EndDay()
     {
-        if (timeManager == null)
-            return;
-
-        if (!timeManager.isDayFinished)
-            timeManager.EndDay();
-
-        if (currentScheduleIndex >= 0)
-        {
-            OnScheduleEntryEnded?.Invoke(daySchedule.Schedule[currentScheduleIndex]);
-
-            currentScheduleIndex = -1;
-        }
-
-        OnDayEnded?.Invoke(currentDay);
+        timeManager.EndDay();
+        currentScheduleIndex = -1; // When day finishes
     }
-
-    // ============================================================
-    // SCHEDULE MANAGEMENT
-    // ============================================================
 
     private void UpdateSchedule()
     {
@@ -135,7 +110,7 @@ public class DayManager : MonoBehaviour
     {
         EndDay();
 
-        currentDay++;
+        CurrentDay++;
 
         StartDay();
     }
