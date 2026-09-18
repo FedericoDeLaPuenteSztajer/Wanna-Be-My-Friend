@@ -81,6 +81,26 @@ public class DayManager : MonoBehaviour
         return id;
     }
 
+    private int GetScheduleByID(int id)
+    {
+        DayManager.ScheduleEntry scheduleEntry= null;
+
+        for (int i = 0; i < daySchedule.Schedule.Count; i++)
+        {
+            if (daySchedule.Schedule[i].id==id)
+            {
+                scheduleEntry= daySchedule.Schedule[i];
+            }
+        }
+
+        return scheduleEntry;
+    }
+
+
+    public DayManager.ScheduleEntry GetNextEvent(){
+        return GetScheduleByID(currentScheduleId)
+    }
+
     // ============================================================
     // DAY CONTROL
     // ============================================================
