@@ -21,16 +21,16 @@ public class DayManager : MonoBehaviour
     public int CurrentDay => gameManager.playerData.PlayerCurrentDay;
 
     // Schedule State
-    private int currentScheduleIndex = -1;
-    public bool IsInScheduledEvent => CurrentScheduleEntry != null; // Possible glitch, CurrentScheduleEntry not declared -!-
+    private int currentScheduleId = -1;
+    public bool IsInScheduledEvent => CurrentScheduleEntry != null; // Possible glitch, CurrentScheduleEntry not declared yet -!-
 
     public DaySchedule.ScheduleEntry CurrentScheduleEntry()
     {
         DaySchedule.ScheduleEntry scheduleEntry = null;
 
-        if (currentScheduleIndex > 0 && currentScheduleIndex <= daySchedule.Schedule.Count)
+        if (currentScheduleId > 0 && currentScheduleId <= daySchedule.Schedule.Count)
         {
-            scheduleEntry = daySchedule.Schedule[currentScheduleIndex];
+            scheduleEntry = daySchedule.Schedule[currentScheduleId];
         }
 
         return scheduleEntry;
@@ -48,18 +48,16 @@ public class DayManager : MonoBehaviour
 
     public void StartDay()
     {
-        currentScheduleIndex = 0; // When day starts
+        currentScheduleId = 0; // When day starts
         timeManager.StartDay();
 
         CurrentDay++;
-
-        UpdateSchedule();
     }
 
     public void EndDay()
     {
         timeManager.EndDay();
-        currentScheduleIndex = -1; // When day finishes
+        currentScheduleId = -1; // When day finishes
     }
 
     private void UpdateSchedule()
@@ -69,37 +67,37 @@ public class DayManager : MonoBehaviour
 
         float currentTime = timeManager.totalCurrentTimeMinutes;
 
-        int newScheduleIndex = GetScheduleIndex(currentTime);
+        int newScheduleId = GetScheduleId(currentTime);
 
-        if (newScheduleIndex == currentScheduleIndex)
+        if (newScheduleId == currentScheduleId)
             return;
 
-        if (currentScheduleIndex >= 0)
+        if (currentScheduleId >= 0)
         {
-            OnScheduleEntryEnded?.Invoke(daySchedule.Schedule[currentScheduleIndex]);
+            OnScheduleEntryEnded?.Invoke(daySchedule.Schedule[currentScheduleId]);
         }
 
-        currentScheduleIndex = newScheduleIndex;
+        currentScheduleId = newScheduleId;
 
-        if (currentScheduleIndex >= 0)
+        if (currentScheduleId >= 0)
         {
-            OnScheduleEntryStarted?.Invoke(daySchedule.Schedule[currentScheduleIndex]);
+            OnScheduleEntryStarted?.Invoke(daySchedule.Schedule[currentScheduleId]);
         }
     }
 
-    private int GetScheduleIndex(float currentTime)
+    private int GetScheduleId(float currentTime)
     {
+        int id= -1;
+
         for (int i = 0; i < daySchedule.Schedule.Count; i++)
         {
-            DaySchedule.ScheduleEntry entry = daySchedule.Schedule[i];
-
-            if (currentTime >= entry.totalStartTimeMinutes && currentTime < entry.totalEndMinutes)
+            if (currentTime >= daySchedule.Schedule[i].totalStartTimeMinutes && currentTime < daySchedule.Schedule[i].totalEndMinutes)
             {
-                return i;
+                id= i;
             }
         }
 
-        return -1;
+        return id;
     }
 
     // ============================================================
