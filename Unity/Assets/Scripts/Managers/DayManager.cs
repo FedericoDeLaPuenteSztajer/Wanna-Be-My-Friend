@@ -62,19 +62,11 @@ public class DayManager : MonoBehaviour
 
     private void UpdateSchedule()
     {
-        if (daySchedule.Schedule.Count == 0)
-            return;
-
-        float currentTime = timeManager.totalCurrentTimeMinutes;
-
-        int newScheduleId = GetScheduleId(currentTime);
-
-        if (newScheduleId == currentScheduleId)
-            return;
+        int newScheduleId = GetScheduleId(timeManager.totalCurrentTimeMinutes);
 
         if (currentScheduleId >= 0)
         {
-            OnScheduleEntryEnded?.Invoke(daySchedule.Schedule[currentScheduleId]);
+            //
         }
 
         currentScheduleId = newScheduleId;
