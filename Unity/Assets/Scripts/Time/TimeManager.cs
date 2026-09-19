@@ -19,7 +19,7 @@ public class TimeManager : MonoBehaviour
     15:00 Final
     */
 
-    //public static TimeManager Instance { get; private set; } -!-
+    //public static TimeManager Instance -!-
 
     // Configuration
     [Header("Day Configuration")]
