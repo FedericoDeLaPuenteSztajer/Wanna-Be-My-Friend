@@ -6,6 +6,7 @@ public class PlayerModifier : MonoBehaviour
 {
     // Script references:
     public GameManager gm;
+    public DayManager dm;
 
     // Energy consumption:
     [SerializeField] private const int TALK_TO_FRIEND = 1;
@@ -53,7 +54,7 @@ public class PlayerModifier : MonoBehaviour
     public void GoToSleep()
     {
         gm.playerData.PlayerEnergy = gm.playerData.PlayerMaxEnergy;
-        gm.playerData.AdvanceDay(); // isLoading = true -!- 
+        dm.NextDay();
     }
 
     public void TalkWithNpc(string npcName)

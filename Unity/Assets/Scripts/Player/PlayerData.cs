@@ -104,6 +104,8 @@ public class PlayerData : ScriptableObject
         set => playerBackpack = value;
     }
 
+    // Methods
+
     public void GenerateIdentity(Dictionary<string, string> personalDataList)
     {
         playerName = personalDataList["playerName"];
@@ -111,9 +113,9 @@ public class PlayerData : ScriptableObject
         playerSkill = personalDataList["playerSkill"];
     }
 
-    public void AdvanceDay()
+    public void AdvanceDay(int i)
     {
-        playerCurrentDay++;
+        playerCurrentDay+= i;
     }
 
     public FriendData GetFriendData(string friendName)

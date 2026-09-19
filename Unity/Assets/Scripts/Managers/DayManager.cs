@@ -16,13 +16,12 @@ public class DayManager : MonoBehaviour
     [SerializeField]
     private DaySchedule daySchedule;
 
-    [Header("Day State")]
+    //[Header("Day State")]
     [SerializeField]
-    public int CurrentDay => gameManager.playerData.PlayerCurrentDay;
+    private int CurrentDay => gameManager.playerData.PlayerCurrentDay;
 
     // Schedule State
     private int currentScheduleId = -1;
-    public bool IsInScheduledEvent => CurrentScheduleEntry != null; // Possible glitch, CurrentScheduleEntry not declared yet -!-
 
     public DaySchedule.ScheduleEntry CurrentScheduleEntry()
     {
@@ -35,6 +34,8 @@ public class DayManager : MonoBehaviour
 
         return scheduleEntry;
     }
+
+    // Methods
 
     private void Update()
     {
@@ -50,8 +51,6 @@ public class DayManager : MonoBehaviour
     {
         currentScheduleId = 0; // When day starts
         timeManager.StartDay();
-
-        CurrentDay++;
     }
 
     public void EndDay()
@@ -81,9 +80,9 @@ public class DayManager : MonoBehaviour
         return id;
     }
 
-    private int GetScheduleByID(int id)
+    private DaySchedule.ScheduleEntry GetScheduleByID(int id)
     {
-        DayManager.ScheduleEntry scheduleEntry= null;
+        DaySchedule.ScheduleEntry scheduleEntry= null;
 
         for (int i = 0; i < daySchedule.Schedule.Count; i++)
         {
@@ -97,27 +96,22 @@ public class DayManager : MonoBehaviour
     }
 
 
-    public DayManager.ScheduleEntry GetNextEvent(){
-        return GetScheduleByID(currentScheduleId)
+    public DaySchedule.ScheduleEntry GetNextEvent(){
+        return GetScheduleByID(currentScheduleId+1);
     }
 
-    // ============================================================
-    // DAY CONTROL
-    // ============================================================
+    // Day Control
 
     public void NextDay()
     {
         EndDay();
-
-        CurrentDay++;
-
+        gameManager.playerData.AdvanceDay(1);
         StartDay();
     }
 
-    // ============================================================
-    // INFORMATION
-    // ============================================================
+    // Get Information
 
+    /*
     public bool IsClass()
     {
         return CurrentScheduleEntry != null
@@ -135,4 +129,5 @@ public class DayManager : MonoBehaviour
         return CurrentScheduleEntry != null
             && CurrentScheduleEntry.type == DaySchedule.ScheduleEntry.ScheduleType.Lunch;
     }
+    */
 }
