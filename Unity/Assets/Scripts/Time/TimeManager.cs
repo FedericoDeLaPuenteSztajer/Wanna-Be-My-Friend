@@ -36,7 +36,15 @@ public class TimeManager : MonoBehaviour
     private int dayEndMinute = 0;
 
     // Current Time:
-    public float totalCurrentTimeMinutes { get; private set; }
+    [Header("Current Time")] // -!-
+    [SerializeField]
+    private float totalCurrentTimeMinutes=0;
+
+    public float TotalCurrentTimeMinutes{
+        get => totalCurrentTimeMinutes;
+        //set => => totalCurrentTimeMinutes;
+    }
+
     public int currentHour => Mathf.FloorToInt(totalCurrentTimeMinutes / 60f);
     public int currentMinute => Mathf.FloorToInt(totalCurrentTimeMinutes % 60f);
 
@@ -48,7 +56,10 @@ public class TimeManager : MonoBehaviour
     public bool hasTimeRemaining => totalCurrentTimeMinutes < dayEndMinutes;
 
     // Time State:
+    [SerializeField]
     public bool isTimePaused { get; private set; }
+    
+    [SerializeField]    
     public bool isDayFinished { get; private set; }
 
     /* -!-
@@ -69,7 +80,7 @@ public class TimeManager : MonoBehaviour
     {
         if (!isTimePaused || !isDayFinished)
         {
-            totalCurrentTimeMinutes += Time.deltaTime / 60f;
+            totalCurrentTimeMinutes += (Time.deltaTime / 60f) * 100;
             if (!hasTimeRemaining)
             {
                 isDayFinished = true;

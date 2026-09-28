@@ -79,7 +79,7 @@ public class DayManager : MonoBehaviour
 
     private void UpdateSchedule()
     {
-        currentScheduleId = GetScheduleId(timeManager.totalCurrentTimeMinutes);
+        currentScheduleId = GetScheduleId(timeManager.TotalCurrentTimeMinutes);
 
     }
 

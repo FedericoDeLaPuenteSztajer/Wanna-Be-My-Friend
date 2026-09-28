@@ -491,6 +491,7 @@ MonoBehaviour:
   dayStartMinute: 0
   dayEndHour: 22
   dayEndMinute: 0
+  totalCurrentTimeMinutes: 0
 --- !u!1 &402280595
 GameObject:
   m_ObjectHideFlags: 0
