@@ -242,7 +242,6 @@ GameObject:
   - component: {fileID: 592912184}
   - component: {fileID: 592912187}
   - component: {fileID: 592912186}
-  - component: {fileID: 592912185}
   m_Layer: 5
   m_Name: DayText (2)
   m_TagString: Untagged
@@ -269,18 +268,6 @@ RectTransform:
   m_AnchoredPosition: {x: -628.02765, y: -377.974}
   m_SizeDelta: {x: 483.0883, y: 180.142}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &592912185
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 592912183}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7492d0e0b9ee39d468e42b5bc2a79ec9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &592912186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -901,9 +888,8 @@ GameObject:
   - component: {fileID: 1872748649}
   - component: {fileID: 1872748652}
   - component: {fileID: 1872748651}
-  - component: {fileID: 1872748650}
   m_Layer: 5
-  m_Name: DayText (1)
+  m_Name: HourText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -928,18 +914,6 @@ RectTransform:
   m_AnchoredPosition: {x: -628.02765, y: 359}
   m_SizeDelta: {x: 483.0883, y: 80.194}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1872748650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1872748648}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7492d0e0b9ee39d468e42b5bc2a79ec9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1872748651
 MonoBehaviour:
   m_ObjectHideFlags: 0
