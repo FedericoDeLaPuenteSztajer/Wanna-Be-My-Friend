@@ -32,7 +32,7 @@ public class PlayerInteract : MonoBehaviour
 
 public void OnInteract()
     {
-        Debug.Log("ON INTERACT SE EJECUTÓ");
+        Debug.Log("ON INTERACT SE EJECUTï¿½");
 
         Debug.Log("gm.isLoading = " + gm.isLoading);
         Debug.Log("Objetos cercanos = " + nearInteractiveObjects.Count);
@@ -50,7 +50,6 @@ public void OnInteract()
             {
                 case BED:
                     {
-                        Debug.Log("SE DETECTÓ LA CAMA");
                         playerModifierReference.GoToSleep();
                         break;
                     }
