@@ -10,6 +10,7 @@ public class DaySchedule : ScriptableObject
     {
         public enum ScheduleType
         {
+            House,
             Break,
             Class,
             Lunch,
@@ -18,6 +19,7 @@ public class DaySchedule : ScriptableObject
         [Header("Event Data")]
         public ScheduleType type;
         public string eventName;
+        public int id;
 
         [Header("Time")]
         [Min(0)]
@@ -34,6 +36,7 @@ public class DaySchedule : ScriptableObject
         public int totalEndMinutes => totalStartTimeMinutes + durationMinutes;
     }
 
+    // Schedule
     [Header("Schedule")]
     [SerializeField]
     private List<ScheduleEntry> schedule = new List<ScheduleEntry>();

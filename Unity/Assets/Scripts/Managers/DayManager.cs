@@ -4,202 +4,149 @@ using UnityEngine;
 
 public class DayManager : MonoBehaviour
 {
-    /*
-    [Header("References")]
-    [SerializeField] private TimeManager timeManager;
-    [SerializeField] private DaySchedule daySchedule;
+    public static DayManager instance;
 
-    // ============================================================
-    // DAY STATE
-    // ============================================================
+    // Script References
+    [Header("Script")]
+    [SerializeField]
+    private GameManager gameManager;
+    [SerializeField]
+    private TimeManager timeManager;
 
-    [Header("Day State")]
-    [SerializeField] private int currentDay = 1;
+    // ScriptableObject References
+    [Header("ScriptableObjects")]
+    [SerializeField]
+    private DaySchedule daySchedule;
 
-    public int CurrentDay => currentDay;
+    //[Header("Day State")]
+    [SerializeField]
+    private int CurrentDay => gameManager.playerData.PlayerCurrentDay;
 
-    // ============================================================
-    // SCHEDULE STATE
-    // ============================================================
+    // Schedule State
+    private int currentScheduleId = -1;
 
-    private int currentScheduleIndex = -1;
-
-    public DaySchedule.ScheduleEntry CurrentScheduleEntry
+    public DaySchedule.ScheduleEntry CurrentScheduleEntry()
     {
-        get
-        {
-            if (currentScheduleIndex < 0 ||
-                currentScheduleIndex >= daySchedule.Schedule.Count)
-            {
-                return null;
-            }
+        DaySchedule.ScheduleEntry scheduleEntry = null;
 
-            return daySchedule.Schedule[currentScheduleIndex];
+        if (currentScheduleId > 0 && currentScheduleId <= daySchedule.Schedule.Count)
+        {
+            scheduleEntry = daySchedule.Schedule[currentScheduleId];
         }
+
+        return scheduleEntry;
     }
 
-    public bool IsInScheduledEvent => CurrentScheduleEntry != null;
+    // Methods
 
-    // ============================================================
-    // EVENTS
-    // ============================================================
-
-    public event Action<DaySchedule.ScheduleEntry> OnScheduleEntryStarted;
-    public event Action<DaySchedule.ScheduleEntry> OnScheduleEntryEnded;
-
-    public event Action<int> OnDayStarted;
-    public event Action<int> OnDayEnded;
-
-    // ============================================================
-    // UNITY
-    // ============================================================
-
-    private void Start()
+    private void Awake()
     {
-        StartDay();
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+
+            Debug.Log("DayManager destroyed");
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     private void Update()
     {
-        if (timeManager == null || daySchedule == null)
-            return;
-
-        if (timeManager.isDayFinished)
+        if (!timeManager.isDayFinished)
+        {
+            UpdateSchedule();
+        }
+        else
         {
             EndDay();
-            return;
         }
-
-        UpdateSchedule();
     }
-
-    // ============================================================
-    // DAY MANAGEMENT
-    // ============================================================
 
     public void StartDay()
     {
-        if (timeManager == null || daySchedule == null)
-        {
-            Debug.LogError("DayManager requires a TimeManager and a DaySchedule.");
-            return;
-        }
-
-        currentScheduleIndex = -1;
-
+        currentScheduleId = 0; // When day starts
         timeManager.StartDay();
-
-        currentDay++;
-
-        UpdateSchedule();
-
-        OnDayStarted?.Invoke(currentDay);
     }
 
     public void EndDay()
     {
-        if (timeManager == null)
-            return;
-
-        if (!timeManager.isDayFinished)
-            timeManager.EndDay();
-
-        if (currentScheduleIndex >= 0)
-        {
-            OnScheduleEntryEnded?.Invoke(
-                daySchedule.Schedule[currentScheduleIndex]
-            );
-
-            currentScheduleIndex = -1;
-        }
-
-        OnDayEnded?.Invoke(currentDay);
+        timeManager.EndDay();
+        currentScheduleId = -1; // When day finishes
     }
-
-    // ============================================================
-    // SCHEDULE MANAGEMENT
-    // ============================================================
 
     private void UpdateSchedule()
     {
-        if (daySchedule.Schedule.Count == 0)
-            return;
+        currentScheduleId = GetScheduleId(timeManager.TotalCurrentTimeMinutes);
 
-        float currentTime = timeManager.totalCurrentTimeMinutes;
-
-        int newScheduleIndex = GetScheduleIndex(currentTime);
-
-        if (newScheduleIndex == currentScheduleIndex)
-            return;
-
-        if (currentScheduleIndex >= 0)
-        {
-            OnScheduleEntryEnded?.Invoke(
-                daySchedule.Schedule[currentScheduleIndex]
-            );
-        }
-
-        currentScheduleIndex = newScheduleIndex;
-
-        if (currentScheduleIndex >= 0)
-        {
-            OnScheduleEntryStarted?.Invoke(
-                daySchedule.Schedule[currentScheduleIndex]
-            );
-        }
     }
 
-    private int GetScheduleIndex(float currentTime)
+    private int GetScheduleId(float currentTime)
     {
+        int id = -1;
+
         for (int i = 0; i < daySchedule.Schedule.Count; i++)
         {
-            DaySchedule.ScheduleEntry entry = daySchedule.Schedule[i];
-
-            if (currentTime >= entry.totalStartTimeMinutes &&
-                currentTime < entry.totalEndMinutes)
+            if (currentTime >= daySchedule.Schedule[i].totalStartTimeMinutes && currentTime < daySchedule.Schedule[i].totalEndMinutes)
             {
-                return i;
+                id = i;
             }
         }
 
-        return -1;
+        return id;
     }
 
-    // ============================================================
-    // DAY CONTROL
-    // ============================================================
+    private DaySchedule.ScheduleEntry GetScheduleByID(int id)
+    {
+        DaySchedule.ScheduleEntry scheduleEntry = null;
+
+        for (int i = 0; i < daySchedule.Schedule.Count; i++)
+        {
+            if (daySchedule.Schedule[i].id == id)
+            {
+                scheduleEntry = daySchedule.Schedule[i];
+            }
+        }
+
+        return scheduleEntry;
+    }
+
+
+    public DaySchedule.ScheduleEntry GetNextEvent()
+    {
+        return GetScheduleByID(currentScheduleId + 1);
+    }
+
+    // Day Control
 
     public void NextDay()
     {
         EndDay();
-
-        currentDay++;
-
+        gameManager.playerData.AdvanceDay(1);
         StartDay();
     }
 
-    // ============================================================
-    // INFORMATION
-    // ============================================================
+    // Get Information
 
+    /*
     public bool IsClass()
     {
-        return CurrentScheduleEntry != null &&
-               CurrentScheduleEntry.type ==
-               DaySchedule.ScheduleEntry.ScheduleType.Class;
+        return CurrentScheduleEntry != null
+            && CurrentScheduleEntry.type == DaySchedule.ScheduleEntry.ScheduleType.Class;
     }
 
     public bool IsBreak()
     {
-        return CurrentScheduleEntry != null &&
-               CurrentScheduleEntry.type ==
-               DaySchedule.ScheduleEntry.ScheduleType.Break;
+        return CurrentScheduleEntry != null
+            && CurrentScheduleEntry.type == DaySchedule.ScheduleEntry.ScheduleType.Break;
     }
 
     public bool IsLunch()
     {
-        return CurrentScheduleEntry != null &&
-               CurrentScheduleEntry.type ==
-               DaySchedule.ScheduleEntry.ScheduleType.Lunch;
-    }*/
+        return CurrentScheduleEntry != null
+            && CurrentScheduleEntry.type == DaySchedule.ScheduleEntry.ScheduleType.Lunch;
+    }
+    */
 }
