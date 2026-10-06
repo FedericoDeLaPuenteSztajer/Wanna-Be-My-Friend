@@ -970,6 +970,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4960625669146660886, guid: 57fe04697415bda41ab5614019232d5a, type: 3}
+      propertyPath: gm
+      value: 
+      objectReference: {fileID: 400818513}
+    - target: {fileID: 4960625669146660886, guid: 57fe04697415bda41ab5614019232d5a, type: 3}
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 400818513}
