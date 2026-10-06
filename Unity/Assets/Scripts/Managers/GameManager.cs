@@ -67,14 +67,12 @@ public void DesactivatePlayer()
 
         isLoading = true;
 
-        Debug.Log("DESACTIVATE PLAYER -> isLoading = TRUE");
     }
 
 
     public void ChangeScene(float xPlayerPos, float yPlayerPos, string scene)
     {
         isLoading = true;
-        Debug.Log("CHANGE SCENE -> isLoading = TRUE");
 
         DesactivatePlayer();
 
@@ -82,12 +80,12 @@ public void DesactivatePlayer()
 
         Player.transform.position = new Vector3(xPlayerPos, yPlayerPos, 0);
 
+        // In scenes that end with '-UI' the player can't interact or move. 
         if (!scene.EndsWith("UI"))
         {
             ActivatePlayer();
             isLoading = false;
 
-            Debug.Log("CHANGE SCENE -> isLoading = FALSE");
         }
 
         Debug.Log("Scene " + scene + " loaded");

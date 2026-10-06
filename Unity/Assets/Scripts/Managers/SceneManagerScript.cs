@@ -22,9 +22,7 @@ public class SceneManagerScript : MonoBehaviour
         gm.ChangeScene(0, 0, sceneName);
     }
     public void OnCreateCharacterScene(string sceneName)
-    {
-        //Read data -!-
-        
+    {        
         cc.NewCharacter();
         gm.ChangeScene(0, 0, sceneName);
     }
