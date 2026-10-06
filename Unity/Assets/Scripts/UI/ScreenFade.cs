@@ -54,7 +54,7 @@ public class ScreenFade : MonoBehaviour
 
         yield return Fade(1f, 0f, fadeDuration);
 
-        Debug.Log("FADE TERMINADO");
+        Debug.Log("Fade ended");
 
         GameManager.instance.isLoading = false;
 

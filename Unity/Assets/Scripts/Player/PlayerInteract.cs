@@ -38,7 +38,7 @@ public class PlayerInteract : MonoBehaviour
         }
     }
 
-public void OnInteract()
+    public void OnInteract()
     {
         if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
