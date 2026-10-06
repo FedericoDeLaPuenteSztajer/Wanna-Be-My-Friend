@@ -5,10 +5,18 @@ using UnityEngine;
 
 public class PlayerInteract : MonoBehaviour
 {
-    // Scripts
+    // Scripts References
+    [SerializeField]
     public PlayerModifier playerModifierReference;
+    [SerializeField]
     public GameManager gm;
 
+    // Other References
+    [SerializeField]
+    public ScreenFade screenFade;
+
+
+    // Common Variables
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string INTERACTIVE_TAG = "Interactive";
     [SerializeField] private const double TIME_TO_INTERACT = 1;
@@ -37,18 +45,20 @@ public class PlayerInteract : MonoBehaviour
             timer = 0;
 
             GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
-            Debug.Log("Interacting with " + interactiveObject);
+
+            Debug.Log("Interacting with " + interactiveObject.name);
 
             switch (interactiveObject.name)
             {
                 case BED:
                     {
-                        playerModifierReference.GoToSleep();
+                        Sleep();
                         break;
                     }
             }
         }
     }
+
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
@@ -79,6 +89,22 @@ public class PlayerInteract : MonoBehaviour
         catch (System.Exception ex)
         {
             Debug.Log("Error removing gameObject to nearInteractiveObjects: " + ex.Message);
+        }
+    }
+
+    private void Sleep(){
+        ScreenFade screenFade = FindObjectOfType<ScreenFade>();
+
+        if (screenFade != null)
+        {
+            screenFade.StartFade(1f, 2f, () =>
+            {
+                playerModifierReference.GoToSleep();
+            });
+        }
+        else
+        {
+            Debug.LogError("ScreenFade reference was not founded");
         }
     }
 }

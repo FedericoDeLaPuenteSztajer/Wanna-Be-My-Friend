@@ -21,7 +21,6 @@ public class PlayerModifier : MonoBehaviour
 
     void Start()
     {
-        // Initializing:
         subjectsDictionary = new Dictionary<string, int>
         {
             { "grammarClass", 10 },
@@ -46,14 +45,16 @@ public class PlayerModifier : MonoBehaviour
             { "chemestryHomework", 25 },
 
             { "gymSmallEffort", 5 },
-            { "gymBigEffort", 50 } // maxEnergy+1
+            { "gymBigEffort", 50 }
         };
     }
 
     public void GoToSleep()
     {
+        
         gm.playerData.PlayerEnergy = gm.playerData.PlayerMaxEnergy;
-        gm.playerData.AdvanceDay(); // isLoading = true -!- 
+        gm.playerData.AdvanceDay();
+            
     }
 
     public void TalkWithNpc(string npcName)
@@ -81,6 +82,7 @@ public class PlayerModifier : MonoBehaviour
     public void StudyOrClass(string name)
     {
         gm.playerData.PlayerEnergy -= subjectsDictionary[name];
+
         if (name == HEALTHY_SUBJECT)
         {
             gm.playerData.PlayerMaxEnergy++;
@@ -89,7 +91,6 @@ public class PlayerModifier : MonoBehaviour
 
     public void GainFriend(string characterName)
     {
-
         if (gm.playerData.PlayerFriendsList.Count <= 0)
         {
             gm.playerData.PlayerMaxEnergy += GAIN_FIRST_FRIEND;
@@ -113,7 +114,9 @@ public class PlayerModifier : MonoBehaviour
             gm.playerData.PlayerMaxEnergy += LOSE_ONE_FRIEND;
         }
 
-        gm.playerData.PlayerFriendsList.Remove(gm.playerData.GetFriendData(friendName));
+        gm.playerData.PlayerFriendsList.Remove(
+            gm.playerData.GetFriendData(friendName)
+        );
     }
 
     public void GainItem(string item)

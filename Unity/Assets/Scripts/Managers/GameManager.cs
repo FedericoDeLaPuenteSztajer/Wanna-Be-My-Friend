@@ -19,7 +19,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] public GameObject Player;
 
     // Game State:
-    public bool isLoading = true;
+    public bool isLoading = false;
 
     private void Awake()
     {
@@ -33,6 +33,9 @@ public class GameManager : MonoBehaviour
 
         instance = this;
         DontDestroyOnLoad(gameObject);
+
+        playerData.ResetDay();
+
         DesactivatePlayer();
     }
 
@@ -48,11 +51,12 @@ public class GameManager : MonoBehaviour
         renderCharacter.UpdateAppearance(/*Player, playerManager.allChildren, spriteData*/);
 
         isLoading = false;
+        Debug.Log("ACTIVATE PLAYER -> isLoading = FALSE");
 
         Debug.Log("Activated " + Player);
     }
 
-    public void DesactivatePlayer()
+public void DesactivatePlayer()
     {
         Player.GetComponent<SpriteRenderer>().enabled = false;
 
@@ -63,23 +67,27 @@ public class GameManager : MonoBehaviour
 
         isLoading = true;
 
-        Debug.Log("Desactivated " + Player.name);
+        Debug.Log("DESACTIVATE PLAYER -> isLoading = TRUE");
     }
+
 
     public void ChangeScene(float xPlayerPos, float yPlayerPos, string scene)
     {
         isLoading = true;
-        DesactivatePlayer();
-        //
-        SceneManager.LoadScene(scene);
-        Player.transform.position = new Vector3(xPlayerPos, yPlayerPos, 0);
-        //
+        Debug.Log("CHANGE SCENE -> isLoading = TRUE");
 
-        // UI scenes must end with "-UI"
+        DesactivatePlayer();
+
+        SceneManager.LoadScene(scene);
+
+        Player.transform.position = new Vector3(xPlayerPos, yPlayerPos, 0);
+
         if (!scene.EndsWith("UI"))
         {
             ActivatePlayer();
             isLoading = false;
+
+            Debug.Log("CHANGE SCENE -> isLoading = FALSE");
         }
 
         Debug.Log("Scene " + scene + " loaded");
