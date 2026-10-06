@@ -6,6 +6,7 @@ public class PlayerModifier : MonoBehaviour
 {
     // Script references:
     public GameManager gm;
+    public DayManager dm;
 
     // Energy consumption:
     [SerializeField] private const int TALK_TO_FRIEND = 1;
@@ -21,6 +22,7 @@ public class PlayerModifier : MonoBehaviour
 
     void Start()
     {
+        // Initializing:
         subjectsDictionary = new Dictionary<string, int>
         {
             { "grammarClass", 10 },
@@ -45,15 +47,14 @@ public class PlayerModifier : MonoBehaviour
             { "chemestryHomework", 25 },
 
             { "gymSmallEffort", 5 },
-            { "gymBigEffort", 50 }
+            { "gymBigEffort", 50 } // maxEnergy+1
         };
     }
 
     public void GoToSleep()
     {
-        
         gm.playerData.PlayerEnergy = gm.playerData.PlayerMaxEnergy;
-        gm.playerData.AdvanceDay();
+        dm.NextDay();
             
     }
 

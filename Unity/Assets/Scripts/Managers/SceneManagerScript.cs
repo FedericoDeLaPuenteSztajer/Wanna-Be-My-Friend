@@ -23,8 +23,10 @@ public class SceneManagerScript : MonoBehaviour
     }
     public void OnCreateCharacterScene(string sceneName)
     {        
-        cc.NewCharacter();
-        gm.ChangeScene(0, 0, sceneName);
+        if(cc){
+            cc.NewCharacter();
+            gm.ChangeScene(0, 0, sceneName);
+        }
     }
 
     public void OnExitClick()

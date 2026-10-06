@@ -629,7 +629,6 @@ GameObject:
   - component: {fileID: 335929532}
   - component: {fileID: 335929531}
   - component: {fileID: 335929530}
-  - component: {fileID: 335929534}
   - component: {fileID: 335929535}
   m_Layer: 5
   m_Name: Canvas
@@ -728,22 +727,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &335929534
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 335929528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 221eb8430f414f0479a7041132089fdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  gm: {fileID: 0}
-  nameInput: {fileID: 0}
-  genresList: []
-  skillsList: []
 --- !u!114 &335929535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -757,7 +740,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gm: {fileID: 0}
-  cc: {fileID: 335929534}
+  cc: {fileID: 0}
 --- !u!1 &359695716
 GameObject:
   m_ObjectHideFlags: 0

@@ -61,7 +61,7 @@ public class GameManager : MonoBehaviour
         Debug.Log("Activated " + Player);
     }
 
-public void DesactivatePlayer()
+    public void DesactivatePlayer()
     {
         Player.GetComponent<SpriteRenderer>().enabled = false;
 
