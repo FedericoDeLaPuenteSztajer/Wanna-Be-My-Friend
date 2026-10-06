@@ -5,10 +5,18 @@ using UnityEngine;
 
 public class PlayerInteract : MonoBehaviour
 {
-    // Scripts
+    // Scripts References
+    [SerializeField]
     public PlayerModifier playerModifierReference;
+    [SerializeField]
     public GameManager gm;
 
+    // Other References
+    [SerializeField]
+    public ScreenFade screenFade;
+
+
+    // Common Variables
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string INTERACTIVE_TAG = "Interactive";
     [SerializeField] private const double TIME_TO_INTERACT = 1;
@@ -32,12 +40,6 @@ public class PlayerInteract : MonoBehaviour
 
 public void OnInteract()
     {
-        Debug.Log("ON INTERACT SE EJECUT�");
-
-        Debug.Log("gm.isLoading = " + gm.isLoading);
-        Debug.Log("Objetos cercanos = " + nearInteractiveObjects.Count);
-        Debug.Log("Timer = " + timer);
-
         if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
             timer = 0;
@@ -50,7 +52,7 @@ public void OnInteract()
             {
                 case BED:
                     {
-                        playerModifierReference.GoToSleep();
+                        Sleep();
                         break;
                     }
             }
@@ -87,6 +89,22 @@ public void OnInteract()
         catch (System.Exception ex)
         {
             Debug.Log("Error removing gameObject to nearInteractiveObjects: " + ex.Message);
+        }
+    }
+
+    private void Sleep(){
+        ScreenFade screenFade = FindObjectOfType<ScreenFade>();
+
+        if (screenFade != null)
+        {
+            screenFade.StartFade(1f, 2f, () =>
+            {
+                playerModifierReference.GoToSleep();
+            });
+        }
+        else
+        {
+            Debug.LogError("ScreenFade reference was not founded");
         }
     }
 }

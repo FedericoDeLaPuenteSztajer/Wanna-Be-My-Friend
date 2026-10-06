@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ScreenFade : MonoBehaviour
 {
-    [Header("Configuración")]
+    [Header("Configuration")]
     [SerializeField] private SpriteRenderer fadeSprite;
     [SerializeField] private float defaultFadeDuration = 0.5f;
     [SerializeField] private float defaultWaitTime = 0f;
@@ -31,30 +31,22 @@ public class ScreenFade : MonoBehaviour
 
     public void StartFade(float fadeDuration, float waitTime, Action action)
     {
-        Debug.Log("START FADE SE EJECUTÓ");
+        Debug.Log("Fade started");
 
-        if (isFading)
+        if (!isFading)
         {
-            Debug.Log("YA HAY UN FADE EN CURSO");
-            return;
+            StartCoroutine(FadeRoutine(fadeDuration, waitTime, action));
         }
-
-        StartCoroutine(FadeRoutine(fadeDuration, waitTime, action));
     }
 
     private IEnumerator FadeRoutine(float fadeDuration, float waitTime, Action action)
     {
-        Debug.Log("FADE ROUTINE SE EJECUTÓ");
 
         isFading = true;
 
         GameManager.instance.isLoading = true;
 
-        Debug.Log("FADE: isLoading = TRUE");
-
         yield return Fade(0f, 1f, fadeDuration);
-
-        Debug.Log("PANTALLA NEGRA");
 
         action?.Invoke();
 

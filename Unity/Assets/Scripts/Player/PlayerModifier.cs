@@ -6,7 +6,6 @@ public class PlayerModifier : MonoBehaviour
 {
     // Script references:
     public GameManager gm;
-    public ScreenFade screenFade;
 
     // Energy consumption:
     [SerializeField] private const int TALK_TO_FRIEND = 1;
@@ -52,20 +51,10 @@ public class PlayerModifier : MonoBehaviour
 
     public void GoToSleep()
     {
-        ScreenFade screenFade = FindObjectOfType<ScreenFade>();
-
-        if (screenFade != null)
-        {
-            screenFade.StartFade(1f, 2f, () =>
-            {
-                gm.playerData.PlayerEnergy = gm.playerData.PlayerMaxEnergy;
-                gm.playerData.AdvanceDay();
-            });
-        }
-        else
-        {
-            Debug.LogError("No se encontró una referencia a ScreenFade.");
-        }
+        
+        gm.playerData.PlayerEnergy = gm.playerData.PlayerMaxEnergy;
+        gm.playerData.AdvanceDay();
+            
     }
 
     public void TalkWithNpc(string npcName)
