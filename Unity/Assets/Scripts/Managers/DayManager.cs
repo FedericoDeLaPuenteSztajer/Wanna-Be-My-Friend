@@ -9,9 +9,9 @@ public class DayManager : MonoBehaviour
     // Script References
     [Header("Script")]
     [SerializeField]
-    private GameManager gameManager;
+    public GameManager gm;
     [SerializeField]
-    private TimeManager timeManager;
+    public TimeManager timeManager;
 
     // ScriptableObject References
     [Header("ScriptableObjects")]
@@ -20,7 +20,7 @@ public class DayManager : MonoBehaviour
 
     //[Header("Day State")]
     [SerializeField]
-    private int CurrentDay => gameManager.playerData.PlayerCurrentDay;
+    public int CurrentDay => gm.playerData.PlayerCurrentDay;
 
     // Schedule State
     private int currentScheduleId = -1;
@@ -124,11 +124,11 @@ public class DayManager : MonoBehaviour
     public void NextDay()
     {
         EndDay();
-        gameManager.playerData.AdvanceDay(1);
+        gm.playerData.AdvanceDay(1);
         StartDay();
     }
 
-    // Get Information
+    // Get Information (Mostly dead code) -!-
 
     /*
     public bool IsClass()

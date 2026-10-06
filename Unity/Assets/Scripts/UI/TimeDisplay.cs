@@ -5,7 +5,7 @@ public class TimeDisplay : MonoBehaviour
 {
     // References
     [SerializeField]
-    public GameManager gm;
+    public DayManager dm;
 
     [SerializeField] public TextMeshProUGUI DayText;
     [SerializeField] public TextMeshProUGUI HourText;
@@ -15,12 +15,12 @@ public class TimeDisplay : MonoBehaviour
 
     void Start()
     {
-        gm = GameManager.instance;
+        dm = FindObjectOfType<DayManager>();
+
         dayText = DayText.GetComponent<TextMeshProUGUI>();
         hourText = HourText.GetComponent<TextMeshProUGUI>();
 
-        dayText.text = "Dia: " + gm.playerData.PlayerCurrentDay;
-        //hourText.text = "Hora: " + gm.playerData.PlayerCurrentDay;
+        dayText.text = "Dia: 0";
         hourText.text = "Hora: 00:00";
     }
 
@@ -31,19 +31,17 @@ public class TimeDisplay : MonoBehaviour
 
     private void UpdateDayText()
     {
-        if (gm != null && dayText != null)
+        if (dm != null && dayText != null)
         {
-            dayText.text = "Dia: " + gm.playerData.PlayerCurrentDay;
+            //dayText.text = "Dia: " + dm.CurrentDay;
         }
     }
 
-    /*
     private void UpdateHourText()
     {
-        if (gm != null && hourText != null)
+        if (dm != null && hourText != null)
         {
-            hourText.text = "Dia: " + gm.playerData.PlayerCurrentDay;
+            hourText.text = "Dia: " + dm.timeManager.GetFormattedTime();
         }
     }
-    */
 }
