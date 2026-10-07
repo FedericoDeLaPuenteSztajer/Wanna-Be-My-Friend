@@ -8,11 +8,12 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    // Script References:
     public static GameManager instance;
-
+    
+    // Script References:
     [SerializeField] public PlayerManager playerManager;
     [SerializeField] public RenderCharacter renderCharacter;
+    [SerializeField] public DayManager dm;
 
     // ScriptableObject References:
     [SerializeField] public PlayerData playerData;
@@ -52,17 +53,19 @@ public class GameManager : MonoBehaviour
             playerManager.allChildren[i].GetComponent<SpriteRenderer>().enabled = true;
         }
 
-        renderCharacter.UpdateAppearance( /*Player, playerManager.allChildren, spriteData*/
-        );
+        renderCharacter.UpdateAppearance();
+        dm.timeManager.ResumeTime();
+        Debug.Log(dm.timeManager.isTimePaused);
 
         isLoading = false;
-        Debug.Log("ACTIVATE PLAYER -> isLoading = FALSE");
-
         Debug.Log("Activated " + Player);
     }
 
     public void DesactivatePlayer()
     {
+        dm.timeManager.PauseTime();
+        Debug.Log(dm.timeManager.isTimePaused);
+
         Player.GetComponent<SpriteRenderer>().enabled = false;
 
         for (int i = 0; i < playerManager.allChildren.Length; i++)
@@ -71,14 +74,13 @@ public class GameManager : MonoBehaviour
         }
 
         isLoading = true;
-
+        Debug.Log("Desactivated " + Player);
     }
 
 
     public void ChangeScene(float xPlayerPos, float yPlayerPos, string scene)
     {
         isLoading = true;
-
         DesactivatePlayer();
 
         SceneManager.LoadScene(scene);
@@ -97,10 +99,9 @@ public class GameManager : MonoBehaviour
     }
 
     public void StartGameplay(){
-
         // The choosen save state is read -!-
         // DayManager starts registering schedule and time -!-
-
+        dm.timeManager.StartDay();
     }
 
 }

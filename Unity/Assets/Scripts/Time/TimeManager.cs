@@ -5,7 +5,9 @@ using UnityEngine;
 
 public class TimeManager : MonoBehaviour
 {
-    /* Schedule
+    /* 
+    Schedule:
+    
     08:00 Start
     08:00 + 10m = 08:10 → Break 1
     08:10 + 90m = 09:40 → Class 1
@@ -78,7 +80,7 @@ public class TimeManager : MonoBehaviour
 
     private void Update()
     {
-        if (!isTimePaused || !isDayFinished)
+        if (!isTimePaused && !isDayFinished)
         {
             totalCurrentTimeMinutes += (Time.deltaTime / 60f) * 100;
             if (!hasTimeRemaining)

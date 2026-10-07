@@ -31,7 +31,7 @@ public class ScreenFade : MonoBehaviour
 
     public void StartFade(float fadeDuration, float waitTime, Action action)
     {
-        Debug.Log("Fade started");
+        //Debug.Log("Fade started");
 
         if (!isFading)
         {
@@ -54,7 +54,7 @@ public class ScreenFade : MonoBehaviour
 
         yield return Fade(1f, 0f, fadeDuration);
 
-        Debug.Log("Fade ended");
+        //Debug.Log("Fade ended");
 
         GameManager.instance.isLoading = false;
 

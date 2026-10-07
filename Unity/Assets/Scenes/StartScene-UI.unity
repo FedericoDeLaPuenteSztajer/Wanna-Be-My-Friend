@@ -471,6 +471,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerManager: {fileID: 72832724}
   renderCharacter: {fileID: 400818514}
+  dm: {fileID: 1566665484}
   playerData: {fileID: 11400000, guid: 93fc6d636d529154d8378f3ebc22d6de, type: 2}
   spriteData: {fileID: 11400000, guid: edaa68c03c8cddf41a21af501083da6c, type: 2}
   Player: {fileID: 72832723}
