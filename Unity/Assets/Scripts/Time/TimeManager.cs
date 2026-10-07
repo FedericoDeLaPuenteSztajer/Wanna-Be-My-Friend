@@ -105,6 +105,7 @@ public class TimeManager : MonoBehaviour
 
     public void PauseTime()
     {
+        Debug.Log("It stop");
         isTimePaused = true;
     }
 
@@ -112,6 +113,7 @@ public class TimeManager : MonoBehaviour
     {
         if (!isDayFinished)
         {
+            Debug.Log("It resumed");
             isTimePaused = false;
         }
     }

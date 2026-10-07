@@ -10,6 +10,7 @@ public class PlayerInteract : MonoBehaviour
     public PlayerModifier playerModifierReference;
     [SerializeField]
     public GameManager gm;
+    [SerializeField] public DayManager dm;
 
     // Other References
     [SerializeField]
@@ -59,7 +60,6 @@ public class PlayerInteract : MonoBehaviour
         }
     }
 
-
     public void OnTriggerEnter2D(Collider2D collision)
     {
         try
@@ -97,9 +97,17 @@ public class PlayerInteract : MonoBehaviour
 
         if (screenFade != null)
         {
+            gm.isLoading = true;
+            dm.timeManager.PauseTime();
+
             screenFade.StartFade(1f, 2f, () =>
             {
+                Debug.Log("dm.timeManager.isTimePaused: "+dm.timeManager.isTimePaused);
                 playerModifierReference.GoToSleep();
+                Debug.Log("dm.timeManager.isTimePaused: "+dm.timeManager.isTimePaused);
+            
+                dm.timeManager.ResumeTime();
+                gm.isLoading = false;
             });
         }
         else

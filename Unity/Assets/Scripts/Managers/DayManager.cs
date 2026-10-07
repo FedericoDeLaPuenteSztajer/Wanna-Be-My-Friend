@@ -123,9 +123,13 @@ public class DayManager : MonoBehaviour
 
     public void NextDay()
     {
+        Debug.Log("dm.timeManager.isTimePaused: "+timeManager.isTimePaused);
         EndDay();
+        Debug.Log("dm.timeManager.isTimePaused: "+timeManager.isTimePaused);
         gm.playerData.AdvanceDay(1);
+        Debug.Log("dm.timeManager.isTimePaused: "+timeManager.isTimePaused);
         StartDay();
+        Debug.Log("dm.timeManager.isTimePaused: "+timeManager.isTimePaused);
     }
 
     // Get Information (Mostly dead code) -!-

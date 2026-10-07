@@ -55,8 +55,7 @@ public class GameManager : MonoBehaviour
 
         renderCharacter.UpdateAppearance();
         dm.timeManager.ResumeTime();
-        Debug.Log(dm.timeManager.isTimePaused);
-
+        
         isLoading = false;
         Debug.Log("Activated " + Player);
     }
@@ -64,8 +63,6 @@ public class GameManager : MonoBehaviour
     public void DesactivatePlayer()
     {
         dm.timeManager.PauseTime();
-        Debug.Log(dm.timeManager.isTimePaused);
-
         Player.GetComponent<SpriteRenderer>().enabled = false;
 
         for (int i = 0; i < playerManager.allChildren.Length; i++)
