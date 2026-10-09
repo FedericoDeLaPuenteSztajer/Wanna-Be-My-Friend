@@ -16,9 +16,12 @@ public class TimeDisplay : MonoBehaviour
     void Start()
     {
         dm = FindObjectOfType<DayManager>();
+        Debug.Log("dm: "+dm);
 
         dayText = DayText.GetComponent<TextMeshProUGUI>();
         hourText = HourText.GetComponent<TextMeshProUGUI>();
+        Debug.Log("dayText: "+dayText);
+        Debug.Log("hourText: "+hourText);
 
         dayText.text = "Dia: 0";
         hourText.text = "Hora: 00:00";
@@ -27,13 +30,14 @@ public class TimeDisplay : MonoBehaviour
     void Update()
     {
         UpdateDayText();
+        UpdateHourText();
     }
 
     private void UpdateDayText()
     {
         if (dm != null && dayText != null)
         {
-            //dayText.text = "Dia: " + dm.CurrentDay;
+            dayText.text = "Dia: " + dm.CurrentDay;
         }
     }
 

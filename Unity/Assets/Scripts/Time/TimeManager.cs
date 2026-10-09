@@ -82,7 +82,7 @@ public class TimeManager : MonoBehaviour
     {
         if (!isTimePaused && !isDayFinished)
         {
-            totalCurrentTimeMinutes += (Time.deltaTime / 60f) * 100;
+            totalCurrentTimeMinutes += Time.deltaTime / 60f;
             if (!hasTimeRemaining)
             {
                 isDayFinished = true;
