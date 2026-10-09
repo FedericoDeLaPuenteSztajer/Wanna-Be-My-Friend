@@ -23,9 +23,6 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] private const double TIME_TO_INTERACT = 1;
     private double timer;
 
-    // Interactable Object Strings
-    private const string BED = "Bed";
-
     void Start()
     {
         timer = 0;
@@ -51,10 +48,14 @@ public class PlayerInteract : MonoBehaviour
 
             switch (interactiveObject.name)
             {
-                case BED:
+                case "Bed":
                     {
                         Sleep();
                         break;
+                    }
+                case "TpDoor":
+                    {
+                        TeleportTo();
                     }
             }
         }
@@ -92,6 +93,7 @@ public class PlayerInteract : MonoBehaviour
         }
     }
 
+    // Must be moved to Bed(Disabled) -!-
     private void Sleep(){
         ScreenFade screenFade = FindObjectOfType<ScreenFade>();
 
@@ -114,5 +116,9 @@ public class PlayerInteract : MonoBehaviour
         {
             Debug.LogError("ScreenFade reference was not founded");
         }
+    }
+
+    private void TeleportTo(){
+         
     }
 }
