@@ -22,10 +22,8 @@ public class EnergyDisplay : MonoBehaviour
     {
         if (gm != null && gm.playerData != null && batteryFill != null)
         {
-            float energyPercentage =
-                (float)gm.playerData.PlayerEnergy / gm.playerData.PlayerMaxEnergy;
-
-            batteryFill.fillAmount = energyPercentage;
+            //float energyPercentage = (float)gm.playerData.PlayerEnergy / gm.playerData.PlayerMaxEnergy;
+            //batteryFill.fillAmount = energyPercentage;
         }
     }
 }
