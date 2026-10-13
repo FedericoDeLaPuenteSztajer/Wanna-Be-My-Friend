@@ -4,10 +4,8 @@ using UnityEngine;
 
 public class TpDoor : MonoBehaviour
 {
-    void Start()
-    {
-
-    }
+    [SerializeField] public SceneManagerScript sm;
+    [SerializeField] public string tpScene="";
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
@@ -15,8 +13,8 @@ public class TpDoor : MonoBehaviour
         {
             if (collision.gameObject.name == "Player")
             {
-                //ChangeScene
-                //
+                Debug.Log("Teleporting...");
+                sm.OnCommonScene(tpScene);
             }
         }
         catch (System.Exception ex)

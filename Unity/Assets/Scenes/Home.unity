@@ -1723,6 +1723,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: tpScene
+      value: School
+      objectReference: {fileID: 0}
     - target: {fileID: 5225745151008956566, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Name
       value: TpDoor
@@ -1730,8 +1734,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5225745151008956566, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7978948917899518310}
   m_SourcePrefab: {fileID: 100100000, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+--- !u!1 &7978948917899518309 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5225745151008956566, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+  m_PrefabInstance: {fileID: 7978948917899518308}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7978948917899518310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7978948917899518309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 0}
+  cc: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

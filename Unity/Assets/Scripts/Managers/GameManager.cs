@@ -89,7 +89,6 @@ public class GameManager : MonoBehaviour
         {
             ActivatePlayer();
             isLoading = false;
-
         }
 
         Debug.Log("Scene " + scene + " loaded");
