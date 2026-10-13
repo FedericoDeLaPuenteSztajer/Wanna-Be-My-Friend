@@ -15,8 +15,8 @@ public class TpDoor : MonoBehaviour
         {
             if (collision.gameObject.name == "Player")
             {
-                Debug.Log("Teleporting...");
-
+                //ChangeScene
+                //
             }
         }
         catch (System.Exception ex)
