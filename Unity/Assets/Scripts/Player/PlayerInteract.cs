@@ -96,7 +96,7 @@ public class PlayerInteract : MonoBehaviour
 
     // Must be moved to Bed(Disabled) -!-
     private void Sleep()
-    {
+    { 
         ScreenFade screenFade = FindObjectOfType<ScreenFade>();
 
         if (screenFade != null)
@@ -122,6 +122,6 @@ public class PlayerInteract : MonoBehaviour
 
     private void TeleportTo()
     {
-
+        Debug.Log("Teleporting...");
     }
 }
