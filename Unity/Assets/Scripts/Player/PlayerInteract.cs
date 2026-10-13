@@ -53,11 +53,6 @@ public class PlayerInteract : MonoBehaviour
                         Sleep();
                         break;
                     }
-                case "TpDoor":
-                    {
-                        TeleportTo();
-                        break;
-                    }
             }
         }
     }
@@ -118,10 +113,5 @@ public class PlayerInteract : MonoBehaviour
         {
             Debug.LogError("ScreenFade reference was not founded");
         }
-    }
-
-    private void TeleportTo()
-    {
-        Debug.Log("Teleporting...");
     }
 }
