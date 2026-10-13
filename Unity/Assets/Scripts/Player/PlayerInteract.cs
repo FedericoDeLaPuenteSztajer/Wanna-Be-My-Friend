@@ -56,6 +56,7 @@ public class PlayerInteract : MonoBehaviour
                 case "TpDoor":
                     {
                         TeleportTo();
+                        break;
                     }
             }
         }
@@ -94,7 +95,8 @@ public class PlayerInteract : MonoBehaviour
     }
 
     // Must be moved to Bed(Disabled) -!-
-    private void Sleep(){
+    private void Sleep()
+    {
         ScreenFade screenFade = FindObjectOfType<ScreenFade>();
 
         if (screenFade != null)
@@ -104,10 +106,10 @@ public class PlayerInteract : MonoBehaviour
 
             screenFade.StartFade(1f, 2f, () =>
             {
-                Debug.Log("dm.timeManager.isTimePaused: "+dm.timeManager.isTimePaused);
+                Debug.Log("dm.timeManager.isTimePaused: " + dm.timeManager.isTimePaused);
                 playerModifierReference.GoToSleep();
-                Debug.Log("dm.timeManager.isTimePaused: "+dm.timeManager.isTimePaused);
-            
+                Debug.Log("dm.timeManager.isTimePaused: " + dm.timeManager.isTimePaused);
+
                 dm.timeManager.ResumeTime();
                 gm.isLoading = false;
             });
@@ -118,7 +120,8 @@ public class PlayerInteract : MonoBehaviour
         }
     }
 
-    private void TeleportTo(){
-         
+    private void TeleportTo()
+    {
+
     }
 }
