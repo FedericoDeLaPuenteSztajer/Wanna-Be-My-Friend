@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3298549222253130135}
   - component: {fileID: 7959077609216708834}
-  - component: {fileID: 4473683917363608781}
   - component: {fileID: 4033539025841955778}
+  - component: {fileID: 4473683917363608781}
+  - component: {fileID: 4508880384474974743}
   m_Layer: 0
   m_Name: TpDoor
   m_TagString: Untagged
@@ -86,18 +87,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &4473683917363608781
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5225745151008956566}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 604d964af1c307044b7843ae2cea2005, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &4033539025841955778
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -130,7 +119,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.18777719, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -141,5 +130,33 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.6244456, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &4473683917363608781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5225745151008956566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 604d964af1c307044b7843ae2cea2005, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sm: {fileID: 4508880384474974743}
+  tpScene: 
+--- !u!114 &4508880384474974743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5225745151008956566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 0}
+  cc: {fileID: 0}

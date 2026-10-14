@@ -1685,7 +1685,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3298549222253130135, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.51
+      value: 7.423
       objectReference: {fileID: 0}
     - target: {fileID: 3298549222253130135, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1724,6 +1724,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sm
+      value: 
+      objectReference: {fileID: 7978948917899518310}
+    - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: tpScene
       value: School
       objectReference: {fileID: 0}
@@ -1731,7 +1735,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: TpDoor
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4508880384474974743, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
