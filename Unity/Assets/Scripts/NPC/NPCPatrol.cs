@@ -27,6 +27,11 @@ public class NPCPatrol : MonoBehaviour
 
     private void Update()
     {
+        if (agent == null || !agent.enabled || !agent.isOnNavMesh || patrolPoints == null || patrolPoints.Length == 0)
+        {
+            return;
+        }
+
         if (IsWaiting)
         {
             waitTimer += Time.deltaTime;
