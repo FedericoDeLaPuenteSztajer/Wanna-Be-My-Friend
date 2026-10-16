@@ -20,8 +20,6 @@ public class TimeDisplay : MonoBehaviour
 
         dayText = DayText.GetComponent<TextMeshProUGUI>();
         hourText = HourText.GetComponent<TextMeshProUGUI>();
-        Debug.Log("dayText: "+dayText);
-        Debug.Log("hourText: "+hourText);
 
         dayText.text = "Dia: 0";
         hourText.text = "Hora: 00:00";
