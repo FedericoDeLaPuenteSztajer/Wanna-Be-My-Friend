@@ -132,11 +132,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.58
+      value: -3.83
       objectReference: {fileID: 0}
     - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.89
+      value: 1.64
       objectReference: {fileID: 0}
     - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -175,9 +175,33 @@ PrefabInstance:
       value: NPC
       objectReference: {fileID: 0}
     - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: speed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: WAIT_TIME
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.data[0]
+      value: 
+      objectReference: {fileID: 1692735616}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.data[1]
+      value: 
+      objectReference: {fileID: 1326487757}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.data[2]
+      value: 
+      objectReference: {fileID: 908735616}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.data[3]
+      value: 
+      objectReference: {fileID: 650011610}
     - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: patrolPoints.Array.size
       value: 4
@@ -210,7 +234,8 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 533196252401251389, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

@@ -1,56 +1,22 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.AI;
 
-public class NPCPatrol : MonoBehaviour
-{
-    [Header("Patrol Settings")]
-    [SerializeField] private Transform[] patrolPoints;
-    [SerializeField] private float WAIT_TIME = 7.5f;
+public class NCPPatrol : MonoBehaviour {
 
-    private NavMeshAgent agent;
-    private int currentPoint = 0;
-    private float waitTimer = 0f;
-    private bool IsWaiting => waitTimer < WAIT_TIME;
+    [SerializeField] public float speed;
+    [SerializeField] public Transform[] moveSpots;
+    private int randomSpot;
 
-    private void Awake()
-    {
-        agent = GetComponent<NavMeshAgent>();
+    [SerializeField] public const float WAIT_TIME;
+    private float waitingTime= 0;
+    
+    void Start(){
+        randomSpot = Random.Range(0, moveSpots.Length);
     }
 
-    private void Start()
-    {
-        if (patrolPoints.Length > 0)
-        {
-            agent.SetDestination(patrolPoints[currentPoint].position);
-        }
-    }
+    void Update(){
+        if()
 
-    private void Update()
-    {
-        if (agent == null || !agent.enabled || !agent.isOnNavMesh || patrolPoints == null || patrolPoints.Length == 0)
-        {
-            return;
-        }
-
-        if (IsWaiting)
-        {
-            waitTimer += Time.deltaTime;
-        }
-        else
-        {
-            GoToNextPoint();
-        }        
-
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
-        {
-            waitTimer = 0f;
-        }
-    }
-
-    private void GoToNextPoint()
-    {
-        currentPoint = (currentPoint + 1) % patrolPoints.Length;
-
-        agent.SetDestination(patrolPoints[currentPoint].position);
+        transform.position = Vector2.MoveTowards(transform.position, moveSpots[randomSpot].position, speed * Time.deltaTime);
     }
 }
