@@ -8,8 +8,15 @@ public class NPCDialogue : MonoBehaviour
     public GameManager gm;
 
     // Common Variables
-    [SerializeField] public List<string> dialogueLines {get; private set;}
-    public string actualLine= -1;
+    [System.Serializable]
+    public class DialogueLine
+    {
+        public int id;
+        public string dialogue;
+    }
+
+    [SerializeField] private List<DialogueLine> dialogueLines;
+    public int actualLine= -1;
 
     public void Start(){
         gm = FindObjectOfType<GameManager>();
@@ -17,7 +24,7 @@ public class NPCDialogue : MonoBehaviour
 
     public void Interact()
     {
-        gm.talking= true;
+        gm.isTalking= true;
         actualLine= 0;
         NextLine();
     }

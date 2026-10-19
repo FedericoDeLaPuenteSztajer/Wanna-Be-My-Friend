@@ -35,7 +35,7 @@ public class PlayerInteract : MonoBehaviour
     {
         if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
-            if(gm.isTaking){
+            if(gm.isTalking){
                 //npc.NextLine();
             }else{
                 timer = 0;
