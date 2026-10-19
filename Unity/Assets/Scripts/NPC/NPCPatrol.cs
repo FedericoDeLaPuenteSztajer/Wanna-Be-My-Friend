@@ -26,7 +26,7 @@ public class NCPPatrol : MonoBehaviour
 
     void Update()
     {
-        // REVIEW AGAIN -!-
+        // Verify -!-
 
         if (talking)
             return;

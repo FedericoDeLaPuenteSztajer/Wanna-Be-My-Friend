@@ -21,12 +21,8 @@ public class PlayerInteract : MonoBehaviour
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string INTERACTIVE_TAG = "Interactive";
     [SerializeField] private const double TIME_TO_INTERACT = 1;
-    private double timer;
-
-    void Start()
-    {
-        timer = 0;
-    }
+    private double timer= TIME_TO_INTERACT;
+    private bool talking= false;
 
     void Update()
     {
@@ -40,19 +36,28 @@ public class PlayerInteract : MonoBehaviour
     {
         if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
-            timer = 0;
+            if(talking){
 
-            GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
+            }else{
+                timer = 0;
 
-            Debug.Log("Interacting with " + interactiveObject.name);
+                GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
+                Debug.Log("Interacting with " + interactiveObject.name);
 
-            switch (interactiveObject.name)
-            {
-                case "Bed":
+                // Falta polimorfismo -!-
+                switch (interactiveObject.name)
+                {
+                    case "Bed":
+                        {
+                            Sleep();
+                            break;
+                        }
+                    default:
                     {
-                        Sleep();
+                        interactiveObject.Interact();
                         break;
                     }
+                }
             }
         }
     }
