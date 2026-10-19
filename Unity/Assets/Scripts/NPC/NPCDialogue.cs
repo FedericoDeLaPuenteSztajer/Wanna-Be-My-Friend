@@ -1,13 +1,25 @@
-using System.Collections;
+/*using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class NPCDialogue : MonoBehaviour
 {
-    [SerializeField] private string openingPhrase= "Hi!";
+    // Script References
+    public GameManager gm;
 
-    public void Interact(Collider2D collision)
+    // Common Variables
+    [SerializeField] public List<string> dialogueLines {get; private set;}
+    public string actualLine= -1;
+
+    public void Interact()
     {
-        
+        gm.talking= true;
+        actualLine= 0;
+        NextLine();
+    }
+
+    public void NextLine(){
+
     }
 }
+*/

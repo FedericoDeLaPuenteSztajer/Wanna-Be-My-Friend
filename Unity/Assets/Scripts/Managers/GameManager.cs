@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
 
     // Game State:
     public bool isLoading = false;
+    public bool isTaking = false;
 
     private void Awake()
     {

@@ -13,9 +13,8 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] public DayManager dm;
 
     // Other References
-    [SerializeField]
-    public ScreenFade screenFade;
-
+    [SerializeField] public ScreenFade screenFade;
+    public NPCDialogue npc;
 
     // Common Variables
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
@@ -36,8 +35,8 @@ public class PlayerInteract : MonoBehaviour
     {
         if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
-            if(talking){
-
+            if(gm.isTaking){
+                //npc.NextLine();
             }else{
                 timer = 0;
 
@@ -52,11 +51,11 @@ public class PlayerInteract : MonoBehaviour
                             Sleep();
                             break;
                         }
-                    default:
+                    /*default:
                     {
-                        interactiveObject.Interact();
+                        interactiveObject.Interact(); // Wrong
                         break;
-                    }
+                    }*/
                 }
             }
         }

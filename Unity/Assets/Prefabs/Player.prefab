@@ -603,6 +603,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerModifierReference: {fileID: 7851925547461452232}
   gm: {fileID: 0}
+  dm: {fileID: 0}
+  screenFade: {fileID: 0}
+  npc: {fileID: 0}
 --- !u!114 &7851925547461452232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -768,7 +771,7 @@ Transform:
   m_GameObject: {fileID: 7903541295344084002}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.3}
+  m_LocalPosition: {x: 0, y: 0, z: -0.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
