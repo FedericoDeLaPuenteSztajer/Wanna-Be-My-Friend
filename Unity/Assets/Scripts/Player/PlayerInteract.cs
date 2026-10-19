@@ -51,11 +51,12 @@ public class PlayerInteract : MonoBehaviour
                             Sleep();
                             break;
                         }
-                    /*default:
+                    default:
                     {
-                        interactiveObject.Interact(); // Wrong
+
+                        interactiveObject.GetComponent<NPCDialogue>().Interact();
                         break;
-                    }*/
+                    }
                 }
             }
         }
