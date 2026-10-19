@@ -260,6 +260,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb7be11fc4326d14e8b79279b074e06b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gm: {fileID: 0}
+  dialogueLines:
+  - id: 0
+    dialogue: 
+  actualLine: -1
 --- !u!1 &390223845
 GameObject:
   m_ObjectHideFlags: 0
