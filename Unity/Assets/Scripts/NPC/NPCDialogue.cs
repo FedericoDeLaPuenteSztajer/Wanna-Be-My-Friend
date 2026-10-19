@@ -12,11 +12,11 @@ public class NPCDialogue : MonoBehaviour
     public class DialogueLine
     {
         public int id;
-        public string dialogue;
+        public string line;
     }
 
     [SerializeField] private List<DialogueLine> dialogueLines;
-    public int actualLine= -1;
+    public int actualIdLine= -1;
 
     public void Start(){
         gm = FindObjectOfType<GameManager>();
@@ -30,7 +30,13 @@ public class NPCDialogue : MonoBehaviour
     }
 
     public void NextLine(){
-        Debug.Log(dialogueLines[0]);
+        Debug.Log(dialogueLines.[0]);
         actualLine++;
+    }
+
+    public string GetLineById(int id){
+        
+
+        for(i=0; i<)
     }
 }
