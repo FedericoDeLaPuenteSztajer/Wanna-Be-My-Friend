@@ -25,18 +25,20 @@ public class NPCDialogue : MonoBehaviour
     public void Interact()
     {
         gm.isTalking= true;
-        actualLine= 0;
+        actualIdLine= 0;
         NextLine();
     }
 
     public void NextLine(){
-        Debug.Log(dialogueLines.[0]);
-        actualLine++;
+
+        //Debug.Log(dialogueLines.[0]);
+        actualIdLine++;
     }
 
     public string GetLineById(int id){
-        
 
-        for(i=0; i<)
+
+        //for(i=0; i<)
+        return "";
     }
 }
