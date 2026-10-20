@@ -6,6 +6,9 @@ public class NPCDialogue : MonoBehaviour
 {
     // Script References
     public GameManager gm;
+    [SerializeField] public GameObject TextBox;
+    [SerializeField] public TextMeshProUGUI DialogueText;
+    private TextMeshProUGUI dialogueText;
 
     // Common Variables
     [System.Serializable]
@@ -20,6 +23,7 @@ public class NPCDialogue : MonoBehaviour
 
     public void Start(){
         gm = FindObjectOfType<GameManager>();
+        dialogueText = DialogueText.GetComponent<TextMeshProUGUI>();
     }
 
     public void Interact()
@@ -27,17 +31,22 @@ public class NPCDialogue : MonoBehaviour
         gm.isTalking= true;
         actualIdLine= 0;
         
-        // Se ABRE la caja de dialogo
+        //
+        DialogueTextBox.GetComponent<SpriteRenderer>().enabled = true;
+        //
         
         NextLine();
     }
 
     public void NextLine(){
         if(!(actualIdLine>=dialogueLines.Count)){
-            Debug.Log((GetDialogueLineById(actualIdLine)).line);
+            dialogueText.text = (GetDialogueLineById(actualIdLine)).line;
             actualIdLine++;
         }else{
-            // Se CIERRA la caja de dialogo
+            //
+            TextBox.GetComponent<SpriteRenderer>().enabled = false;
+            dialogueText.text = "";
+            //
             actualIdLine= -1;
             gm.isTalking= false;
         }
