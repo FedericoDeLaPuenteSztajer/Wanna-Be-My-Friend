@@ -172,7 +172,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_Name
-      value: NPC
+      value: NPC1
       objectReference: {fileID: 0}
     - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: speed
@@ -263,8 +263,14 @@ MonoBehaviour:
   gm: {fileID: 0}
   dialogueLines:
   - id: 0
-    dialogue: 
-  actualLine: -1
+    line: Hi!
+  - id: 1
+    line: My name is Josuke...
+  - id: 3
+    line: Nice to meet you!
+  - id: 2
+    line: Josuke Higashkata
+  actualIdLine: -1
 --- !u!1 &390223845
 GameObject:
   m_ObjectHideFlags: 0

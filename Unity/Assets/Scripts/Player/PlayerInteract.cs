@@ -14,14 +14,13 @@ public class PlayerInteract : MonoBehaviour
 
     // Other References
     [SerializeField] public ScreenFade screenFade;
-    public NPCDialogue npc;
+    public NPCDialogue npcDialogue;
 
     // Common Variables
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string INTERACTIVE_TAG = "Interactive";
     [SerializeField] private const double TIME_TO_INTERACT = 1;
     private double timer= TIME_TO_INTERACT;
-    private bool talking= false;
 
     void Update()
     {
@@ -36,7 +35,7 @@ public class PlayerInteract : MonoBehaviour
         if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
             if(gm.isTalking){
-                //npc.NextLine();
+                npcDialogue.NextLine();
             }else{
                 timer = 0;
 
@@ -53,8 +52,8 @@ public class PlayerInteract : MonoBehaviour
                         }
                     default:
                     {
-
-                        interactiveObject.GetComponent<NPCDialogue>().Interact();
+                        npcDialogue= interactiveObject.GetComponent<NPCDialogue>();
+                        npcDialogue.Interact();
                         break;
                     }
                 }

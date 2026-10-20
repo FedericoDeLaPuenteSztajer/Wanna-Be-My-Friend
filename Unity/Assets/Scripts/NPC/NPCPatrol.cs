@@ -1,8 +1,9 @@
-
 using UnityEngine;
 
 public class NCPPatrol : MonoBehaviour
 {
+    [SerializeField] public GameManager gm;
+
     [SerializeField] public float speed;
     [SerializeField] public Transform[] moveSpots;
     [SerializeField] private int randomSpot;
@@ -10,10 +11,13 @@ public class NCPPatrol : MonoBehaviour
     [SerializeField] private float WAIT_TIME = 5f;
     private float waitingTime = 0f;
     private bool isWaiting = true;
-    private bool talking = false;
 
     void Start()
     {
+        gm = FindObjectOfType<GameManager>();
+
+        //
+
         if (moveSpots == null || moveSpots.Length == 0)
         {
             Debug.LogError("No hay puntos de patrulla asignados.", this);
@@ -28,7 +32,7 @@ public class NCPPatrol : MonoBehaviour
     {
         // Verify -!-
 
-        if (talking)
+        if (gm.isTalking)
             return;
 
         if (isWaiting)
@@ -77,14 +81,13 @@ public class NCPPatrol : MonoBehaviour {
     [SerializeField]private float waitingTime= 0f;
 
     public bool IsWaiting => waitingTime < WAIT_TIME;
-    private bool talking= false;
-    
+
     void Start(){
         randomSpot = Random.Range(0, moveSpots.Length);
     }
 
     void Update(){
-        if(!talking){
+        if(!gm.isTalking){
             if (IsWaiting)
             {
                 waitingTime += Time.deltaTime;
