@@ -19,7 +19,7 @@ public class PlayerInteract : MonoBehaviour
     // Common Variables
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string INTERACTIVE_TAG = "Interactive";
-    [SerializeField] private const double TIME_TO_INTERACT = 1;
+    [SerializeField] private const double TIME_TO_INTERACT = 1.5;
     private double timer= TIME_TO_INTERACT;
 
     void Update()
@@ -34,11 +34,11 @@ public class PlayerInteract : MonoBehaviour
     {
         if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
         {
+            timer = 0;
+            
             if(gm.isTalking){
                 npcDialogue.NextLine();
             }else{
-                timer = 0;
-
                 GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
                 Debug.Log("Interacting with " + interactiveObject.name);
 

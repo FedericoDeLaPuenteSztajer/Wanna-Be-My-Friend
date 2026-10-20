@@ -27,7 +27,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (!gm.isLoading)
+        if (!gm.isLoading && !gm.isTalking)
         {
             rb.velocity = moveInput * actualSpeed;
         }
