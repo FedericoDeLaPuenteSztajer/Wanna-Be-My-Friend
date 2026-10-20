@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
 
     // Game State:
     public bool isLoading = false;
+    public bool isTalking = false;
 
     private void Awake()
     {
@@ -89,7 +90,6 @@ public class GameManager : MonoBehaviour
         {
             ActivatePlayer();
             isLoading = false;
-
         }
 
         Debug.Log("Scene " + scene + " loaded");

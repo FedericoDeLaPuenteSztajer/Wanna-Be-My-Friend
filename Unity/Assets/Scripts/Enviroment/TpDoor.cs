@@ -4,15 +4,22 @@ using UnityEngine;
 
 public class TpDoor : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [SerializeField] public SceneManagerScript sm;
+    [SerializeField] public string tpScene="";
 
-    // Update is called once per frame
-    void Update()
+    public void OnTriggerEnter2D(Collider2D collision)
     {
-        
+        try
+        {
+            if (collision.gameObject.name == "Player")
+            {
+                Debug.Log("Teleporting...");
+                sm.OnCommonScene(tpScene);
+            }
+        }
+        catch (System.Exception ex)
+        {
+            Debug.Log("Error: " + ex.Message);
+        }
     }
 }
