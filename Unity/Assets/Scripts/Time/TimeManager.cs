@@ -21,7 +21,7 @@ public class TimeManager : MonoBehaviour
     15:00 Final
     */
 
-    //public static TimeManager Instance -!-
+    [SerializeField] public GameManager gm;
 
     // Configuration
     [Header("Day Configuration")]
@@ -66,7 +66,7 @@ public class TimeManager : MonoBehaviour
 
     private void Update()
     {
-        if (!isTimePaused && !isDayFinished)
+        if (!isTimePaused && !gm.isTalking && !isDayFinished)
         {
             totalCurrentTimeMinutes += Time.deltaTime / 60f;
             if (!hasTimeRemaining)

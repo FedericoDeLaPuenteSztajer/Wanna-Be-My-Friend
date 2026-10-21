@@ -1,14 +1,15 @@
-using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class NPCDialogue : MonoBehaviour
 {
     // Script References
     public GameManager gm;
-    [SerializeField] public GameObject TextBox;
-    [SerializeField] public TextMeshProUGUI DialogueText;
-    private TextMeshProUGUI dialogueText;
+    [SerializeField] public GameObject DialogueBox;
+    [SerializeField] public GameObject DialogueText;
+    //DialogueText.GetComponent<TextMeshProUGUI>();
 
     // Common Variables
     [System.Serializable]
@@ -23,7 +24,6 @@ public class NPCDialogue : MonoBehaviour
 
     public void Start(){
         gm = FindObjectOfType<GameManager>();
-        dialogueText = DialogueText.GetComponent<TextMeshProUGUI>();
     }
 
     public void Interact()
@@ -32,7 +32,7 @@ public class NPCDialogue : MonoBehaviour
         actualIdLine= 0;
         
         //
-        DialogueTextBox.GetComponent<SpriteRenderer>().enabled = true;
+        DialogueBox.GetComponent<Image>().enabled = true;
         //
         
         NextLine();
@@ -40,12 +40,12 @@ public class NPCDialogue : MonoBehaviour
 
     public void NextLine(){
         if(!(actualIdLine>=dialogueLines.Count)){
-            dialogueText.text = (GetDialogueLineById(actualIdLine)).line;
+            DialogueText.GetComponent<TextMeshProUGUI>().text = GetDialogueLineById(actualIdLine).line;
             actualIdLine++;
         }else{
             //
-            TextBox.GetComponent<SpriteRenderer>().enabled = false;
-            dialogueText.text = "";
+            DialogueBox.GetComponent<Image>().enabled = false;
+            DialogueText.GetComponent<TextMeshProUGUI>().text = "";
             //
             actualIdLine= -1;
             gm.isTalking= false;

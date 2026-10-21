@@ -476,6 +476,7 @@ MonoBehaviour:
   spriteData: {fileID: 11400000, guid: edaa68c03c8cddf41a21af501083da6c, type: 2}
   Player: {fileID: 72832723}
   isLoading: 1
+  isTalking: 0
 --- !u!114 &400818514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -519,6 +520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d884457e7ae8b604c95d0263b47dca1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gm: {fileID: 0}
   dayStartHour: 8
   dayStartMinute: 0
   dayEndHour: 22
@@ -986,6 +988,10 @@ PrefabInstance:
       propertyPath: timeManager
       value: 
       objectReference: {fileID: 1566665485}
+    - target: {fileID: 9057620495472653656, guid: 57fe04697415bda41ab5614019232d5a, type: 3}
+      propertyPath: gm
+      value: 
+      objectReference: {fileID: 400818513}
     - target: {fileID: 9057620495472653656, guid: 57fe04697415bda41ab5614019232d5a, type: 3}
       propertyPath: totalCurrentTimeMinutes
       value: 480
