@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: Locker
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 21300000, guid: c031a6b1aff5d8948bc7eed11ebaf60e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1a829b17aa9685547abfd6095d20efb0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
