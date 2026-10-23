@@ -447,11 +447,11 @@ PrefabInstance:
     - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: DialogueBox
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 885436248}
     - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: DialogueText
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 444761955}
     - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: dialogueLines.Array.size
       value: 4
@@ -663,6 +663,11 @@ MonoBehaviour:
   fadeSprite: {fileID: 1392275196}
   defaultFadeDuration: 1
   defaultWaitTime: 0
+--- !u!1 &444761955 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6722226495445761292, guid: 72318e97e3514874887462230d12dfc5, type: 3}
+  m_PrefabInstance: {fileID: 7377652595857023460}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &494263730
 GameObject:
   m_ObjectHideFlags: 0
@@ -870,7 +875,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Energ\xEDa: 100%"
+  m_text: 'Energy: 100%'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
   m_sharedMaterial: {fileID: -3706946927075302287, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
@@ -1183,6 +1188,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 786423681}
   m_CullTransparentMesh: 1
+--- !u!1 &885436248 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 924771865417895075, guid: 72318e97e3514874887462230d12dfc5, type: 3}
+  m_PrefabInstance: {fileID: 7377652595857023460}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &908735615
 GameObject:
   m_ObjectHideFlags: 0
@@ -1346,7 +1356,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "D\xEDa: 1"
+  m_text: 'Day: 1'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
   m_sharedMaterial: {fileID: -3706946927075302287, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
@@ -2910,7 +2920,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Hora: 00:00'
+  m_text: Hour 00:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
   m_sharedMaterial: {fileID: -3706946927075302287, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
@@ -3405,6 +3415,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1687056992}
     m_Modifications:
+    - target: {fileID: 3198323361771345594, guid: 72318e97e3514874887462230d12dfc5, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3707209295275046013, guid: 72318e97e3514874887462230d12dfc5, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3484,6 +3498,10 @@ PrefabInstance:
     - target: {fileID: 3707209295275046013, guid: 72318e97e3514874887462230d12dfc5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389307835252342566, guid: 72318e97e3514874887462230d12dfc5, type: 3}
+      propertyPath: m_text
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6226023531539107304, guid: 72318e97e3514874887462230d12dfc5, type: 3}
       propertyPath: m_Name

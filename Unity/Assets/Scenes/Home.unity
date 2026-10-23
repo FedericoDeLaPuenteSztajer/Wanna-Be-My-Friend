@@ -418,7 +418,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Energ\xEDa: 100%"
+  m_text: 'Energy: 100%'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
   m_sharedMaterial: {fileID: -3706946927075302287, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
@@ -893,7 +893,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "D\xEDa: 1"
+  m_text: 'Day: 1'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
   m_sharedMaterial: {fileID: -3706946927075302287, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
@@ -1676,7 +1676,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Hora: 00:00'
+  m_text: 'Hour: 00:00'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
   m_sharedMaterial: {fileID: -3706946927075302287, guid: 5c380ff5c9e2c8445a70b52472a22602, type: 2}
