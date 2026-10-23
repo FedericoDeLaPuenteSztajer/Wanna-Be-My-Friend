@@ -39,6 +39,8 @@ public class NPCDialogue : MonoBehaviour
     }
 
     public void NextLine(){
+        Debug.Log("Next line...");
+
         if(!(actualIdLine>=dialogueLines.Count)){
             DialogueText.GetComponent<TextMeshProUGUI>().text = GetDialogueLineById(actualIdLine).line;
             actualIdLine++;
