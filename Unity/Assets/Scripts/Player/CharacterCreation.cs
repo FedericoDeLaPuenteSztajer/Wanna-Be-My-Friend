@@ -67,7 +67,7 @@ public class CharacterCreation : MonoBehaviour
         spritesColorList = new Dictionary<string, Color>
         {
             ["hairColorRGBA"] = new Color(0.0f, 0.0f, 0.0f),
-            ["skinColorRGBA"] = new Color(1.0f, 1.0f, 1.0f)
+            ["skinColorRGBA"] = new Color(209.0f, 165.0f, 117.0f)
         };
     }
 

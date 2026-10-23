@@ -1,11 +1,15 @@
-using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class NPCDialogue : MonoBehaviour
 {
     // Script References
     public GameManager gm;
+    [SerializeField] public GameObject DialogueBox;
+    [SerializeField] public GameObject DialogueText;
+    //DialogueText.GetComponent<TextMeshProUGUI>();
 
     // Common Variables
     [System.Serializable]
@@ -27,17 +31,22 @@ public class NPCDialogue : MonoBehaviour
         gm.isTalking= true;
         actualIdLine= 0;
         
-        // Se ABRE la caja de dialogo
+        //
+        DialogueBox.GetComponent<Image>().enabled = true;
+        //
         
         NextLine();
     }
 
     public void NextLine(){
         if(!(actualIdLine>=dialogueLines.Count)){
-            Debug.Log((GetDialogueLineById(actualIdLine)).line);
+            DialogueText.GetComponent<TextMeshProUGUI>().text = GetDialogueLineById(actualIdLine).line;
             actualIdLine++;
         }else{
-            // Se CIERRA la caja de dialogo
+            //
+            DialogueBox.GetComponent<Image>().enabled = false;
+            DialogueText.GetComponent<TextMeshProUGUI>().text = "";
+            //
             actualIdLine= -1;
             gm.isTalking= false;
         }

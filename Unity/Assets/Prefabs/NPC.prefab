@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6932638535097523271}
   - component: {fileID: 3379918063543047150}
   - component: {fileID: 6018524165828974619}
+  - component: {fileID: 5552821781545141466}
   m_Layer: 0
   m_Name: NPC
   m_TagString: Interactive
@@ -165,10 +166,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcad97e608a326749a64e94ec76a60b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gm: {fileID: 0}
   speed: 0
   moveSpots: []
   randomSpot: 0
   WAIT_TIME: 5
+--- !u!114 &5552821781545141466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3085742035879107521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb7be11fc4326d14e8b79279b074e06b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 0}
+  DialogueBox: {fileID: 0}
+  DialogueText: {fileID: 0}
+  dialogueLines: []
+  actualIdLine: -1
 --- !u!1 &4238163611938810394
 GameObject:
   m_ObjectHideFlags: 0
