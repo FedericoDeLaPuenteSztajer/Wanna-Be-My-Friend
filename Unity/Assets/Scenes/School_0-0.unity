@@ -1357,11 +1357,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: tpScene
-      value: Home
+      value: School_0-1
       objectReference: {fileID: 0}
     - target: {fileID: 5225745151008956566, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Name
-      value: TpDoor (1)
+      value: TpDoor 2
       objectReference: {fileID: 0}
     - target: {fileID: 7959077609216708834, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Enabled
@@ -1612,7 +1612,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5225745151008956566, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Name
-      value: TpDoor
+      value: TpDoor 1
       objectReference: {fileID: 0}
     - target: {fileID: 7959077609216708834, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Enabled
