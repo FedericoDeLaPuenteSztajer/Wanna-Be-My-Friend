@@ -179,6 +179,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: NPC1
       objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: DialogueBox
+      value: 
+      objectReference: {fileID: 6642037887741765479}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: DialogueText
+      value: 
+      objectReference: {fileID: 1448706238}
     - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: speed
       value: 1
@@ -243,41 +251,8 @@ PrefabInstance:
     - {fileID: 533196252401251389, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 226707106}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
---- !u!1 &226707105 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
-  m_PrefabInstance: {fileID: 226707104}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &226707106
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 226707105}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb7be11fc4326d14e8b79279b074e06b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  gm: {fileID: 0}
-  DialogueBox: {fileID: 6642037887741765479}
-  DialogueText: {fileID: 1448706238}
-  dialogueLines:
-  - id: 0
-    line: Hi!
-  - id: 1
-    line: My name is Josuke...
-  - id: 3
-    line: Nice to meet you!
-  - id: 2
-    line: Josuke Higashkata
-  actualIdLine: -1
 --- !u!1 &390223845
 GameObject:
   m_ObjectHideFlags: 0
