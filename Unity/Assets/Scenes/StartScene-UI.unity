@@ -520,7 +520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d884457e7ae8b604c95d0263b47dca1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gm: {fileID: 0}
+  gm: {fileID: 400818513}
   dayStartHour: 8
   dayStartMinute: 0
   dayEndHour: 22
