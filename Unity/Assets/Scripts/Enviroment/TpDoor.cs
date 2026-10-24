@@ -6,6 +6,8 @@ public class TpDoor : MonoBehaviour
 {
     [SerializeField] public SceneManagerScript sm;
     [SerializeField] public string tpScene="";
+    [SerializeField] public float posX=0f;
+    [SerializeField] public float posY=0f;
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
@@ -14,7 +16,7 @@ public class TpDoor : MonoBehaviour
             if (collision.gameObject.name == "Player")
             {
                 Debug.Log("Teleporting...");
-                sm.OnCommonScene(tpScene);
+                sm.OnCommonScene(posX, posY, tpScene);
             }
         }
         catch (System.Exception ex)

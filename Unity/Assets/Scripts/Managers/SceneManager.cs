@@ -17,15 +17,20 @@ public class SceneManagerScript : MonoBehaviour
         gm = FindObjectOfType<GameManager>();
     }
 
-    public void OnCommonScene(string sceneName)
+    public void ChangeScene(float xPlayerPos, float yPlayerPos, string sceneName, bool isUI)
     {
-        gm.ChangeScene(0, 0, sceneName);
+        Vector3 newPosition = new Vector3(xPlayerPos, yPlayerPos, -0.1f);
+
+        gm.ChangeScene(newPosition, sceneName, isUI);
     }
-    public void OnCreateCharacterScene(string sceneName)
-    {        
+    public void OnCreateCharacterScene(float xPlayerPos, float yPlayerPos, string sceneName)
+    {
+        Vector3 newPosition = new Vector3(xPlayerPos, yPlayerPos, -0.1f);
+        //Vector3 newPosition = new Vector3(-4.81f, -0.2f, -0.1f);
+
         if(cc){
             cc.NewCharacter();
-            gm.ChangeScene(0, 0, sceneName);
+            gm.ChangeScene(newPosition, sceneName);
         }
     }
 
