@@ -1221,6 +1221,14 @@ PrefabInstance:
       propertyPath: sceneName
       value: School_0-1
       objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: xPlayerPos
+      value: -6.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: yPlayerPos
+      value: -0.96
+      objectReference: {fileID: 0}
     - target: {fileID: 7959077609216708834, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1491,6 +1499,14 @@ PrefabInstance:
     - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: sceneName
       value: Home
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: xPlayerPos
+      value: 5.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: yPlayerPos
+      value: -0.19
       objectReference: {fileID: 0}
     - target: {fileID: 7959077609216708834, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Enabled
@@ -2452,6 +2468,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1644745444}
   m_CullTransparentMesh: 1
+--- !u!1 &1667352873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1667352874}
+  m_Layer: 0
+  m_Name: SpawnFromHome
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1667352874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667352873}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.05483191, y: 0.07, z: -9.863012}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1687056988
 GameObject:
   m_ObjectHideFlags: 0
@@ -2586,6 +2633,37 @@ MonoBehaviour:
   dm: {fileID: 0}
   DayText: {fileID: 1069177315}
   HourText: {fileID: 1872748651}
+--- !u!1 &1690005714
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1690005715}
+  m_Layer: 0
+  m_Name: SpawnFromSchool_0-1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1690005715
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690005714}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.99, y: -0.99, z: -9.885622}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1692735615
 GameObject:
   m_ObjectHideFlags: 0
@@ -3216,3 +3294,5 @@ SceneRoots:
   - {fileID: 650011610}
   - {fileID: 1093106986}
   - {fileID: 191193258}
+  - {fileID: 1667352874}
+  - {fileID: 1690005715}

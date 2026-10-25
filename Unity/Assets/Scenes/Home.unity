@@ -495,6 +495,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 592912183}
   m_CullTransparentMesh: 1
+--- !u!1 &694521663
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 694521664}
+  m_Layer: 0
+  m_Name: SpawnFromCharacterCharacter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &694521664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 694521663}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.22, y: -0.01, z: -9.863668}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &828094170
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -836,6 +867,37 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &1021002102
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1021002103}
+  m_Layer: 0
+  m_Name: SpawnFromSchool_0-0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1021002103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021002102}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.97, y: -0.19209841, z: -9.885622}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1069177313
 GameObject:
   m_ObjectHideFlags: 0
@@ -1811,11 +1873,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5225745151008956566, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Name
-      value: TpDoor
+      value: TpDoor 1
       objectReference: {fileID: 0}
     - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: sceneName
       value: School_0-0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: xPlayerPos
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: yPlayerPos
+      value: 0.07
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4508880384474974743, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
@@ -1848,3 +1918,5 @@ SceneRoots:
   - {fileID: 389802017}
   - {fileID: 1822562809}
   - {fileID: 960331787}
+  - {fileID: 694521664}
+  - {fileID: 1021002103}

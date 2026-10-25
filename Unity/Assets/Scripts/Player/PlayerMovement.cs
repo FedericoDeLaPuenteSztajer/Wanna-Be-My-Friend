@@ -43,7 +43,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (!gm.isLoading)
         {
-            playerSoundController.playMovimiento();
+            //playerSoundController.playMovimiento(); -!-
         }
     }
 

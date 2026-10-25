@@ -26,4 +26,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/School_0-1.unity
     guid: 7e10e79a24525af43a57be7833de7afc
+  - enabled: 1
+    path: Assets/Scenes/School_0-2.unity
+    guid: 28720d302ae6ffc43b3fcbbd735b851c
   m_configObjects: {}

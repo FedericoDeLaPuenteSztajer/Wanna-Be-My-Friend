@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -7,7 +8,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
-    
+
     // Script References:
     [SerializeField] public PlayerManager playerManager;
     [SerializeField] public RenderCharacter renderCharacter;
@@ -54,7 +55,7 @@ public class GameManager : MonoBehaviour
 
         renderCharacter.UpdateAppearance();
         dm.timeManager.ResumeTime();
-        
+
         isLoading = false;
         Debug.Log("Activated " + Player);
     }
@@ -73,8 +74,32 @@ public class GameManager : MonoBehaviour
         Debug.Log("Desactivated " + Player);
     }
 
-
     public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI)
+    {
+        isLoading = true;
+        DesactivatePlayer();
+
+        StartCoroutine(ChangeSceneCoroutine(newPosition, sceneName, isUI));
+    }
+
+    private IEnumerator ChangeSceneCoroutine(Vector3 newPosition, string sceneName, bool isUI)
+    {
+        // Makes the scene change asynchronous
+        AsyncOperation operation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
+        yield return operation;
+
+        // Reactivates Player
+        if (!isUI)
+        {
+            ActivatePlayer();
+            isLoading = false;
+            Player.transform.position = newPosition;
+        }
+
+        Debug.Log("Scene " + sceneName + " loaded");
+    }
+
+    /*public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI)
     {
         isLoading = true;
         DesactivatePlayer();
@@ -89,9 +114,10 @@ public class GameManager : MonoBehaviour
         }
 
         Debug.Log("Scene " + sceneName + " loaded");
-    }
+    }*/
 
-    public void StartGameplay(){
+    public void StartGameplay()
+    {
         // The choosen save state is read -!-
         // DayManager starts registering schedule and time -!-
         dm.timeManager.StartDay();
