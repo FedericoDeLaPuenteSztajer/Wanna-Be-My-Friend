@@ -1206,6 +1206,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sm
+      value: 
+      objectReference: {fileID: 1060333777}
+    - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: tpScene
       value: School_0-1
       objectReference: {fileID: 0}
@@ -1213,15 +1217,31 @@ PrefabInstance:
       propertyPath: m_Name
       value: TpDoor 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sceneName
+      value: School_0-1
+      objectReference: {fileID: 0}
     - target: {fileID: 7959077609216708834, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4508880384474974743, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+--- !u!114 &1060333777 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+  m_PrefabInstance: {fileID: 1060333776}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1069177313
 GameObject:
   m_ObjectHideFlags: 0
@@ -1457,6 +1477,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sm
+      value: 
+      objectReference: {fileID: 1093479490}
+    - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: tpScene
       value: Home
       objectReference: {fileID: 0}
@@ -1464,15 +1488,31 @@ PrefabInstance:
       propertyPath: m_Name
       value: TpDoor 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sceneName
+      value: Home
+      objectReference: {fileID: 0}
     - target: {fileID: 7959077609216708834, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4508880384474974743, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+--- !u!114 &1093479490 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+  m_PrefabInstance: {fileID: 1093479489}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1095264024
 GameObject:
   m_ObjectHideFlags: 0

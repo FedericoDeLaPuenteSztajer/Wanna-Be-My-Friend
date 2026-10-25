@@ -785,37 +785,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 592912183}
   m_CullTransparentMesh: 1
---- !u!1 &650011609
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 650011610}
-  m_Layer: 0
-  m_Name: NPC patrol point 4
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &650011610
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650011609}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.31, y: 0.15, z: -0.2364465}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &763424295
 GameObject:
   m_ObjectHideFlags: 0
@@ -1003,22 +972,46 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sm
+      value: 
+      objectReference: {fileID: 766905869}
+    - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: tpScene
+      value: School_0-0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508880384474974743, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sceneName
       value: School_0-0
       objectReference: {fileID: 0}
     - target: {fileID: 5225745151008956566, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Name
       value: TpDoor 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sceneName
+      value: School_0-0
+      objectReference: {fileID: 0}
     - target: {fileID: 7959077609216708834, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+--- !u!114 &766905869 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4508880384474974743, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+  m_PrefabInstance: {fileID: 766905868}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &786423681
 GameObject:
   m_ObjectHideFlags: 0
@@ -1094,37 +1087,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 786423681}
   m_CullTransparentMesh: 1
---- !u!1 &908735615
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 908735616}
-  m_Layer: 0
-  m_Name: NPC patrol point 3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &908735616
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 908735615}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.85, y: -1.46, z: -0.2364465}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1016242931
 GameObject:
   m_ObjectHideFlags: 0
@@ -1257,6 +1219,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sm
+      value: 
+      objectReference: {fileID: 1060333777}
+    - target: {fileID: 4473683917363608781, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: tpScene
       value: School_0-1
       objectReference: {fileID: 0}
@@ -1264,15 +1230,31 @@ PrefabInstance:
       propertyPath: m_Name
       value: TpDoor 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: sceneName
+      value: School_0-2
+      objectReference: {fileID: 0}
     - target: {fileID: 7959077609216708834, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4508880384474974743, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+--- !u!114 &1060333777 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+  m_PrefabInstance: {fileID: 1060333776}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1069177313
 GameObject:
   m_ObjectHideFlags: 0
@@ -1751,37 +1733,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1313187539}
   m_CullTransparentMesh: 1
---- !u!1 &1326487756
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1326487757}
-  m_Layer: 0
-  m_Name: NPC patrol point 2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1326487757
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1326487756}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.82, y: -0.16, z: -0.2364465}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1392275194
 GameObject:
   m_ObjectHideFlags: 0
@@ -2453,37 +2404,6 @@ MonoBehaviour:
   dm: {fileID: 0}
   DayText: {fileID: 1069177315}
   HourText: {fileID: 1872748651}
---- !u!1 &1692735615
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1692735616}
-  m_Layer: 0
-  m_Name: NPC patrol point 1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1692735616
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1692735615}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.53, y: -0.24, z: -0.2364465}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1825884905
 GameObject:
   m_ObjectHideFlags: 0
@@ -3039,9 +2959,5 @@ SceneRoots:
   - {fileID: 1546195372}
   - {fileID: 1060333776}
   - {fileID: 766905868}
-  - {fileID: 1692735616}
-  - {fileID: 1326487757}
-  - {fileID: 908735616}
-  - {fileID: 650011610}
   - {fileID: 1093106986}
   - {fileID: 191193258}

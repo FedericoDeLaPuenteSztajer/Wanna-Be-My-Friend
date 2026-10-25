@@ -155,7 +155,6 @@ GameObject:
   - component: {fileID: 143844668}
   - component: {fileID: 143844667}
   - component: {fileID: 143844666}
-  - component: {fileID: 143844672}
   - component: {fileID: 143844671}
   m_Layer: 5
   m_Name: Canvas
@@ -264,20 +263,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 121383638750a114ea3cc28470846a0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &143844672
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 143844664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  gm: {fileID: 400818513}
-  cc: {fileID: 0}
 --- !u!1 &247111041
 GameObject:
   m_ObjectHideFlags: 0
@@ -802,6 +787,7 @@ GameObject:
   - component: {fileID: 760556106}
   - component: {fileID: 760556105}
   - component: {fileID: 760556104}
+  - component: {fileID: 760556107}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -873,10 +859,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 143844664}
-        m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 5
+      - m_Target: {fileID: 760556107}
+        m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
+        m_MethodName: ChangeScene
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -923,6 +909,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 760556102}
   m_CullTransparentMesh: 1
+--- !u!114 &760556107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760556102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 400818513}
+  xPlayerPos: 0
+  yPlayerPos: 0
+  sceneName: SettingsScene
+  isUI: 1
 --- !u!212 &833852305 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 4265646513302164384, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
@@ -1094,6 +1097,7 @@ GameObject:
   - component: {fileID: 1048405585}
   - component: {fileID: 1048405584}
   - component: {fileID: 1048405583}
+  - component: {fileID: 1048405586}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -1165,9 +1169,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 143844672}
-        m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 1048405586}
+        m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
+        m_MethodName: ChangeScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1215,6 +1219,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1048405581}
   m_CullTransparentMesh: 1
+--- !u!114 &1048405586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1048405581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 400818513}
+  xPlayerPos: 0
+  yPlayerPos: 0
+  sceneName: CharacterDesignScene
+  isUI: 1
 --- !u!1 &1088775411
 GameObject:
   m_ObjectHideFlags: 0
@@ -1527,6 +1548,7 @@ GameObject:
   - component: {fileID: 1702469671}
   - component: {fileID: 1702469670}
   - component: {fileID: 1702469669}
+  - component: {fileID: 1702469672}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -1598,8 +1620,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 143844672}
-        m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
+      - m_Target: {fileID: 1702469672}
+        m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
         m_MethodName: OnExitClick
         m_Mode: 1
         m_Arguments:
@@ -1648,6 +1670,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1702469667}
   m_CullTransparentMesh: 1
+--- !u!114 &1702469672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702469667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 400818513}
+  xPlayerPos: 0
+  yPlayerPos: 0
+  sceneName: none
+  isUI: 1
 --- !u!1 &2096500540
 GameObject:
   m_ObjectHideFlags: 0
