@@ -5,11 +5,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 
-public class SceneManagerScript : MonoBehaviour
+public class SceneManager: MonoBehaviour
 {
     // Script References:
     public GameManager gm;
-    public CharacterCreation cc;
+    private float xPlayerPos;
+    private float yPlayerPos;
+    private string sceneName;
+    private bool isUI;
 
     public void Start()
     {
@@ -17,21 +20,10 @@ public class SceneManagerScript : MonoBehaviour
         gm = FindObjectOfType<GameManager>();
     }
 
-    public void ChangeScene(float xPlayerPos, float yPlayerPos, string sceneName, bool isUI)
+    public void ChangeScene()
     {
         Vector3 newPosition = new Vector3(xPlayerPos, yPlayerPos, -0.1f);
-
         gm.ChangeScene(newPosition, sceneName, isUI);
-    }
-    public void OnCreateCharacterScene(float xPlayerPos, float yPlayerPos, string sceneName)
-    {
-        Vector3 newPosition = new Vector3(xPlayerPos, yPlayerPos, -0.1f);
-        //Vector3 newPosition = new Vector3(-4.81f, -0.2f, -0.1f);
-
-        if(cc){
-            cc.NewCharacter();
-            gm.ChangeScene(newPosition, sceneName);
-        }
     }
 
     public void OnExitClick()

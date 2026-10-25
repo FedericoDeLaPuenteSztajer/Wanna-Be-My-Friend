@@ -7,8 +7,10 @@ using UnityEngine;
 
 public class CharacterCreation : MonoBehaviour
 {
-    // Script references:
+    // References:
     public GameManager gm;
+    public SceneManager sm;
+
     [SerializeField] private TMP_InputField nameInput;
 
     // Constants:
@@ -89,5 +91,7 @@ public class CharacterCreation : MonoBehaviour
         gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
 
         Debug.Log("Player indentity generated.");
+
+        sm.ChangeScene();
     }
 }

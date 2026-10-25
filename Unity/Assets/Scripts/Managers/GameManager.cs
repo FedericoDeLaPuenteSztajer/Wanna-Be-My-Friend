@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -75,23 +74,21 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void ChangeScene(Vector3 newPosition, string scene)
+    public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI)
     {
         isLoading = true;
         DesactivatePlayer();
-
-        SceneManager.LoadScene(scene);
-
+        //
+        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
         Player.transform.position = newPosition;
 
-        // In scenes that end with '-UI' the player can't interact or move. 
-        if (!scene.EndsWith("UI"))
+        if (!isUI)
         {
             ActivatePlayer();
             isLoading = false;
         }
 
-        Debug.Log("Scene " + scene + " loaded");
+        Debug.Log("Scene " + sceneName + " loaded");
     }
 
     public void StartGameplay(){
