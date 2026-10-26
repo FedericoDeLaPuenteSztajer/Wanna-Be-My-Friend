@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 74405197}
   - component: {fileID: 74405199}
   - component: {fileID: 74405198}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: piso fondo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -402,11 +402,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.71
+      value: -3.96
       objectReference: {fileID: 0}
     - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.68
+      value: -1.12
       objectReference: {fileID: 0}
     - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -443,6 +443,18 @@ PrefabInstance:
     - target: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_Name
       value: NPC1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4238163611938810394, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5257913639109912919, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: DialogueBox
@@ -539,6 +551,14 @@ PrefabInstance:
     - target: {fileID: 6531788512234226957, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_SortingOrder
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848769160924062348, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7437501513367025190, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8565880618239814582, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_Radius
@@ -3260,9 +3280,17 @@ PrefabInstance:
       propertyPath: m_text
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 4564192795955412646, guid: 72318e97e3514874887462230d12dfc5, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6226023531539107304, guid: 72318e97e3514874887462230d12dfc5, type: 3}
       propertyPath: m_Name
       value: DialogueBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 6985564363048866912, guid: 72318e97e3514874887462230d12dfc5, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
