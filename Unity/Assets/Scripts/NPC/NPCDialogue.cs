@@ -9,7 +9,6 @@ public class NPCDialogue : MonoBehaviour
     public GameManager gm;
     [SerializeField] public GameObject DialogueBox;
     [SerializeField] public GameObject DialogueText;
-    //DialogueText.GetComponent<TextMeshProUGUI>();
 
     // Common Variables
     [System.Serializable]
@@ -22,8 +21,35 @@ public class NPCDialogue : MonoBehaviour
     [SerializeField] private List<DialogueLine> dialogueLines;
     public int actualIdLine= -1;
 
+    private bool selecting= false;
+    private int selectedIndex= 1;
+
+    // Methods
+
     public void Start(){
         gm = FindObjectOfType<GameManager>();
+    }
+
+    public void Update(){
+        if(selecting){
+            if (Input.GetKeyDown(KeyCode.RightArrow))
+            {
+                selectedIndex = (selectedIndex + 1) % options.Length;
+                UpdateSelection();
+            }
+
+            if (Input.GetKeyDown(KeyCode.LeftArrow))
+            {
+                selectedIndex = (selectedIndex - 1 + options.Length)
+                    % options.Length;
+                UpdateSelection();
+            }
+
+            if (Input.GetKeyDown(KeyCode.Z))
+            {
+                ConfirmSelection();
+            }
+        }
     }
 
     public void Interact()
@@ -39,8 +65,6 @@ public class NPCDialogue : MonoBehaviour
     }
 
     public void NextLine(){
-        Debug.Log("Next line...");
-
         if(!(actualIdLine>=dialogueLines.Count)){
             DialogueText.GetComponent<TextMeshProUGUI>().text = GetDialogueLineById(actualIdLine).line;
             actualIdLine++;
@@ -62,5 +86,9 @@ public class NPCDialogue : MonoBehaviour
             }
         }
         return dL;
+    }
+
+    public void SelectOption(){
+
     }
 }
