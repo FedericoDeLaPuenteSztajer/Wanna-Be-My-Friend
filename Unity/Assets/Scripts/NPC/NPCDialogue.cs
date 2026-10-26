@@ -5,10 +5,13 @@ using UnityEngine.UI;
 
 public class NPCDialogue : MonoBehaviour
 {
-    // Script References
+    // References
     public GameManager gm;
     [SerializeField] public GameObject DialogueBox;
     [SerializeField] public GameObject DialogueText;
+
+    [SerializeField] public GameObject OptionText1;
+    [SerializeField] public GameObject OptionText2;
 
     // Common Variables
     [System.Serializable]
@@ -34,20 +37,13 @@ public class NPCDialogue : MonoBehaviour
         if(selecting){
             if (Input.GetKeyDown(KeyCode.RightArrow))
             {
-                selectedIndex = (selectedIndex + 1) % options.Length;
-                UpdateSelection();
-            }
-
-            if (Input.GetKeyDown(KeyCode.LeftArrow))
+                selectedIndex = 2;
+            }else if (Input.GetKeyDown(KeyCode.LeftArrow))
             {
-                selectedIndex = (selectedIndex - 1 + options.Length)
-                    % options.Length;
-                UpdateSelection();
-            }
-
-            if (Input.GetKeyDown(KeyCode.Z))
+                selectedIndex = 1;
+            } else if (Input.GetKeyDown(KeyCode.Z))
             {
-                ConfirmSelection();
+                //ConfirmSelection();
             }
         }
     }
@@ -88,7 +84,7 @@ public class NPCDialogue : MonoBehaviour
         return dL;
     }
 
-    public void SelectOption(){
+    public void SelectingOption(){
 
     }
 }
