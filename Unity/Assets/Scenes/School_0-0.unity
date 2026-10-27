@@ -465,8 +465,24 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 444761955}
     - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: OptionsText.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: dialogueLines.Array.size
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: OptionsText.Array.data[0]
+      value: 
+      objectReference: {fileID: 7377652595857023463}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: OptionsText.Array.data[1]
+      value: 
+      objectReference: {fileID: 7377652595857023462}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.size
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: dialogueLines.Array.data[1].id
@@ -495,6 +511,54 @@ PrefabInstance:
     - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: dialogueLines.Array.data[3].line
       value: You better hurry up to class it's starting soon.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[1].dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[2].dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].dialogueLines.Array.data[1].id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[1].dialogueLines.Array.data[1].id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[2].dialogueLines.Array.data[1].id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].dialogueLines.Array.data[0].line
+      value: Hola, bienvenido a la escuela
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].dialogueLines.Array.data[1].line
+      value: "\xBFPreparado para la clase?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[1].dialogueLines.Array.data[0].line
+      value: Hola, bienvenido a la escuela
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[1].dialogueLines.Array.data[1].line
+      value: "\xBFPreparado para la clase?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[2].dialogueLines.Array.data[0].line
+      value: Hola, bienvenido a la escuela
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[2].dialogueLines.Array.data[1].line
+      value: "\xBFPreparado para la clase?"
       objectReference: {fileID: 0}
     - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: speed
@@ -3300,6 +3364,16 @@ PrefabInstance:
 --- !u!224 &7377652595857023461 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3707209295275046013, guid: 72318e97e3514874887462230d12dfc5, type: 3}
+  m_PrefabInstance: {fileID: 7377652595857023460}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7377652595857023462 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6758892472827860018, guid: 72318e97e3514874887462230d12dfc5, type: 3}
+  m_PrefabInstance: {fileID: 7377652595857023460}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7377652595857023463 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 569557325271244472, guid: 72318e97e3514874887462230d12dfc5, type: 3}
   m_PrefabInstance: {fileID: 7377652595857023460}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807

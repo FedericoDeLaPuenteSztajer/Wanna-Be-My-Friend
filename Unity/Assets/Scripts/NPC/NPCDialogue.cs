@@ -14,13 +14,22 @@ public class NPCDialogue : MonoBehaviour
 
     // Common Variables
     [System.Serializable]
-    public class DialogueLine
+    private class Conversation
+    {
+        public int id;
+        public List<DialogueLine> dialogueLines;
+    }
+
+    [System.Serializable]
+    private class DialogueLine
     {
         public int id;
         public string line;
     }
 
-    [SerializeField] private List<DialogueLine> dialogueLines;
+    [SerializeField] private List<Conversation> ConversationsList;
+
+    [SerializeField] private List<DialogueLine> actualDialogueLines;
     public int actualIdLine= -1;
 
     private bool selecting= false;
@@ -30,6 +39,8 @@ public class NPCDialogue : MonoBehaviour
 
     public void Start(){
         gm = FindObjectOfType<GameManager>();
+
+        actualDialogueLines= GetConversationById(0).dialogueLines;
     }
 
     public void Update(){
@@ -60,7 +71,7 @@ public class NPCDialogue : MonoBehaviour
     }
 
     public void NextLine(){
-        if(!(actualIdLine>=dialogueLines.Count)){
+        if(!(actualIdLine>=actualDialogueLines.Count)){
             DialogueText.GetComponent<TextMeshProUGUI>().text = GetDialogueLineById(actualIdLine).line;
             actualIdLine++;
         }else{
@@ -73,11 +84,21 @@ public class NPCDialogue : MonoBehaviour
         }
     }
 
-    public DialogueLine GetDialogueLineById(int id){
+    private Conversation GetConversationById(int id){
+        Conversation c= null;
+        for(int i=0; i<ConversationsList.Count; i++){
+            if(ConversationsList[i].id==id){
+                c= ConversationsList[i];
+            }
+        }
+        return c;
+    }
+
+    private DialogueLine GetDialogueLineById(int id){
         DialogueLine dL= null;
-        for(int i=0; i<dialogueLines.Count; i++){
-            if(dialogueLines[i].id==id){
-                dL= dialogueLines[i];
+        for(int i=0; i<actualDialogueLines.Count; i++){
+            if(actualDialogueLines[i].id==id){
+                dL= actualDialogueLines[i];
             }
         }
         return dL;
