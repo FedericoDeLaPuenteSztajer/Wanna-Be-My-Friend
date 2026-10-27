@@ -12,4 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f51e7e88753b7541a2b80f2498a0ef6, type: 3}
   m_Name: DaySchedule
   m_EditorClassIdentifier: 
-  schedule: []
+  schedule:
+  - type: 1
+    eventName: Break 1
+    id: 0
+    startHour: 8
+    startMinute: 0
+    durationMinutes: 10
+  - type: 2
+    eventName: Class 1
+    id: 1
+    startHour: 8
+    startMinute: 10
+    durationMinutes: 400
+  - type: 1
+    eventName: Break 2
+    id: 2
+    startHour: 14
+    startMinute: 50
+    durationMinutes: 10

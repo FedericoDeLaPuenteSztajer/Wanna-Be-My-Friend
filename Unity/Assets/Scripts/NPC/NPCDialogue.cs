@@ -10,8 +10,7 @@ public class NPCDialogue : MonoBehaviour
     [SerializeField] public GameObject DialogueBox;
     [SerializeField] public GameObject DialogueText;
 
-    [SerializeField] public GameObject OptionText1;
-    [SerializeField] public GameObject OptionText2;
+    [SerializeField] public List<GameObject> OptionsText;
 
     // Common Variables
     [System.Serializable]
@@ -35,15 +34,15 @@ public class NPCDialogue : MonoBehaviour
 
     public void Update(){
         if(selecting){
-            if (Input.GetKeyDown(KeyCode.RightArrow))
+            if (Input.GetKeyDown(KeyCode.LeftArrow))
             {
-                selectedIndex = 2;
-            }else if (Input.GetKeyDown(KeyCode.LeftArrow))
+                SelectingOption(0);
+            } else if (Input.GetKeyDown(KeyCode.RightArrow))
             {
-                selectedIndex = 1;
+                SelectingOption(1);
             } else if (Input.GetKeyDown(KeyCode.Z))
             {
-                //ConfirmSelection();
+                ConfirmSelection();
             }
         }
     }
@@ -84,7 +83,20 @@ public class NPCDialogue : MonoBehaviour
         return dL;
     }
 
-    public void SelectingOption(){
+    private void SelectingOption(int i){
+        if(selectedIndex!=i){
+            for (int u=0; u<OptionsText.Count; u++){
+                if(u==i){
+                    OptionsText[u].GetComponent<TextMeshProUGUI>().text = "> " + OptionsText[u].GetComponent<TextMeshProUGUI>().text;
+                }else{
+                    OptionsText[u].GetComponent<TextMeshProUGUI>().text = (OptionsText[u].GetComponent<TextMeshProUGUI>().text).Substring(2, (OptionsText[u].GetComponent<TextMeshProUGUI>().text).Length-1);
+                }
+            }
+            selectedIndex = i;
+        }
+    }
 
+    private void ConfirmSelection(){
+        Debug.Log("Lol");
     }
 }
