@@ -1,38 +1,34 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instance;
+    public static GameManager instance { get; private set; }
 
-    // Script References:
-    [SerializeField] public PlayerManager playerManager;
-    [SerializeField] public RenderCharacter renderCharacter;
-    [SerializeField] public DayManager dm;
+    [Header("Script references")]
+    public PlayerManager playerManager;
+    public RenderCharacter renderCharacter;
+    public DayManager dm;
 
-    // ScriptableObject References:
-    [SerializeField] public PlayerData playerData;
-    [SerializeField] public SpriteData spriteData;
+    [Header("ScriptableObject references")]
+    public PlayerData playerData;
+    public SpriteData spriteData;
 
-    // Obejct References:
-    [SerializeField]
+    [Header("Object references")]
     public GameObject Player;
 
-    // Game State:
-    public bool isLoading = false;
-    public bool isTalking = false;
+    [Header("Game state")]
+    public bool isLoading;
+    public bool isTalking;
+
+    #region Unity callbacks
 
     private void Awake()
     {
         if (instance != null && instance != this)
         {
             Destroy(gameObject);
-
-            Debug.Log("GameManager destroyed");
             return;
         }
 
@@ -40,81 +36,97 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         playerData.ResetDay();
-
         DesactivatePlayer();
     }
 
+    private void OnDestroy()
+    {
+        if (instance == this)
+            instance = null;
+    }
+
+    #endregion
+
+    #region Player visibility
+
     public void ActivatePlayer()
     {
-        Player.GetComponent<SpriteRenderer>().enabled = true;
-
-        for (int i = 0; i < playerManager.allChildren.Length; i++)
-        {
-            playerManager.allChildren[i].GetComponent<SpriteRenderer>().enabled = true;
-        }
+        SetPlayerVisible(true);
 
         renderCharacter.UpdateAppearance();
         dm.timeManager.ResumeTime();
 
         isLoading = false;
-        Debug.Log("Activated " + Player);
     }
 
     public void DesactivatePlayer()
     {
         dm.timeManager.PauseTime();
-        Player.GetComponent<SpriteRenderer>().enabled = false;
 
-        for (int i = 0; i < playerManager.allChildren.Length; i++)
-        {
-            playerManager.allChildren[i].GetComponent<SpriteRenderer>().enabled = false;
-        }
+        SetPlayerVisible(false);
 
         isLoading = true;
-        Debug.Log("Desactivated " + Player);
     }
 
+    private void SetPlayerVisible(bool visible)
+    {
+        SetSpriteEnabled(Player, visible);
+
+        foreach (var child in playerManager.allChildren)
+            SetSpriteEnabled(child, visible);
+    }
+
+    private static void SetSpriteEnabled(GameObject target, bool enabled)
+    {
+        if (target.TryGetComponent(out SpriteRenderer spriteRenderer))
+            spriteRenderer.enabled = enabled;
+    }
+
+    // Por si playerManager.allChildren es un array de Transform/Component en vez de GameObject.
+    private static void SetSpriteEnabled(UnityEngine.Component target, bool enabled)
+    {
+        SetSpriteEnabled(target.gameObject, enabled);
+    }
+
+    #endregion
+
+    #region Scene management
+
+    /// <summary>
+    /// Cambia de escena con fundido a negro. Si en la escena destino es una UI (isUI),
+    /// el jugador queda oculto y isLoading en true.
+    /// </summary>
     public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI)
     {
-        isLoading = true;
-        DesactivatePlayer();
+        IEnumerator routine = ChangeSceneRoutine(newPosition, sceneName, isUI);
 
-        StartCoroutine(ChangeSceneCoroutine(newPosition, sceneName, isUI));
-    }
-
-    private IEnumerator ChangeSceneCoroutine(Vector3 newPosition, string sceneName, bool isUI)
-    {
-        // Makes the scene change asynchronous
-        AsyncOperation operation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
-        yield return operation;
-
-        // Reactivates Player
-        if (!isUI)
+        if (ScreenFade.Instance != null)
         {
-            ActivatePlayer();
-            isLoading = false;
-            Player.transform.position = newPosition;
+            ScreenFade.Instance.StartTransition(routine);
         }
-
-        Debug.Log("Scene " + sceneName + " loaded");
+        else
+        {
+            Debug.LogWarning("GameManager: no hay ScreenFade; se cambia de escena sin fundido.");
+            StartCoroutine(routine);
+        }
     }
 
-    /*public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI)
+    // Se ejecuta con la pantalla ya negra, para que el jugador no desaparezca antes del fundido.
+    private IEnumerator ChangeSceneRoutine(Vector3 newPosition, string sceneName, bool isUI)
     {
         isLoading = true;
         DesactivatePlayer();
-        //
-        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+
+        yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
+
+        if (isUI)
+            yield break;
+
         Player.transform.position = newPosition;
+        ActivatePlayer();
+    }
 
-        if (!isUI)
-        {
-            ActivatePlayer();
-            isLoading = false;
-        }
-
-        Debug.Log("Scene " + sceneName + " loaded");
-    }*/
+    #endregion
 
     public void StartGameplay()
     {
@@ -122,5 +134,4 @@ public class GameManager : MonoBehaviour
         // DayManager starts registering schedule and time -!-
         dm.timeManager.StartDay();
     }
-
 }
