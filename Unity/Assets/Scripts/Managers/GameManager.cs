@@ -22,6 +22,8 @@ public class GameManager : MonoBehaviour
     public bool isLoading;
     public bool isTalking;
 
+    private bool isInUiScene = true; // el juego arranca en un menú
+
     #region Unity callbacks
 
     private void Awake()
@@ -83,7 +85,7 @@ public class GameManager : MonoBehaviour
     }
 
     // Por si playerManager.allChildren es un array de Transform/Component en vez de GameObject.
-    private static void SetSpriteEnabled(UnityEngine.Component target, bool enabled)
+    private static void SetSpriteEnabled(Component target, bool enabled)
     {
         SetSpriteEnabled(target.gameObject, enabled);
     }
@@ -92,38 +94,40 @@ public class GameManager : MonoBehaviour
 
     #region Scene management
 
-    /// <summary>
-    /// Cambia de escena con fundido a negro. Si en la escena destino es una UI (isUI),
-    /// el jugador queda oculto y isLoading en true.
-    /// </summary>
     public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI)
     {
         IEnumerator routine = ChangeSceneRoutine(newPosition, sceneName, isUI);
 
-        if (ScreenFade.Instance != null)
+        // Entre dos escenas de UI no hace falta fundido.
+        bool skipFade = isInUiScene && isUI;
+
+        if (!skipFade && ScreenFade.Instance != null)
         {
             ScreenFade.Instance.StartTransition(routine);
+            return;
         }
-        else
-        {
+
+        if (!skipFade)
             Debug.LogWarning("GameManager: no hay ScreenFade; se cambia de escena sin fundido.");
-            StartCoroutine(routine);
-        }
+
+        StartCoroutine(routine);
     }
 
-    // Se ejecuta con la pantalla ya negra, para que el jugador no desaparezca antes del fundido.
     private IEnumerator ChangeSceneRoutine(Vector3 newPosition, string sceneName, bool isUI)
     {
-        isLoading = true;
-        DesactivatePlayer();
+        // Makes the scene change asynchronous
+        AsyncOperation operation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
+        yield return operation;
 
-        yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
+        // Reactivates Player
+        if (!isUI)
+        {
+            ActivatePlayer();
+            isLoading = false;
+            Player.transform.position = newPosition;
+        }
 
-        if (isUI)
-            yield break;
-
-        Player.transform.position = newPosition;
-        ActivatePlayer();
+        Debug.Log("Scene " + sceneName + " loaded");
     }
 
     #endregion
