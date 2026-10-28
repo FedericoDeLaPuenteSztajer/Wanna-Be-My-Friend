@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -100,9 +99,7 @@ public class CharacterCreation : MonoBehaviour
 
             Debug.Log("Player identity generated.");
 
-            // Ajustado para enviar Vector3 en lugar de dos floats separados
-            gm.ChangeScene(0f, 0f, nextSceneName);
-            // Si tu GameManager espera Vector3, usa: gm.ChangeScene(new Vector3(0f, 0f, 0f), nextSceneName);
+       gm.ChangeScene(new Vector3(0f, 0f, 0f), nextSceneName, false);
         }
         else
         {
