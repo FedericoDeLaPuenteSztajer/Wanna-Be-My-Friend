@@ -3,19 +3,17 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 
-// Contains the data for creating a new main character and then creates it
-
 public class CharacterCreation : MonoBehaviour
 {
     // References:
     public GameManager gm;
-    public SceneManager sm;
 
     [SerializeField] private TMP_InputField nameInput;
+    [SerializeField] private string nextSceneName = "GameplaySimulation"; // Nombre de la escena a la que pasa
 
     // Constants:
-    [SerializeField] private const int MAX_NAME_LETTERS = 20;
-    [SerializeField] private const int MIN_NAME_LETTERS = 2;
+    private const int MAX_NAME_LETTERS = 20;
+    private const int MIN_NAME_LETTERS = 2;
     [SerializeField] private List<string> genresList;
     [SerializeField] private List<string> skillsList;
 
@@ -28,8 +26,9 @@ public class CharacterCreation : MonoBehaviour
 
     public void Start()
     {
-        // Initializing:
-        gm = FindObjectOfType<GameManager>();
+        // Initializing GameManager reference:
+        if (gm == null)
+            gm = GameManager.instance != null ? GameManager.instance : FindObjectOfType<GameManager>();
 
         genresList = new List<string>
         {
@@ -69,29 +68,47 @@ public class CharacterCreation : MonoBehaviour
         spritesColorList = new Dictionary<string, Color>
         {
             ["hairColorRGBA"] = new Color(0.0f, 0.0f, 0.0f),
-            ["skinColorRGBA"] = new Color(209.0f, 165.0f, 117.0f)
+            ["skinColorRGBA"] = new Color(0.82f, 0.65f, 0.46f)
         };
     }
 
     public void NewCharacter()
     {
-        bool able = false;
+        // Obtener el texto introducido en el InputField
+        string enteredName = nameInput != null ? nameInput.text.Trim() : "";
 
         // Validations:
-        able = name.Length <= MAX_NAME_LETTERS && name.Length >= MIN_NAME_LETTERS;
+        bool able = enteredName.Length <= MAX_NAME_LETTERS && enteredName.Length >= MIN_NAME_LETTERS;
 
         if (!able)
         {
-            Debug.Log("Name must be between 2 and 20 characters, try again"); // Make it an advice to player -!- 
+            Debug.LogWarning($"El nombre debe tener entre {MIN_NAME_LETTERS} y {MAX_NAME_LETTERS} caracteres.");
             return;
         }
 
+        // Asignar el nombre validado
+        personalDataList["playerName"] = enteredName;
+
         // Action:
-        gm.playerData.GenerateIdentity(personalDataList);
-        gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
+        if (gm == null)
+            gm = GameManager.instance != null ? GameManager.instance : FindObjectOfType<GameManager>();
 
-        Debug.Log("Player indentity generated.");
+        if (gm != null)
+        {
+            if (gm.playerData != null)
+                gm.playerData.GenerateIdentity(personalDataList);
 
-        sm.ChangeScene();
+            if (gm.spriteData != null)
+                gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
+
+            Debug.Log("Player identity generated.");
+
+            // Transición a la siguiente escena usando el GameManager
+            gm.ChangeScene(0f, 0f, nextSceneName);
+        }
+        else
+        {
+            Debug.LogError("CharacterCreation: No se encontró la instancia de GameManager.");
+        }
     }
 }
