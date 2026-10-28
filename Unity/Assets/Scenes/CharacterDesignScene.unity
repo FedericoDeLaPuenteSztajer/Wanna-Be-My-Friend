@@ -1188,8 +1188,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gm: {fileID: 0}
-  sm: {fileID: 170429508}
   nameInput: {fileID: 360189040}
+  nextSceneName: GameplaySimulation
   genresList: []
   skillsList: []
 --- !u!1 &172622785
@@ -3982,7 +3982,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 170429508}
+      - m_Target: {fileID: 1283754656}
         m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
         m_MethodName: ChangeScene
         m_Mode: 1
