@@ -1174,7 +1174,7 @@ MonoBehaviour:
   xPlayerPos: 0
   yPlayerPos: 0
   sceneName: Home
-  isUI: 1
+  isUI: 0
 --- !u!114 &170429509
 MonoBehaviour:
   m_ObjectHideFlags: 0

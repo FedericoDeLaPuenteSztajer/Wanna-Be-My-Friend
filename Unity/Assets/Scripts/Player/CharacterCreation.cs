@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -74,6 +75,7 @@ public class CharacterCreation : MonoBehaviour
 
     public void NewCharacter()
     {
+        Debug.Log($"[CREACIÓN] Color de pelo guardado: {spritesColorList["hairColorRGBA"]}");
         string enteredName = nameInput != null ? nameInput.text.Trim() : "";
 
         bool able = enteredName.Length <= MAX_NAME_LETTERS && enteredName.Length >= MIN_NAME_LETTERS;
