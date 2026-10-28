@@ -1,8 +1,7 @@
-using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using static System.Net.Mime.MediaTypeNames;
+using Image = UnityEngine.UI.Image;
 
 public class ColourPicker : MonoBehaviour, IPointerClickHandler
 {
