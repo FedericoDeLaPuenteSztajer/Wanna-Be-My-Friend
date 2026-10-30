@@ -27,11 +27,8 @@ public class NPCDialogue : MonoBehaviour
         public int id;
         public bool hasOptions;
 
-        public string option1Text;
-        public string option2Text;
-
-        public int option1Link;
-        public int option2Link;
+        public List<string> optionsText = new List<string>();
+        public List<int> optionsLink = new List<int>();
     }
 
     // Common Variables ----------------------------------<
@@ -39,8 +36,11 @@ public class NPCDialogue : MonoBehaviour
     [SerializeField] private List<DialogueLine> actualConversation;
     public int actualIdLine = 0;
 
+    [SerializeField]
     public bool selecting = false;
-    private int selectedIndex = 1;
+    [SerializeField]
+    private int selectedIndex = 0;
+    private double smallTimer = 0.0f;
 
     // Get Methods ----------------------------------<
 
@@ -75,26 +75,32 @@ public class NPCDialogue : MonoBehaviour
     public void Start()
     {
         gm = FindObjectOfType<GameManager>();
-
-        ConversationsList = new List<Dialogue>();
         actualConversation = GetConversationById(0).Lines;
     }
 
     public void Update()
     {
-        if (selecting)
+        if (selecting && smallTimer < 1.0f)
+        {
+            smallTimer += 0.005f;
+        }
+
+        if (selecting && smallTimer >= 1.0f)
         {
             if (Input.GetKeyDown(KeyCode.LeftArrow))
             {
                 SelectingOption(0);
+                smallTimer = 0;
             }
             else if (Input.GetKeyDown(KeyCode.RightArrow))
             {
                 SelectingOption(1);
+                smallTimer = 0;
             }
             else if (Input.GetKeyDown(KeyCode.Z))
             {
                 ConfirmSelection();
+                smallTimer = 0;
             }
         }
     }
@@ -116,17 +122,15 @@ public class NPCDialogue : MonoBehaviour
     {
         if (!(actualIdLine >= actualConversation.Count))
         {
-
             DialogueLine currentLine = GetDialogueLineById(actualIdLine);
-
             DialogueText.GetComponent<TextMeshProUGUI>().text = currentLine.line;
 
             if (currentLine.hasOptions)
             {
                 selecting = true;
 
-                OptionsText[0].GetComponent<TextMeshProUGUI>().text = currentLine.option1Text;
-                OptionsText[1].GetComponent<TextMeshProUGUI>().text = currentLine.option2Text;
+                OptionsText[0].GetComponent<TextMeshProUGUI>().text = currentLine.optionsText[0];
+                OptionsText[1].GetComponent<TextMeshProUGUI>().text = currentLine.optionsText[1];
 
                 SelectingOption(0);
             }
@@ -166,16 +170,38 @@ public class NPCDialogue : MonoBehaviour
                 OptionsText[u].GetComponent<TextMeshProUGUI>().text = text;
             }
 
-            selectedIndex = i;
+            Debug.Log("selectedIndex: " + selectedIndex);
+            selectedIndex = GetDialogueLineById(actualIdLine - 1).optionsLink[i];
+            Debug.Log("selectedIndex: " + selectedIndex);
+
         }
     }
 
     private void ConfirmSelection()
     {
+        /*
 
-        DialogueLine currentLine = GetDialogueLineById(actualIdLine);
+        DialogueLine currentLine = GetDialogueLineById(actualIdLine - 1);
 
-        actualConversation = GetConversationById(selectedIndex == 0 ? currentLine.option1Link : currentLine.option2Link).Lines;
+        Debug.Log("selectedIndex: " + selectedIndex);
+        Debug.Log("ID opción 0: " + currentLine.optionsLink[0]);
+        Debug.Log("ID opción 1: " + currentLine.optionsLink[1]);
+
+        int conversationId = currentLine.optionsLink[selectedIndex];
+
+        Debug.Log("Conversación seleccionada: " + conversationId);
+
+        Dialogue conversation = GetConversationById(conversationId);
+
+        actualConversation = conversation.Lines;
+
+        OptionsText[0].GetComponent<TextMeshProUGUI>().text = "";
+        OptionsText[1].GetComponent<TextMeshProUGUI>().text = "";
+
+        Interact();
+        */
+
+        actualConversation = GetConversationById(GetDialogueLineById(actualIdLine - 1).optionsLink[selectedIndex]).Lines;
 
         OptionsText[0].GetComponent<TextMeshProUGUI>().text = "";
         OptionsText[1].GetComponent<TextMeshProUGUI>().text = "";
