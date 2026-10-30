@@ -36,7 +36,7 @@ public class PlayerInteract : MonoBehaviour
         {
             timer = 0;
             
-            if(gm.isTalking){
+            if(gm.isTalking && !npcDialogue.selecting){
                 npcDialogue.NextLine();
             }else{
                 GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];

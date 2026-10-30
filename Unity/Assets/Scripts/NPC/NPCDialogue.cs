@@ -36,11 +36,10 @@ public class NPCDialogue : MonoBehaviour
 
     // Common Variables ----------------------------------<
     [SerializeField] private List<Dialogue> ConversationsList;
-
     [SerializeField] private List<DialogueLine> actualConversation;
-    public int actualIdLine = -1;
+    public int actualIdLine = 0;
 
-    private bool selecting = false;
+    public bool selecting = false;
     private int selectedIndex = 1;
 
     // Get Methods ----------------------------------<
@@ -77,7 +76,7 @@ public class NPCDialogue : MonoBehaviour
     {
         gm = FindObjectOfType<GameManager>();
 
-        ConversationsList= new List<Dialogue>();
+        ConversationsList = new List<Dialogue>();
         actualConversation = GetConversationById(0).Lines;
     }
 
@@ -117,7 +116,21 @@ public class NPCDialogue : MonoBehaviour
     {
         if (!(actualIdLine >= actualConversation.Count))
         {
-            DialogueText.GetComponent<TextMeshProUGUI>().text = GetDialogueLineById(actualIdLine).line;
+
+            DialogueLine currentLine = GetDialogueLineById(actualIdLine);
+
+            DialogueText.GetComponent<TextMeshProUGUI>().text = currentLine.line;
+
+            if (currentLine.hasOptions)
+            {
+                selecting = true;
+
+                OptionsText[0].GetComponent<TextMeshProUGUI>().text = currentLine.option1Text;
+                OptionsText[1].GetComponent<TextMeshProUGUI>().text = currentLine.option2Text;
+
+                SelectingOption(0);
+            }
+
             actualIdLine++;
         }
         else
@@ -126,10 +139,12 @@ public class NPCDialogue : MonoBehaviour
             DialogueBox.GetComponent<Image>().enabled = false;
             DialogueText.GetComponent<TextMeshProUGUI>().text = "";
             //
-            actualIdLine = -1;
+            actualIdLine = 0;
             gm.isTalking = false;
         }
     }
+
+    // Options Methods ----------------------------------<
 
     private void SelectingOption(int i)
     {
@@ -137,21 +152,34 @@ public class NPCDialogue : MonoBehaviour
         {
             for (int u = 0; u < OptionsText.Count; u++)
             {
+                string text = OptionsText[u].GetComponent<TextMeshProUGUI>().text;
+
                 if (u == i)
                 {
-                    OptionsText[u].GetComponent<TextMeshProUGUI>().text = "> " + OptionsText[u].GetComponent<TextMeshProUGUI>().text;
+                    text = "> " + text;
                 }
-                else
+                else if (text.StartsWith("> "))
                 {
-                    OptionsText[u].GetComponent<TextMeshProUGUI>().text = (OptionsText[u].GetComponent<TextMeshProUGUI>().text).Substring(2, (OptionsText[u].GetComponent<TextMeshProUGUI>().text).Length - 1);
+                    text = text.Substring(2);
                 }
+
+                OptionsText[u].GetComponent<TextMeshProUGUI>().text = text;
             }
+
             selectedIndex = i;
         }
     }
 
     private void ConfirmSelection()
     {
-        Debug.Log("Lol");
+
+        DialogueLine currentLine = GetDialogueLineById(actualIdLine);
+
+        actualConversation = GetConversationById(selectedIndex == 0 ? currentLine.option1Link : currentLine.option2Link).Lines;
+
+        OptionsText[0].GetComponent<TextMeshProUGUI>().text = "";
+        OptionsText[1].GetComponent<TextMeshProUGUI>().text = "";
+
+        Interact();
     }
 }
