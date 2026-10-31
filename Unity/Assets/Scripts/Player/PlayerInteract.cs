@@ -20,7 +20,7 @@ public class PlayerInteract : MonoBehaviour
     private List<GameObject> nearInteractiveObjects = new List<GameObject>();
     [SerializeField] private const string INTERACTIVE_TAG = "Interactive";
     [SerializeField] private const double TIME_TO_INTERACT = 1.5;
-    private double timer= TIME_TO_INTERACT;
+    private double timer = TIME_TO_INTERACT;
 
     void Update()
     {
@@ -32,32 +32,36 @@ public class PlayerInteract : MonoBehaviour
 
     public void OnInteract()
     {
-        if (!gm.isLoading && nearInteractiveObjects.Count > 0 && timer >= TIME_TO_INTERACT)
-        {
-            timer = 0;
-            
-            if(gm.isTalking && !npcDialogue.selecting){
-                npcDialogue.NextLine();
-            }else{
-                GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
-                Debug.Log("Interacting with " + interactiveObject.name);
+        if (gm.isLoading || nearInteractiveObjects.Count == 0 || timer < TIME_TO_INTERACT)
+            return;
 
-                // Falta polimorfismo -!-
-                switch (interactiveObject.name)
-                {
-                    case "Bed":
-                        {
-                            Sleep();
-                            break;
-                        }
-                    default:
-                    {
-                        npcDialogue= interactiveObject.GetComponent<NPCDialogue>();
-                        npcDialogue.Interact();
-                        break;
-                    }
-                }
+        // Durante una charla, el control lo tiene NPCDialogue
+        if (gm.isTalking)
+        {
+            if (!npcDialogue.selecting)
+            {
+                timer = 0;
+                npcDialogue.NextLine();
             }
+            // if is selecting, the input is handled by NPCDialogue
+            return;
+        }
+
+        timer = 0;
+
+        GameObject interactiveObject = nearInteractiveObjects[nearInteractiveObjects.Count - 1];
+        Debug.Log("Interacting with " + interactiveObject.name);
+
+        // not polimorfic -!-
+        switch (interactiveObject.name)
+        {
+            case "Bed":
+                Sleep();
+                break;
+            default:
+                npcDialogue = interactiveObject.GetComponent<NPCDialogue>();
+                npcDialogue.Interact();
+                break;
         }
     }
 
@@ -95,7 +99,7 @@ public class PlayerInteract : MonoBehaviour
 
     // Must be moved to Bed(Disabled) -!-
     private void Sleep()
-    { 
+    {
         ScreenFade screenFade = FindObjectOfType<ScreenFade>();
 
         if (screenFade != null)
