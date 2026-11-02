@@ -21,7 +21,7 @@ MonoBehaviour:
   playerCurrentDay: 1
   playerFriendsList: []
   conversationsList:
-  - name: 'Santiago_del_Cerro '
+  - name: Santiago_del_Cerro
     conversationId: 0
   - name: Kona_Moyle
     conversationId: 0

@@ -32,11 +32,11 @@ public class NPCDialogue : MonoBehaviour
 
     // Data
     [SerializeField] private List<Dialogue> ConversationsList;
+    [SerializeField] private string NPCName= "object";
     private List<DialogueLine> actualConversation;
     private int actualConversationId= -1;
     private DialogueLine currentLine;
     private int lineIndex = 0; // next line to show in actualConversation
-    private string NPCName= "object";
 
     // Selection
     public bool selecting = false;

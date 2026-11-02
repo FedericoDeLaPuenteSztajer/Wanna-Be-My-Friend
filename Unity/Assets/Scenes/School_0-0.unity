@@ -442,7 +442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_Name
-      value: 'Santiago_del_Cerro '
+      value: Santiago_del_Cerro
       objectReference: {fileID: 0}
     - target: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_Layer
@@ -460,6 +460,10 @@ PrefabInstance:
       propertyPath: pd
       value: 
       objectReference: {fileID: 11400000, guid: 93fc6d636d529154d8378f3ebc22d6de, type: 2}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: NPCName
+      value: Santiago_del_Cerro
+      objectReference: {fileID: 0}
     - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: DialogueBox
       value: 
