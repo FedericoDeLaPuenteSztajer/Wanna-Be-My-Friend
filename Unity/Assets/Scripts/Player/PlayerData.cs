@@ -138,8 +138,9 @@ public class PlayerData : ScriptableObject
 
         for (int i = 0; i < playerFriendsList.Count; i++)
         {
-            friendData =
-                playerFriendsList[i].friendName == friendName ? playerFriendsList[i];
+            if(playerFriendsList[i].friendName == friendName){
+                friendData= playerFriendsList[i];
+            }
         }
 
         return friendData;
@@ -151,10 +152,12 @@ public class PlayerData : ScriptableObject
 
         for (int i = 0; i < ConversationsList.Count; i++)
         {
-            index= ConversationsList[i].name == name ? ConversationsList[i];
+            if(ConversationsList[i].name == name){
+                index= ConversationsList[i].conversationId;
+            }
         }
 
-        return id;
+        return index;
     }
 }
 
@@ -183,7 +186,7 @@ public class NPCConversation
     [SerializeField]
     public int conversationId;
 
-    public FriendData(string name, int conversationId)
+    public NPCConversation(string name, int conversationId)
     {
         this.name = name;
         this.conversationId = conversationId;

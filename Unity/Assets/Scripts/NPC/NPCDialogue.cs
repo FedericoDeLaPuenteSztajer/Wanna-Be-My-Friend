@@ -7,6 +7,7 @@ public class NPCDialogue : MonoBehaviour
 {
     // References
     public GameManager gm;
+    [SerializeField] public PlayerData pd; 
     [SerializeField] private GameObject DialogueBox;
     [SerializeField] private GameObject DialogueText;
     [SerializeField] private List<GameObject> OptionsText;
@@ -76,8 +77,8 @@ public class NPCDialogue : MonoBehaviour
         foreach (var o in OptionsText)
             optionsTMP.Add(o.GetComponent<TextMeshProUGUI>());
 
-        if(NPCName!="object" && gm.playerManager.GetNPCConversationIndexByName(NPCName)!=-1){
-            actualConversationId= gm.playerManager.ConversationsList[gm.playerManager.GetNPCConversationIndexByName(NPCName)].conversationId;
+        if(NPCName!="object" && pd.GetNPCConversationIndexByName(NPCName)!=-1){
+            actualConversationId= pd.ConversationsList[pd.GetNPCConversationIndexByName(NPCName)].conversationId;
             actualConversation = GetConversationById(actualConversationId).Lines;
         }
         ResetToDefaultConversation();
@@ -155,8 +156,8 @@ public class NPCDialogue : MonoBehaviour
         currentLine = null;
         gm.isTalking = false;
 
-        if(NPCName!="object" && gm.playerManager.GetNPCConversationIndexByName(NPCName)!=-1){
-            gm.playerManager.ConversationsList[gm.playerManager.GetNPCConversationIndexByName(NPCName)].conversationId= actualConversationId;
+        if(NPCName!="object" && pd.GetNPCConversationIndexByName(NPCName)!=-1){
+            pd.ConversationsList[pd .GetNPCConversationIndexByName(NPCName)].conversationId= actualConversationId;
         }
     }
 
