@@ -508,7 +508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_Name
-      value: NPC1
+      value: Kona_Moyle
       objectReference: {fileID: 0}
     - target: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
       propertyPath: m_Layer

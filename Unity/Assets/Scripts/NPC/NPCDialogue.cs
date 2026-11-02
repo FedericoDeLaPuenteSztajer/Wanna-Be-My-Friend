@@ -34,6 +34,7 @@ public class NPCDialogue : MonoBehaviour
     private List<DialogueLine> actualConversation;
     private DialogueLine currentLine;
     private int lineIndex = 0; // next line to show in actualConversation
+    private string NPCName= "object";
 
     // Selection
     public bool selecting = false;
@@ -147,7 +148,9 @@ public class NPCDialogue : MonoBehaviour
         currentLine = null;
         gm.isTalking = false;
 
-        ResetToDefaultConversation(); // the next conversation starts from 0
+        if(NPCName==object){
+            gm.playerManager.ConversationsList.ConversationData(NPCName)
+        }
     }
 
     // Options

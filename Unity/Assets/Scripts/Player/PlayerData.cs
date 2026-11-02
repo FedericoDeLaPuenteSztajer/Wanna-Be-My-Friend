@@ -41,6 +41,9 @@ public class PlayerData : ScriptableObject
     // Friends:
     [SerializeField]
     private List<FriendData> playerFriendsList = new List<FriendData>(); // Name/Friendship level (0-5)
+    
+    [SerializeField]
+    private List<NPCConversation> conversationsList = new List<NPCConversation>(); // Name/Actual conversation id 
 
     // Backpack:
     [SerializeField]
@@ -97,6 +100,12 @@ public class PlayerData : ScriptableObject
         set => playerFriendsList = value;
     }
 
+    public List<NPCConversation> ConversationsList
+    {
+        get => conversationsList;
+        set => conversationsList = value;
+    }
+
     // Backpack
     public List<string> PlayerBackpack
     {
@@ -151,4 +160,14 @@ public class FriendData
         this.friendName = friendName;
         this.friendshipLevel = friendshipLevel;
     }
+}
+
+[System.Serializable]
+public class NPCConversation
+{
+    [SerializeField]
+    public string name;
+
+    [SerializeField]
+    public int conversationId;
 }
