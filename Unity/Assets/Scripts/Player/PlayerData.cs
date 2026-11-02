@@ -139,10 +139,22 @@ public class PlayerData : ScriptableObject
         for (int i = 0; i < playerFriendsList.Count; i++)
         {
             friendData =
-                playerFriendsList[i].friendName == friendName ? playerFriendsList[i] : null;
+                playerFriendsList[i].friendName == friendName ? playerFriendsList[i];
         }
 
         return friendData;
+    }
+
+    public int GetNPCConversationIndexByName(string name)
+    {
+        int index = -1;
+
+        for (int i = 0; i < ConversationsList.Count; i++)
+        {
+            index= ConversationsList[i].name == name ? ConversationsList[i];
+        }
+
+        return id;
     }
 }
 
@@ -170,4 +182,10 @@ public class NPCConversation
 
     [SerializeField]
     public int conversationId;
+
+    public FriendData(string name, int conversationId)
+    {
+        this.name = name;
+        this.conversationId = conversationId;
+    }
 }
