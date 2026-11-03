@@ -1,7 +1,4 @@
 using System.Collections.Generic;
-using System.Diagnostics;
-
-//using System.Diagnostics;
 using UnityEngine;
 
 public class RenderCharacter : MonoBehaviour
@@ -25,6 +22,6 @@ public class RenderCharacter : MonoBehaviour
         shoesRenderer.sprite = spritesDictionary.GetSpriteByID(spriteData.shoesID, spritesDictionary.Shoes);
         hairRenderer.color = spriteData.hairColorRGBA;
         bodyRenderer.color = spriteData.skinColorRGBA;
-        Debug.Log($"[HOME] Aplicando aspecto al Player. Color de pelo actual: {gm.spriteData.spritesColorList["hairColorRGBA"]}");
+        Debug.Log($"[HOME] Aplicando aspecto al Player. Color de pelo actual: {spriteData.hairColorRGBA}");
     }
 }
