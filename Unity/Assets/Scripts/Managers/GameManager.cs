@@ -53,9 +53,6 @@ public class GameManager : MonoBehaviour
 
     public void ActivatePlayer()
     {
-        Debug.Log($"[GAME MANAGER] Pelo antes de actualizar: {spriteData.hairColorRGBA}");
-        Debug.Log($"[GAME MANAGER] Piel antes de actualizar: {spriteData.skinColorRGBA}");
-
         SetPlayerVisible(true);
 
         renderCharacter.UpdateAppearance();
@@ -111,8 +108,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        if (!skipFade)
-            Debug.LogWarning("GameManager: no hay ScreenFade; se cambia de escena sin fundido.");
+        //if (!skipFade) no hay ScreenFade; se cambia de escena sin fundido.
 
         StartCoroutine(routine);
     }

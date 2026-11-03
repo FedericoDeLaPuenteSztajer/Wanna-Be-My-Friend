@@ -74,9 +74,6 @@ public class CharacterCreation : MonoBehaviour
 
     public void NewCharacter()
     {
-        Debug.LogError("¡¡¡ NEW CHARACTER SE EJECUTÓ !!!");
-
-        Debug.Log($"[CREACIÓN] Color de pelo guardado: {spritesColorList["hairColorRGBA"]}");
         string enteredName = nameInput != null ? nameInput.text.Trim() : "";
 
         bool able = enteredName.Length <= MAX_NAME_LETTERS && enteredName.Length >= MIN_NAME_LETTERS;
@@ -98,25 +95,11 @@ public class CharacterCreation : MonoBehaviour
                 gm.playerData.GenerateIdentity(personalDataList);
 
             if (gm.spriteData != null)
-            {
-                Debug.Log($"[CREACIÓN] Colores seleccionados: Pelo={spritesColorList["hairColorRGBA"]}, Piel={spritesColorList["skinColorRGBA"]}");
-
+            {               
                 gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
-
-                Debug.Log($"[CREACIÓN] Colores guardados: Pelo={gm.spriteData.hairColorRGBA}, Piel={gm.spriteData.skinColorRGBA}");
             }
-            else
-            {
-                Debug.LogError("[CREACIÓN] GameManager no tiene SpriteData asignado.");
-            }
-
-            Debug.Log("Player identity generated.");
 
        gm.ChangeScene(new Vector3(0f, 0f, 0f), nextSceneName, false);
-        }
-        else
-        {
-            Debug.LogError("CharacterCreation: No se encontró la instancia de GameManager.");
         }
     }
 }
