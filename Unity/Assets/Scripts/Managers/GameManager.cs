@@ -53,9 +53,13 @@ public class GameManager : MonoBehaviour
 
     public void ActivatePlayer()
     {
+        Debug.Log($"[GAME MANAGER] Pelo antes de actualizar: {spriteData.hairColorRGBA}");
+        Debug.Log($"[GAME MANAGER] Piel antes de actualizar: {spriteData.skinColorRGBA}");
+
         SetPlayerVisible(true);
 
         renderCharacter.UpdateAppearance();
+
         dm.timeManager.ResumeTime();
 
         isLoading = false;
