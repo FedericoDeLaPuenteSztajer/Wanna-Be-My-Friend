@@ -77,10 +77,18 @@ public class NPCDialogue : MonoBehaviour
         foreach (var o in OptionsText)
             optionsTMP.Add(o.GetComponent<TextMeshProUGUI>());
 
-        if(NPCName!="object" && pd.GetNPCConversationIndexByName(NPCName)!=-1){
-            actualConversationId= pd.ConversationsList[pd.GetNPCConversationIndexByName(NPCName)].conversationId;
-            actualConversation = GetConversationById(actualConversationId).Lines;
+        int npcIndex = NPCName != "object" ? pd.GetNPCConversationIndexByName(NPCName) : -1;
+        if (npcIndex != -1)
+        {
+            actualConversationId = pd.ConversationsList[npcIndex].conversationId;
+            Dialogue savedConversation = GetConversationById(actualConversationId);
+            if (savedConversation != null)
+            {
+                actualConversation = savedConversation.Lines;
+                return;
+            }
         }
+
         ResetToDefaultConversation();
     }
 
@@ -156,8 +164,13 @@ public class NPCDialogue : MonoBehaviour
         currentLine = null;
         gm.isTalking = false;
 
-        if(NPCName!="object" && pd.GetNPCConversationIndexByName(NPCName)!=-1){
-            pd.ConversationsList[pd .GetNPCConversationIndexByName(NPCName)].conversationId= actualConversationId;
+        if (NPCName != "object")
+        {
+            int npcIndex = pd.GetNPCConversationIndexByName(NPCName);
+            if (npcIndex != -1)
+            {
+                pd.ConversationsList[npcIndex].conversationId = actualConversationId;
+            }
         }
     }
 
@@ -202,6 +215,7 @@ public class NPCDialogue : MonoBehaviour
         }
 
         actualConversation = next.Lines;
+        actualConversationId = targetId;
         ClearOptions();
         selecting = false;
         lineIndex = 0;

@@ -74,15 +74,15 @@ public class GameManager : MonoBehaviour
         Debug.Log("Desactivated " + Player);
     }
 
-    public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI)
+    public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI, bool startsGame)
     {
         isLoading = true;
         DesactivatePlayer();
 
-        StartCoroutine(ChangeSceneCoroutine(newPosition, sceneName, isUI));
+        StartCoroutine(ChangeSceneCoroutine(newPosition, sceneName, isUI, startsGame));
     }
 
-    private IEnumerator ChangeSceneCoroutine(Vector3 newPosition, string sceneName, bool isUI)
+    private IEnumerator ChangeSceneCoroutine(Vector3 newPosition, string sceneName, bool isUI, bool startsGame)
     {
         // Makes the scene change asynchronous
         AsyncOperation operation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
@@ -94,6 +94,11 @@ public class GameManager : MonoBehaviour
             ActivatePlayer();
             isLoading = false;
             Player.transform.position = newPosition;
+
+            if (startsGame)
+            {
+                StartGameplay();
+            }
         }
 
         Debug.Log("Scene " + sceneName + " loaded");
@@ -121,6 +126,7 @@ public class GameManager : MonoBehaviour
         // The choosen save state is read -!-
         // DayManager starts registering schedule and time -!-
         dm.timeManager.StartDay();
+        playerData.ResetConversationsList();
     }
 
 }

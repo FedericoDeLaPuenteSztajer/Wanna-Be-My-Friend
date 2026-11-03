@@ -13,6 +13,7 @@ public class SceneManager : MonoBehaviour
     [SerializeField] private float yPlayerPos;
     [SerializeField] private string sceneName;
     [SerializeField] private bool isUI;
+    [SerializeField] private bool startsGame;
 
     public void Start()
     {
@@ -25,7 +26,7 @@ public class SceneManager : MonoBehaviour
         if (sceneName != "none")
         {
             Vector3 newPosition = new Vector3(xPlayerPos, yPlayerPos, -0.1f);
-            gm.ChangeScene(newPosition, sceneName, isUI);
+            gm.ChangeScene(newPosition, sceneName, isUI, startsGame);
         }
     }
 

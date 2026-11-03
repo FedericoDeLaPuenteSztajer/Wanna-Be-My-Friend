@@ -21,7 +21,7 @@ public class PlayerData : ScriptableObject
     private string playerGenre = "none";
 
     [SerializeField]
-    private string playerSkill = "none"; //Doesn't works by now, only visual -!-
+    private string playerSkill = "none"; //Doesn't works by now, only visual -!- 
 
     // Energy:
     [SerializeField]
@@ -148,16 +148,23 @@ public class PlayerData : ScriptableObject
 
     public int GetNPCConversationIndexByName(string name)
     {
-        int index = -1;
-
         for (int i = 0; i < ConversationsList.Count; i++)
         {
-            if(ConversationsList[i].name == name){
-                index= ConversationsList[i].conversationId;
+            if (ConversationsList[i].name == name)
+            {
+                return i;
             }
         }
 
-        return index;
+        return -1;
+    }
+
+    public void ResetConversationsList()
+    {
+        for (int i = 0; i < ConversationsList.Count; i++)
+        {
+            ConversationsList[i].conversationId = 0;
+        }
     }
 }
 

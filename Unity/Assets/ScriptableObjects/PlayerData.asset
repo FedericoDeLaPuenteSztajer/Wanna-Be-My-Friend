@@ -24,5 +24,5 @@ MonoBehaviour:
   - name: Santiago_del_Cerro
     conversationId: 0
   - name: Kona_Moyle
-    conversationId: 0
+    conversationId: 2
   playerBackpack: []
