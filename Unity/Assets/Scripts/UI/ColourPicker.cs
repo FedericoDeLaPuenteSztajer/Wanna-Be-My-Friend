@@ -1,42 +1,65 @@
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using Image = UnityEngine.UI.Image;
 
 public class ColourPicker : MonoBehaviour, IPointerClickHandler
 {
-    [SerializeField] public string toModify;
+    [SerializeField] public string toModify = "hairColorRGBA";
     public Color output;
-    // Especificamos la librería directamente aquí
-    public UnityEngine.UI.Image imagenQueCambiara;
+    public Image imagenQueCambiara;
 
     [SerializeField] public CharacterCreation characterCreation;
 
+    private void Start()
+    {
+        if (characterCreation == null)
+            characterCreation = FindObjectOfType<CharacterCreation>();
+    }
+
     public void OnPointerClick(PointerEventData eventData)
     {
-        // Pasamos eventData.position directamente, sin convertirlo con Camera.main.WorldToScreenPoint
-        output = Pick(eventData.position, GetComponent<UnityEngine.UI.Image>());
+        Image imageToPick = GetComponent<Image>();
+        if (imageToPick == null || imageToPick.sprite == null)
+        {
+            Debug.LogWarning("ColourPicker: El objeto no tiene un Image o Sprite válido asignado.");
+            return;
+        }
+
+        output = Pick(eventData.position, imageToPick);
 
         if (imagenQueCambiara != null)
         {
             imagenQueCambiara.color = output;
+        }
 
-            // Assuming it's an spriteColor
-            characterCreation.spritesColorList[toModify] = output;
+        if (characterCreation == null)
+            characterCreation = FindObjectOfType<CharacterCreation>();
+
+        if (characterCreation != null && characterCreation.spritesColorList != null)
+        {
+            if (characterCreation.spritesColorList.ContainsKey(toModify))
+            {
+                characterCreation.spritesColorList[toModify] = output;
+            }
+            else
+            {
+                characterCreation.spritesColorList.Add(toModify, output);
+            }
         }
     }
 
-    Color Pick(Vector2 screenPoint, UnityEngine.UI.Image imageToPick)
+    private Color Pick(Vector2 screenPoint, Image imageToPick)
     {
-        Vector2 localPoint;
-        // Pasamos 'null' en lugar de 'Camera.main' porque el Canvas ahora es Overlay
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(imageToPick.rectTransform, screenPoint, null, out localPoint);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(imageToPick.rectTransform, screenPoint, null, out Vector2 localPoint);
 
         Rect r = imageToPick.rectTransform.rect;
         float normalizedX = Mathf.InverseLerp(r.xMin, r.xMax, localPoint.x);
         float normalizedY = Mathf.InverseLerp(r.yMin, r.yMax, localPoint.y);
 
         Texture2D t = imageToPick.sprite.texture;
+        if (t == null)
+            return Color.white;
 
         int pixelX = Mathf.Clamp((int)(normalizedX * t.width), 0, t.width - 1);
         int pixelY = Mathf.Clamp((int)(normalizedY * t.height), 0, t.height - 1);

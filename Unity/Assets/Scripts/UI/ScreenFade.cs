@@ -1,15 +1,55 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using Image = UnityEngine.UI.Image;
 
+/// <summary>
+/// Fundido a negro persistente entre escenas. Se usa para el efecto de dormir
+/// (StartFade) y para las transiciones de escena (StartTransition).
+/// El objeto debe contener (o tener como hijo) un Canvas Screen Space - Overlay
+/// con una Image negra que cubra toda la pantalla.
+/// </summary>
 public class ScreenFade : MonoBehaviour
 {
+    public static ScreenFade Instance { get; private set; }
+
     [Header("Configuration")]
-    [SerializeField] private SpriteRenderer fadeSprite;
+    [SerializeField] private Image fadeImage;
     [SerializeField] private float defaultFadeDuration = 0.5f;
     [SerializeField] private float defaultWaitTime = 0f;
 
-    private bool isFading = false;
+    public bool IsFading { get; private set; }
+
+    #region Unity callbacks
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        transform.SetParent(null);
+        DontDestroyOnLoad(gameObject);
+
+        if (fadeImage == null)
+            fadeImage = GetComponentInChildren<Image>(true);
+
+        if (fadeImage == null)
+            Debug.LogError("ScreenFade: falta asignar fadeImage en el Inspector.", this);
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
+    #endregion
+
+    #region Public API
 
     public void StartFade()
     {
@@ -21,62 +61,111 @@ public class ScreenFade : MonoBehaviour
         StartFade(fadeDuration, defaultWaitTime);
     }
 
-    public void StartFade(float fadeDuration, float waitTime)
+    /// <summary>
+    /// Fundido simple (ej. dormir). Mantiene isLoading en true durante todo el efecto.
+    /// </summary>
+    /// <param name="onScreenBlack">Se ejecuta mientras la pantalla está completamente negra.</param>
+    public void StartFade(float fadeDuration, float waitTime, Action onScreenBlack = null)
     {
-        if (isFading)
+        IEnumerator whileBlack = onScreenBlack != null ? InvokeRoutine(onScreenBlack) : null;
+        Begin(fadeDuration, waitTime, whileBlack, releaseLoadingAtEnd: true);
+    }
+
+    /// <summary>
+    /// Transición de escena: oscurece, ejecuta <paramref name="whileBlack"/> hasta que termine
+    /// (ej. la carga asíncrona) y vuelve a aclarar. Quien llama decide cuándo termina isLoading.
+    /// Se ignora si ya hay un fundido en curso.
+    /// </summary>
+    public void StartTransition(IEnumerator whileBlack)
+    {
+        Begin(defaultFadeDuration, 0f, whileBlack, releaseLoadingAtEnd: false);
+    }
+
+    #endregion
+
+    #region Routines
+
+    private void Begin(float fadeDuration, float waitTime, IEnumerator whileBlack, bool releaseLoadingAtEnd)
+    {
+        if (IsFading)
             return;
 
-        StartCoroutine(FadeRoutine(fadeDuration, waitTime, null));
-    }
-
-    public void StartFade(float fadeDuration, float waitTime, Action action)
-    {
-        //Debug.Log("Fade started");
-
-        if (!isFading)
+        if (fadeImage == null)
         {
-            StartCoroutine(FadeRoutine(fadeDuration, waitTime, action));
+            // Sin imagen no hay fundido, pero el trabajo igual se ejecuta, para no trabar el juego.
+            Debug.LogError("ScreenFade: fadeImage no asignado; se omite el fundido.", this);
+
+            if (whileBlack != null)
+                StartCoroutine(whileBlack);
+
+            return;
         }
+
+        StartCoroutine(TransitionRoutine(fadeDuration, waitTime, whileBlack, releaseLoadingAtEnd));
     }
 
-    private IEnumerator FadeRoutine(float fadeDuration, float waitTime, Action action)
+    private IEnumerator TransitionRoutine(
+        float fadeDuration,
+        float waitTime,
+        IEnumerator whileBlack,
+        bool releaseLoadingAtEnd)
     {
-
-        isFading = true;
-
-        GameManager.instance.isLoading = true;
+        IsFading = true;
+        SetLoading(true);
 
         yield return Fade(0f, 1f, fadeDuration);
 
-        action?.Invoke();
+        if (whileBlack != null)
+            yield return whileBlack;
 
-        yield return new WaitForSeconds(waitTime);
+        if (waitTime > 0f)
+            yield return new WaitForSecondsRealtime(waitTime);
 
         yield return Fade(1f, 0f, fadeDuration);
 
-        //Debug.Log("Fade ended");
+        if (releaseLoadingAtEnd)
+            SetLoading(false);
 
-        GameManager.instance.isLoading = false;
-
-        isFading = false;
+        IsFading = false;
     }
 
-    private IEnumerator Fade(float startAlpha, float endAlpha, float duration)
+    // Usa unscaledDeltaTime para que el fundido funcione aunque el tiempo del juego esté pausado.
+    private IEnumerator Fade(float from, float to, float duration)
     {
-        float timer = 0f;
-
-        while (timer < duration)
+        if (duration > 0f)
         {
-            timer += Time.deltaTime;
-
-            float progress = Mathf.Clamp01(timer / duration);
-            float alpha = Mathf.Lerp(startAlpha, endAlpha, progress);
-
-            fadeSprite.color = new Color(0f, 0f, 0f, alpha);
-
-            yield return null;
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            {
+                SetAlpha(Mathf.Lerp(from, to, elapsed / duration));
+                yield return null;
+            }
         }
 
-        fadeSprite.color = new Color(0f, 0f, 0f, endAlpha);
+        SetAlpha(to);
     }
+
+    private static IEnumerator InvokeRoutine(Action action)
+    {
+        action();
+        yield break;
+    }
+
+    #endregion
+
+    #region Helpers
+
+    private void SetAlpha(float alpha)
+    {
+        Color color = fadeImage.color;
+        color.a = alpha;
+        fadeImage.color = color;
+    }
+
+    private static void SetLoading(bool value)
+    {
+        if (GameManager.instance != null)
+            GameManager.instance.isLoading = value;
+    }
+
+    #endregion
 }
