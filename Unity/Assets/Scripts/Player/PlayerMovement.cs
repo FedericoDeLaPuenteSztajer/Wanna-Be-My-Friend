@@ -19,13 +19,13 @@ public class PlayerMovement : MonoBehaviour
 
     private float actualSpeed = 0f;
 
-    void Start()
+    public void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         actualSpeed = normalSpeed;
     }
 
-    void Update()
+    public void Update()
     {
         if (!gm.isLoading && !gm.isTalking)
         {

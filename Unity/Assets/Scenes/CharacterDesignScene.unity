@@ -1175,6 +1175,7 @@ MonoBehaviour:
   yPlayerPos: -0.01
   sceneName: Home
   isUI: 0
+  startsGame: 1
 --- !u!114 &170429509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4049,6 +4050,7 @@ MonoBehaviour:
   yPlayerPos: 0
   sceneName: StartScene
   isUI: 1
+  startsGame: 0
 --- !u!1 &1476848532
 GameObject:
   m_ObjectHideFlags: 0

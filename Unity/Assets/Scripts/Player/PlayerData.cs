@@ -21,7 +21,7 @@ public class PlayerData : ScriptableObject
     private string playerGenre = "none";
 
     [SerializeField]
-    private string playerSkill = "none"; //Doesn't works by now, only visual -!-
+    private string playerSkill = "none"; //Doesn't works by now, only visual -!- 
 
     // Energy:
     [SerializeField]
@@ -41,6 +41,9 @@ public class PlayerData : ScriptableObject
     // Friends:
     [SerializeField]
     private List<FriendData> playerFriendsList = new List<FriendData>(); // Name/Friendship level (0-5)
+    
+    [SerializeField]
+    private List<NPCConversation> conversationsList = new List<NPCConversation>(); // Name/Actual conversation id 
 
     // Backpack:
     [SerializeField]
@@ -97,6 +100,12 @@ public class PlayerData : ScriptableObject
         set => playerFriendsList = value;
     }
 
+    public List<NPCConversation> ConversationsList
+    {
+        get => conversationsList;
+        set => conversationsList = value;
+    }
+
     // Backpack
     public List<string> PlayerBackpack
     {
@@ -129,11 +138,33 @@ public class PlayerData : ScriptableObject
 
         for (int i = 0; i < playerFriendsList.Count; i++)
         {
-            friendData =
-                playerFriendsList[i].friendName == friendName ? playerFriendsList[i] : null;
+            if(playerFriendsList[i].friendName == friendName){
+                friendData= playerFriendsList[i];
+            }
         }
 
         return friendData;
+    }
+
+    public int GetNPCConversationIndexByName(string name)
+    {
+        for (int i = 0; i < ConversationsList.Count; i++)
+        {
+            if (ConversationsList[i].name == name)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public void ResetConversationsList()
+    {
+        for (int i = 0; i < ConversationsList.Count; i++)
+        {
+            ConversationsList[i].conversationId = 0;
+        }
     }
 }
 
@@ -150,5 +181,21 @@ public class FriendData
     {
         this.friendName = friendName;
         this.friendshipLevel = friendshipLevel;
+    }
+}
+
+[System.Serializable]
+public class NPCConversation
+{
+    [SerializeField]
+    public string name;
+
+    [SerializeField]
+    public int conversationId;
+
+    public NPCConversation(string name, int conversationId)
+    {
+        this.name = name;
+        this.conversationId = conversationId;
     }
 }
