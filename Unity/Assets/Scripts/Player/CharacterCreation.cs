@@ -99,7 +99,7 @@ public class CharacterCreation : MonoBehaviour
                 gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
             }
 
-       gm.ChangeScene(new Vector3(0f, 0f, 0f), nextSceneName, false);
+       gm.ChangeScene(new Vector3(0f, 0f, 0f), nextSceneName, false, true);
         }
     }
 }

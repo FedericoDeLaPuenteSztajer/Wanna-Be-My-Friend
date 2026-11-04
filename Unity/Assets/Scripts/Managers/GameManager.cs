@@ -97,12 +97,12 @@ public class GameManager : MonoBehaviour
 
     public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI, bool startsGame)
     {
-        IEnumerator routine = ChangeSceneRoutine(newPosition, sceneName, isUI, bool startsGame);
+        IEnumerator routine = ChangeSceneRoutine(newPosition, sceneName, isUI, startsGame);
 
-        StartCoroutine(ChangeSceneCoroutine(isUI));
+        StartCoroutine(ChangeSceneCoroutine(isUI, routine));
     }
 
-    private IEnumerator ChangeSceneCoroutine(bool isUI)
+    private IEnumerator ChangeSceneCoroutine(bool isUI, IEnumerator routine)
     {
         // Entre dos escenas de UI no hace falta fundido.
         bool skipFade = isInUiScene && isUI;
