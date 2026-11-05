@@ -816,9 +816,29 @@ PrefabInstance:
       propertyPath: gm
       value: 
       objectReference: {fileID: 400818513}
+    - target: {fileID: 2707797714860313826, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4171702236930937604, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4437817637445326062, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6617820543058634074, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7052245097227839702, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7052245097227839702, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7064993433139132881, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -868,6 +888,10 @@ PrefabInstance:
       propertyPath: gm
       value: 
       objectReference: {fileID: 400818513}
+    - target: {fileID: 7903541295344084002, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1012,7 +1036,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000061035, y: 0}
+  m_AnchoredPosition: {x: 0.000061035156, y: 0}
   m_SizeDelta: {x: 0.00012207, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &754999686
@@ -1204,6 +1228,7 @@ MonoBehaviour:
   yPlayerPos: 0
   sceneName: SettingsScene
   isUI: 1
+  startsGame: 0
 --- !u!212 &833852305 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 4265646513302164384, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
@@ -1514,6 +1539,7 @@ MonoBehaviour:
   yPlayerPos: 0
   sceneName: CharacterDesignScene
   isUI: 1
+  startsGame: 0
 --- !u!1 &1088775411
 GameObject:
   m_ObjectHideFlags: 0
@@ -1965,6 +1991,7 @@ MonoBehaviour:
   yPlayerPos: 0
   sceneName: none
   isUI: 1
+  startsGame: 0
 --- !u!1 &2096500540
 GameObject:
   m_ObjectHideFlags: 0

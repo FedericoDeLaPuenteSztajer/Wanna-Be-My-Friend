@@ -11,6 +11,12 @@ public class TpDoor : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.gameObject.name == "Player")
+            {
+                Debug.Log("Teleporting...");
+                sm.ChangeScene();
+            }
+        /*
         try
         {
             if (collision.gameObject.name == "Player")
@@ -22,6 +28,6 @@ public class TpDoor : MonoBehaviour
         catch (System.Exception ex)
         {
             Debug.Log("Error: " + ex.Message);
-        }
+        }*/
     }
 }
