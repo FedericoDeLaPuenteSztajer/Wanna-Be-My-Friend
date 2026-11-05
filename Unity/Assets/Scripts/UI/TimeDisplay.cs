@@ -17,7 +17,7 @@ public class TimeDisplay : MonoBehaviour
     {
         dm = FindObjectOfType<DayManager>();
 
-        dayText = DayText.GetComponent<TextMeshProUGUI>();
+        dayText = DayText.GetComponent<TextMeshProUGUI>(); 
         hourText = HourText.GetComponent<TextMeshProUGUI>();
 
         dayText.text = "Dia: 0";
