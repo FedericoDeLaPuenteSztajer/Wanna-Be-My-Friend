@@ -110,12 +110,13 @@ public class GameManager : MonoBehaviour
         if (!skipFade && ScreenFade.Instance != null)
         {
             ScreenFade.Instance.StartTransition(routine);
-            return;
+            yield break;
         }
 
         //if (!skipFade) no hay ScreenFade; se cambia de escena sin fundido.
 
         StartCoroutine(routine);
+        yield break;
     }
 
     private IEnumerator ChangeSceneRoutine(Vector3 newPosition, string sceneName, bool isUI, bool startsGame)
