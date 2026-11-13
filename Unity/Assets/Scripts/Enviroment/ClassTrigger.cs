@@ -29,16 +29,17 @@ public class ClassTrigger : MonoBehaviour
             return;
         }
 
-        var schedule = dm.GetScheduleByID(dm.currentScheduleId);
+        var schedule = dm.GetScheduleByID(dm.currentScheduleId+1);
         if (schedule == null)
         {
-            Debug.LogError($"No schedule found for currentScheduleId: {dm.currentScheduleId}");
+            Debug.LogError($"No schedule found for currentScheduleId: {dm.currentScheduleId+1}");
             return;
         }
 
         if (dm.timeManager != null)
         {
-            dm.timeManager.AdvanceCertainTime(schedule.durationMinutes);
+            Debug.Log($"AÑA Advancing time by {schedule.durationMinutes} minutes for schedule: {schedule.eventName}");
+            dm.timeManager.AdvanceCertainTime(schedule.totalStartTimeMinutes);
         }
         else
         {

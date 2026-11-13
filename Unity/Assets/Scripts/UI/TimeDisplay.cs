@@ -42,7 +42,7 @@ public class TimeDisplay : MonoBehaviour
     {
         if (dm != null && hourText != null)
         {
-            hourText.text = "Dia: " + dm.timeManager.GetFormattedTime();
+            hourText.text = "Hora: " + dm.timeManager.GetFormattedTime();
         }
     }
 }
