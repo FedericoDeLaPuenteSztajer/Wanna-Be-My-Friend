@@ -45,7 +45,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -123,7 +123,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: angles_Men_0
+      name: Body_Front
       rect:
         serializedVersion: 2
         x: 7
@@ -131,7 +131,7 @@ TextureImporter:
         width: 92
         height: 114
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -144,7 +144,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: angles_Men_1
+      name: Body_Back
       rect:
         serializedVersion: 2
         x: 113
@@ -152,7 +152,7 @@ TextureImporter:
         width: 93
         height: 114
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -165,7 +165,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: angles_Men_2
+      name: Body_Left
       rect:
         serializedVersion: 2
         x: 14
@@ -173,7 +173,7 @@ TextureImporter:
         width: 71
         height: 114
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -186,7 +186,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: angles_Men_3
+      name: Body_Right
       rect:
         serializedVersion: 2
         x: 121
@@ -194,7 +194,7 @@ TextureImporter:
         width: 71
         height: 114
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -217,10 +217,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      angles_Men_0: -1019877960
-      angles_Men_1: 931435510
-      angles_Men_2: -50931443
-      angles_Men_3: -2132340164
+      Body_Back: 931435510
+      Body_Front: -1019877960
+      Body_Left: -50931443
+      Body_Right: -2132340164
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

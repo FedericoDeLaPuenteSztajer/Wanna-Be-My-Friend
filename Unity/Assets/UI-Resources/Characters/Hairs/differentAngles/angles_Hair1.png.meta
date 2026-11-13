@@ -45,7 +45,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -123,7 +123,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: angles_Hair1_0
+      name: Hair_Front
       rect:
         serializedVersion: 2
         x: 7
@@ -131,7 +131,7 @@ TextureImporter:
         width: 104
         height: 69
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -144,7 +144,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: angles_Hair1_1
+      name: Hair_Back
       rect:
         serializedVersion: 2
         x: 131
@@ -152,7 +152,7 @@ TextureImporter:
         width: 104
         height: 69
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -165,7 +165,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: angles_Hair1_2
+      name: Hair_Left
       rect:
         serializedVersion: 2
         x: 21
@@ -173,7 +173,7 @@ TextureImporter:
         width: 83
         height: 69
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -186,7 +186,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: angles_Hair1_3
+      name: Hair_Right
       rect:
         serializedVersion: 2
         x: 145
@@ -194,7 +194,7 @@ TextureImporter:
         width: 83
         height: 76
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -217,10 +217,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      angles_Hair1_0: -122703990
-      angles_Hair1_1: -344096543
-      angles_Hair1_2: 367380166
-      angles_Hair1_3: 1533850832
+      Hair_Back: -344096543
+      Hair_Front: -122703990
+      Hair_Left: 367380166
+      Hair_Right: 1533850832
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
