@@ -6,21 +6,46 @@ public class ClassTrigger : MonoBehaviour
 {
     [SerializeField]
     public DayManager dm;
+    [SerializeField]
+    public SceneManager sm;
 
-    // Start is called before the first frame update
-    void Start()
+    public void Start()
     {
-        dm = FindObjectOfType<GameManager>();
+        // Initializing:
+        dm = FindObjectOfType<DayManager>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Interact()
     {
-        
-    }
+        if (dm == null)
+        {
+            Debug.LogError("DayManager is not assigned to ClassTrigger.");
+            return;
+        }
 
-    public void Interact(){
-        // ChangeScene to late version
-        dm.timeManager.AdvanceCertainTime(dm.GetScheduleByID(dm.currentScheduleId).durationMinutes);
+        if (sm == null)
+        {
+            Debug.LogError("SceneManager is not assigned to ClassTrigger.");
+            return;
+        }
+
+        var schedule = dm.GetScheduleByID(dm.currentScheduleId);
+        if (schedule == null)
+        {
+            Debug.LogError($"No schedule found for currentScheduleId: {dm.currentScheduleId}");
+            return;
+        }
+
+        if (dm.timeManager != null)
+        {
+            dm.timeManager.AdvanceCertainTime(schedule.durationMinutes);
+        }
+        else
+        {
+            Debug.LogError("DayManager.timeManager is not assigned.");
+            return;
+        }
+
+        sm.ChangeScene();
     }
 }

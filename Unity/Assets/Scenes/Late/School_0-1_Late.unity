@@ -964,7 +964,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4508880384474974743, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: sceneName
-      value: School_0-0
+      value: School_0-0_Late
       objectReference: {fileID: 0}
     - target: {fileID: 4508880384474974743, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: xPlayerPos
@@ -1163,7 +1163,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1033883367}
   m_Layer: 0
-  m_Name: SpawnFromSchool_0-0
+  m_Name: SpawnFromSchool_0-0_Late
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1254,7 +1254,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: sceneName
-      value: School_0-2
+      value: School_0-2_Late
       objectReference: {fileID: 0}
     - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: xPlayerPos
@@ -1698,7 +1698,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1297528608}
   m_Layer: 0
-  m_Name: SpawnFromSchool_0-2
+  m_Name: SpawnFromSchool_0-2_Late
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

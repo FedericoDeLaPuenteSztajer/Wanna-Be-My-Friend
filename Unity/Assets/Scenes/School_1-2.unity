@@ -2540,6 +2540,7 @@ GameObject:
   - component: {fileID: 1153112130}
   - component: {fileID: 1153112131}
   - component: {fileID: 1153112132}
+  - component: {fileID: 1153112133}
   m_Layer: 0
   m_Name: Class Trigger
   m_TagString: Interactive
@@ -2683,6 +2684,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74965c8f867c2c84aab39885df0000fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dm: {fileID: 0}
+  sm: {fileID: 1153112133}
+--- !u!114 &1153112133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1153112127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 0}
+  xPlayerPos: -0.03
+  yPlayerPos: -0.51
+  sceneName: School_1-2_Late
+  isUI: 0
+  startsGame: 0
 --- !u!1 &1192593220
 GameObject:
   m_ObjectHideFlags: 0

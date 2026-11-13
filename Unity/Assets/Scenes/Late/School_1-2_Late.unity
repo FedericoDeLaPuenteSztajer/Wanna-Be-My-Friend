@@ -2539,7 +2539,7 @@ GameObject:
   - component: {fileID: 1153112128}
   - component: {fileID: 1153112130}
   m_Layer: 0
-  m_Name: Class Trigger
+  m_Name: SpawnFromSchool_1-2
   m_TagString: Interactive
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2709,7 +2709,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1194013315}
   m_Layer: 0
-  m_Name: SpawnFromSchool_0-2
+  m_Name: SpawnFromSchool_0-2_Late
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3911,7 +3911,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: sceneName
-      value: School_0-2
+      value: School_0-2_Late
       objectReference: {fileID: 0}
     - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: xPlayerPos
