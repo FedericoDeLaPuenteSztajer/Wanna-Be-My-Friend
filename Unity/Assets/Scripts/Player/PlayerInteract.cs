@@ -100,26 +100,36 @@ public class PlayerInteract : MonoBehaviour
     // Must be moved to Bed(Disabled) -!-
     private void Sleep()
     {
-        ScreenFade screenFade = FindObjectOfType<ScreenFade>();
+    ScreenFade fade = ScreenFade.Instance;
 
-        if (screenFade != null)
-        {
-            gm.isLoading = true;
-            dm.timeManager.PauseTime();
+    if (fade != null)
+    {
+        // Pausar el tiempo del juego.
+        dm.timeManager.PauseTime();
 
-            screenFade.StartFade(1f, 2f, () =>
+        // Activar el fundido con el mensaje correspondiente.
+        fade.StartFadeWithMessage(
+            "Durmiendo durante la noche...",
+            1f,
+            2f,
+            () =>
             {
                 Debug.Log("dm.timeManager.isTimePaused: " + dm.timeManager.isTimePaused);
+
                 playerModifierReference.GoToSleep();
+
                 Debug.Log("dm.timeManager.isTimePaused: " + dm.timeManager.isTimePaused);
 
+                // Reanudar el tiempo después de dormir.
                 dm.timeManager.ResumeTime();
-                gm.isLoading = false;
-            });
-        }
-        else
-        {
-            Debug.LogError("ScreenFade reference was not founded");
-        }
+            }
+        );
+    }
+    else
+    {
+        Debug.LogError("PlayerInteract: no se encontró ScreenFade.");
+    }
+}
+
     }
 }
