@@ -40,7 +40,7 @@ public class TimeManager : MonoBehaviour
     // Current Time:
     [Header("Current Time")] // -!-
     [SerializeField]
-    private float totalCurrentTimeMinutes=0;
+    public float totalCurrentTimeMinutes=0;
 
     public float TotalCurrentTimeMinutes{
         get => totalCurrentTimeMinutes;

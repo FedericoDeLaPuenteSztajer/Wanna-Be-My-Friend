@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,30 +6,17 @@ using UnityEngine;
 public class ClassTrigger : MonoBehaviour
 {
     [SerializeField]
-    public DayManager dm;
+    private DayManager dm;
     [SerializeField]
     public SceneManager sm;
 
-    public void Start()
+    private void Start()// Initializing:()
     {
-        // Initializing:
         dm = FindObjectOfType<DayManager>();
     }
 
     public void Interact()
     {
-        if (dm == null)
-        {
-            Debug.LogError("DayManager is not assigned to ClassTrigger.");
-            return;
-        }
-
-        if (sm == null)
-        {
-            Debug.LogError("SceneManager is not assigned to ClassTrigger.");
-            return;
-        }
-
         var schedule = dm.GetScheduleByID(dm.currentScheduleId+1);
         if (schedule == null)
         {
@@ -38,7 +26,7 @@ public class ClassTrigger : MonoBehaviour
 
         if (dm.timeManager != null)
         {
-            Debug.Log($"AÑA Advancing time by {schedule.durationMinutes} minutes for schedule: {schedule.eventName}");
+            Debug.Log($"Advancing time by {schedule.durationMinutes} minutes for schedule: {schedule.eventName}");
             dm.timeManager.AdvanceCertainTime(schedule.totalStartTimeMinutes);
         }
         else
