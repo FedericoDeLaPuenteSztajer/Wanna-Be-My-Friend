@@ -23,7 +23,7 @@ public class DayManager : MonoBehaviour
     public int CurrentDay => gm.playerData.PlayerCurrentDay;
 
     // Schedule State
-    private int currentScheduleId = -1;
+    public int currentScheduleId = -1;
 
     public DaySchedule.ScheduleEntry CurrentScheduleEntry()
     {
@@ -80,10 +80,9 @@ public class DayManager : MonoBehaviour
     private void UpdateSchedule()
     {
         currentScheduleId = GetScheduleId(timeManager.TotalCurrentTimeMinutes);
-
     }
 
-    private int GetScheduleId(float currentTime)
+    public int GetScheduleId(float currentTime)
     {
         int id = -1;
 
@@ -98,7 +97,7 @@ public class DayManager : MonoBehaviour
         return id;
     }
 
-    private DaySchedule.ScheduleEntry GetScheduleByID(int id)
+    public DaySchedule.ScheduleEntry GetScheduleByID(int id)
     {
         DaySchedule.ScheduleEntry scheduleEntry = null;
 
@@ -123,13 +122,9 @@ public class DayManager : MonoBehaviour
 
     public void NextDay()
     {
-        Debug.Log("dm.timeManager.isTimePaused: "+timeManager.isTimePaused);
         EndDay();
-        Debug.Log("dm.timeManager.isTimePaused: "+timeManager.isTimePaused);
         gm.playerData.AdvanceDay(1);
-        Debug.Log("dm.timeManager.isTimePaused: "+timeManager.isTimePaused);
         StartDay();
-        Debug.Log("dm.timeManager.isTimePaused: "+timeManager.isTimePaused);
     }
 
     // Get Information (Mostly dead code) -!-

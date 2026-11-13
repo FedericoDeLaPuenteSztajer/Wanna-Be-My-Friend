@@ -58,6 +58,9 @@ public class PlayerInteract : MonoBehaviour
             case "Bed":
                 Sleep();
                 break;
+            case "Class Trigger":
+                interactiveObject.GetComponent<ClassTrigger>().Interact();
+                break;
             default:
                 npcDialogue = interactiveObject.GetComponent<NPCDialogue>();
                 npcDialogue.Interact();
