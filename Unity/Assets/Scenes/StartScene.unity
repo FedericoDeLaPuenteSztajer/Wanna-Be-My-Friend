@@ -684,6 +684,10 @@ MonoBehaviour:
   shirtRenderer: {fileID: 833852305}
   pantsRenderer: {fileID: 843922493}
   shoesRenderer: {fileID: 389401009}
+  bodyFront: {fileID: -1019877960, guid: ac7c2f89ed44ab548a802464ef4ef30b, type: 3}
+  bodyBack: {fileID: 931435510, guid: ac7c2f89ed44ab548a802464ef4ef30b, type: 3}
+  bodyLeft: {fileID: -50931443, guid: ac7c2f89ed44ab548a802464ef4ef30b, type: 3}
+  bodyRight: {fileID: -2132340164, guid: ac7c2f89ed44ab548a802464ef4ef30b, type: 3}
 --- !u!114 &400818515
 MonoBehaviour:
   m_ObjectHideFlags: 0
