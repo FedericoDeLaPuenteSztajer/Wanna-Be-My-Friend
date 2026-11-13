@@ -449,6 +449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fadeImage: {fileID: 0}
+  fadeMessageText: {fileID: 458352165}
   defaultFadeDuration: 1
   defaultWaitTime: 0
 --- !u!212 &301214099

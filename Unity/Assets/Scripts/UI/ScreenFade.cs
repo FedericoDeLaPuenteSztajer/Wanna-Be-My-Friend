@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
@@ -15,6 +16,7 @@ public class ScreenFade : MonoBehaviour
 
     [Header("Configuration")]
     [SerializeField] private Image fadeImage;
+    [SerializeField] private TMP_Text fadeMessageText;
     [SerializeField] private float defaultFadeDuration = 0.5f;
     [SerializeField] private float defaultWaitTime = 0f;
 
@@ -72,6 +74,28 @@ public class ScreenFade : MonoBehaviour
     }
 
     /// <summary>
+    /// Fundido a negro con un mensaje personalizado.
+    /// </summary>
+    public void StartFadeWithMessage(
+        string message,
+        float fadeDuration,
+        float waitTime,
+        Action onScreenBlack = null)
+    {
+        IEnumerator whileBlack = onScreenBlack != null
+            ? InvokeRoutine(onScreenBlack)
+            : null;
+
+        Begin(
+            fadeDuration,
+            waitTime,
+            whileBlack,
+            releaseLoadingAtEnd: true,
+            message: message
+        );
+    }
+
+    /// <summary>
     /// Transición de escena: oscurece, ejecuta <paramref name="whileBlack"/> hasta que termine
     /// (ej. la carga asíncrona) y vuelve a aclarar. Quien llama decide cuándo termina isLoading.
     /// Se ignora si ya hay un fundido en curso.
@@ -85,7 +109,12 @@ public class ScreenFade : MonoBehaviour
 
     #region Routines
 
-    private void Begin(float fadeDuration, float waitTime, IEnumerator whileBlack, bool releaseLoadingAtEnd)
+    private void Begin(
+        float fadeDuration,
+        float waitTime,
+        IEnumerator whileBlack,
+        bool releaseLoadingAtEnd,
+        string message = null)
     {
         if (IsFading)
             return;
@@ -95,32 +124,54 @@ public class ScreenFade : MonoBehaviour
             // Sin imagen no hay fundido, pero el trabajo igual se ejecuta, para no trabar el juego.
             Debug.LogError("ScreenFade: fadeImage no asignado; se omite el fundido.", this);
 
+            SetMessage("");
+
             if (whileBlack != null)
                 StartCoroutine(whileBlack);
 
             return;
         }
 
-        StartCoroutine(TransitionRoutine(fadeDuration, waitTime, whileBlack, releaseLoadingAtEnd));
+        StartCoroutine(TransitionRoutine(
+            fadeDuration,
+            waitTime,
+            whileBlack,
+            releaseLoadingAtEnd,
+            message
+        ));
     }
 
     private IEnumerator TransitionRoutine(
         float fadeDuration,
         float waitTime,
         IEnumerator whileBlack,
-        bool releaseLoadingAtEnd)
+        bool releaseLoadingAtEnd,
+        string message)
     {
         IsFading = true;
         SetLoading(true);
 
+        // Ocultar mensajes anteriores.
+        SetMessage("");
+
+        // Oscurecer la pantalla.
         yield return Fade(0f, 1f, fadeDuration);
 
+        // Mostrar el mensaje cuando la pantalla ya está negra.
+        SetMessage(message);
+
+        // Ejecutar la acción mientras la pantalla permanece negra.
         if (whileBlack != null)
             yield return whileBlack;
 
+        // Mantener la pantalla negra durante la espera.
         if (waitTime > 0f)
             yield return new WaitForSecondsRealtime(waitTime);
 
+        // Ocultar el texto antes de revelar la pantalla.
+        SetMessage("");
+
+        // Volver a mostrar la escena.
         yield return Fade(1f, 0f, fadeDuration);
 
         if (releaseLoadingAtEnd)
@@ -153,6 +204,17 @@ public class ScreenFade : MonoBehaviour
     #endregion
 
     #region Helpers
+
+    private void SetMessage(string message)
+    {
+        if (fadeMessageText == null)
+            return;
+
+        bool showMessage = !string.IsNullOrEmpty(message);
+
+        fadeMessageText.text = showMessage ? message : "";
+        fadeMessageText.gameObject.SetActive(showMessage);
+    }
 
     private void SetAlpha(float alpha)
     {
