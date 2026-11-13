@@ -18,30 +18,38 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float sprintSpeed = 10f;
 
     private float actualSpeed = 0f;
+    private RenderCharacter renderCharacter;
 
     public void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        if (gm != null)
+        {
+            renderCharacter = gm.renderCharacter;
+        }
+
         actualSpeed = normalSpeed;
     }
 
     public void Update()
     {
-        if (!gm.isLoading && !gm.isTalking)
-        {
-            rb.velocity = moveInput * actualSpeed;
-        }
-        else
+        if (gm == null || gm.isLoading || gm.isTalking)
         {
             rb.velocity = Vector2.zero;
+            return;
         }
+
+        rb.velocity = moveInput * actualSpeed;
+
+        UpdateFacingDirection();
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
 
-        if (!gm.isLoading)
+        if (gm != null && !gm.isLoading)
         {
             //playerSoundController.playMovimiento(); -!-
         }
@@ -53,9 +61,39 @@ public class PlayerMovement : MonoBehaviour
         {
             actualSpeed = sprintSpeed;
         }
-        else
+        else if (context.canceled)
         {
             actualSpeed = normalSpeed;
         }
+    }
+
+    private void UpdateFacingDirection()
+    {
+        if (renderCharacter == null)
+        {
+            return;
+        }
+
+        if (moveInput.sqrMagnitude < 0.01f)
+        {
+            return;
+        }
+
+        CharacterDirection newDirection;
+
+        if (Mathf.Abs(moveInput.x) > Mathf.Abs(moveInput.y))
+        {
+            newDirection = moveInput.x < 0
+                ? CharacterDirection.Left
+                : CharacterDirection.Right;
+        }
+        else
+        {
+            newDirection = moveInput.y > 0
+                ? CharacterDirection.Back
+                : CharacterDirection.Front;
+        }
+
+        renderCharacter.ChangeDirection(newDirection);
     }
 }
