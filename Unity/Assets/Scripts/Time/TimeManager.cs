@@ -76,17 +76,12 @@ public class TimeManager : MonoBehaviour
         }
     }
 
-    public bool AdvanceCertainTime(float advanceToMinutes)
+    public void AdvanceCertainTime(float advanceToMinutes)
     {
-        bool hasAvanced = false;
-
-        if (advanceToMinutes <= 0f || isDayFinished)
+        if (!isDayFinished)
         {
             totalCurrentTimeMinutes = advanceToMinutes;
-            hasAvanced = true;
         }
-
-        return hasAvanced;
     }
 
     public void PauseTime()
