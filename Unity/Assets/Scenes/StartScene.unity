@@ -452,6 +452,8 @@ MonoBehaviour:
   fadeMessageText: {fileID: 458352165}
   defaultFadeDuration: 1
   defaultWaitTime: 0
+  defaultFadeMessage: 
+  defaultTransitionMessage: Cargando...
 --- !u!212 &301214099
 SpriteRenderer:
   m_ObjectHideFlags: 0
