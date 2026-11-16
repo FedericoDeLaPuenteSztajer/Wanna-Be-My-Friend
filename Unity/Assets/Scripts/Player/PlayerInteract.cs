@@ -100,7 +100,7 @@ public class PlayerInteract : MonoBehaviour
         }
     }
 
-    // Must be moved to Bed(Disabled) -!-
+    // Must be moved to Bed -!-
     private void Sleep(GameObject interactiveObject)
     {
         gm.isLoading = true;
@@ -108,7 +108,6 @@ public class PlayerInteract : MonoBehaviour
 
         playerModifierReference.GoToSleep();
         interactiveObject.GetComponent<Bed>().Interact();
-
 
         dm.timeManager.ResumeTime();
         gm.isLoading = false;
