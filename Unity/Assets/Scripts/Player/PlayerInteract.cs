@@ -56,7 +56,7 @@ public class PlayerInteract : MonoBehaviour
         switch (interactiveObject.name)
         {
             case "Bed":
-                Sleep();
+                Sleep(interactiveObject);
                 break;
             case "Class Trigger":
                 interactiveObject.GetComponent<ClassTrigger>().Interact();
@@ -101,28 +101,16 @@ public class PlayerInteract : MonoBehaviour
     }
 
     // Must be moved to Bed(Disabled) -!-
-    private void Sleep()
+    private void Sleep(GameObject interactiveObject)
     {
-        ScreenFade screenFade = FindObjectOfType<ScreenFade>();
+        gm.isLoading = true;
+        dm.timeManager.PauseTime();
 
-        if (screenFade != null)
-        {
-            gm.isLoading = true;
-            dm.timeManager.PauseTime();
+        playerModifierReference.GoToSleep();
+        interactiveObject.GetComponent<Bed>().Interact();
 
-            screenFade.StartFade(1f, 2f, () =>
-            {
-                Debug.Log("dm.timeManager.isTimePaused: " + dm.timeManager.isTimePaused);
-                playerModifierReference.GoToSleep();
-                Debug.Log("dm.timeManager.isTimePaused: " + dm.timeManager.isTimePaused);
 
-                dm.timeManager.ResumeTime();
-                gm.isLoading = false;
-            });
-        }
-        else
-        {
-            Debug.LogError("ScreenFade reference was not founded");
-        }
+        dm.timeManager.ResumeTime();
+        gm.isLoading = false;
     }
 }

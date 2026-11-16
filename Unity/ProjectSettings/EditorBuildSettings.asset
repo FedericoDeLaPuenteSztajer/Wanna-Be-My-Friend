@@ -44,4 +44,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Late/School_1-2_Late.unity
     guid: 9574d35fd76f82b4193572fc46aef7b4
+  - enabled: 1
+    path: Assets/Scenes/Late/Home_Late.unity
+    guid: 94d06260185ed0640bd5e46ef7e561f2
   m_configObjects: {}

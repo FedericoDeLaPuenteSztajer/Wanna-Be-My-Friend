@@ -521,6 +521,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bed
       objectReference: {fileID: 0}
+    - target: {fileID: 1070627731808131769, guid: 2183566c8c82d3d42a44d042cd24f218, type: 3}
+      propertyPath: sceneName
+      value: Home
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070627731808131769, guid: 2183566c8c82d3d42a44d042cd24f218, type: 3}
+      propertyPath: startsGame
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070627731808131769, guid: 2183566c8c82d3d42a44d042cd24f218, type: 3}
+      propertyPath: xPlayerPos
+      value: -4.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 1070627731808131769, guid: 2183566c8c82d3d42a44d042cd24f218, type: 3}
+      propertyPath: yPlayerPos
+      value: -0.01
+      objectReference: {fileID: 0}
     - target: {fileID: 2009785317550749052, guid: 2183566c8c82d3d42a44d042cd24f218, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.85

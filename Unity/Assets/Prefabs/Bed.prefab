@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 2009785317550749052}
   - component: {fileID: 6428433302706300471}
   - component: {fileID: 3532038029814508261}
+  - component: {fileID: 7846019667220614026}
+  - component: {fileID: 1070627731808131769}
   m_Layer: 0
   m_Name: Bed
   m_TagString: Interactive
@@ -130,3 +132,34 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &7846019667220614026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042615283292123057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 381e50763a6f27648977f1a7b8eae0a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sm: {fileID: 1070627731808131769}
+--- !u!114 &1070627731808131769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042615283292123057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bbe8b60be03eab4ba30549f54710445, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gm: {fileID: 0}
+  xPlayerPos: 0
+  yPlayerPos: 0
+  sceneName: 
+  isUI: 0
+  startsGame: 0

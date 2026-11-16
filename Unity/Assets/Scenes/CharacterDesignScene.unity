@@ -1171,8 +1171,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gm: {fileID: 0}
-  xPlayerPos: 0
-  yPlayerPos: 0
+  xPlayerPos: -4.22
+  yPlayerPos: -0.01
   sceneName: Home
   isUI: 0
   startsGame: 1

@@ -55,7 +55,6 @@ public class PlayerModifier : MonoBehaviour
     {
         gm.playerData.PlayerEnergy = gm.playerData.PlayerMaxEnergy;
         dm.NextDay();
-            
     }
 
     public void TalkWithNpc(string npcName)

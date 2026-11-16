@@ -10,14 +10,14 @@ public class ClassTrigger : MonoBehaviour
     [SerializeField]
     public SceneManager sm;
 
-    private void Start()// Initializing:()
+    private void Start()
     {
         dm = FindObjectOfType<DayManager>();
     }
 
     public void Interact()
     {
-        var schedule = dm.GetScheduleByID(dm.currentScheduleId+1);
+        var schedule = dm.GetScheduleByID(dm.currentScheduleId+2);
         if (schedule == null)
         {
             Debug.LogError($"No schedule found for currentScheduleId: {dm.currentScheduleId+1}");
