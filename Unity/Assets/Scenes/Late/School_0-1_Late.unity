@@ -2329,6 +2329,16 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2911443369774222913, guid: e5e895992bfefc449851fa5717bc56b9, type: 3}
   m_PrefabInstance: {fileID: 1646368426}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1646368428 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1143409290989899499, guid: e5e895992bfefc449851fa5717bc56b9, type: 3}
+  m_PrefabInstance: {fileID: 1646368426}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1646368429 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095880413707838323, guid: e5e895992bfefc449851fa5717bc56b9, type: 3}
+  m_PrefabInstance: {fileID: 1646368426}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1687056988
 GameObject:
   m_ObjectHideFlags: 0
@@ -2826,6 +2836,325 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1912998378}
   m_CullTransparentMesh: 1
+--- !u!1001 &1971887940
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990344061371535194, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Name
+      value: Gonzales_Gomez
+      objectReference: {fileID: 0}
+    - target: {fileID: 3085742035879107521, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4238163611938810394, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5257913639109912919, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: pd
+      value: 
+      objectReference: {fileID: 11400000, guid: 93fc6d636d529154d8378f3ebc22d6de, type: 2}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: NPCName
+      value: Gonzales_Gomez
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: selecting
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: DialogueBox
+      value: 
+      objectReference: {fileID: 1646368429}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: DialogueText
+      value: 
+      objectReference: {fileID: 1646368428}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: actualIdLine
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: OptionsText.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: dialogueLines.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: OptionsText.Array.data[0]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: OptionsText.Array.data[1]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: dialogueLines.Array.data[1].id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: dialogueLines.Array.data[2].id
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: dialogueLines.Array.data[3].id
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: dialogueLines.Array.data[0].line
+      value: Oh...you're the new student.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: dialogueLines.Array.data[1].line
+      value: How has school been so far for ya?
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: dialogueLines.Array.data[2].line
+      value: I suppose nothing since class hasn't even started.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: dialogueLines.Array.data[3].line
+      value: You better hurry up to class it's starting soon.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[1].id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[2].id
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[0].line
+      value: "\xBFC\xF3mo fue tu clase?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[1].line
+      value: "Hmmm... entiendo, el primer dia puede ser dif\xEDcil, pero no te preocupes,
+        ma\xF1ana seguro mejorar\xE1!"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[2].line
+      value: "Me alegro mucho! Nos vemos ma\xF1ana."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[1].dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[2].dialogueLines.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[0].hasOptions
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].dialogueLines.Array.data[1].id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[1].dialogueLines.Array.data[1].id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[2].dialogueLines.Array.data[1].id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].dialogueLines.Array.data[0].line
+      value: Hola, bienvenido a la escuela
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].dialogueLines.Array.data[1].line
+      value: "\xBFPreparado para la clase?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[1].dialogueLines.Array.data[0].line
+      value: Hola, bienvenido a la escuela
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[1].dialogueLines.Array.data[1].line
+      value: "\xBFPreparado para la clase?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[2].dialogueLines.Array.data[0].line
+      value: Hola, bienvenido a la escuela
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[2].dialogueLines.Array.data[1].line
+      value: "\xBFPreparado para la clase?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[0].optionsLink.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[0].optionsText.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[0].optionsLink.Array.data[0]
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[0].optionsLink.Array.data[1]
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[0].optionsText.Array.data[0]
+      value: Bien.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5552821781545141466, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: ConversationsList.Array.data[0].Lines.Array.data[0].optionsText.Array.data[1]
+      value: Eh...
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: speed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: WAIT_TIME
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.data[0]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.data[1]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.data[2]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: moveSpots.Array.data[3]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: patrolPoints.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: patrolPoints.Array.data[0]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: patrolPoints.Array.data[1]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: patrolPoints.Array.data[2]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018524165828974619, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: patrolPoints.Array.data[3]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531788512234226957, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: f44ed6729ee298846aeb6566069a727f, type: 3}
+    - target: {fileID: 6531788512234226957, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531788512234226957, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6848769160924062348, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7437501513367025190, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565880618239814582, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_Radius
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8565880618239814582, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 533196252401251389, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: be378c3347958324c85485d5fbe54dfa, type: 3}
 --- !u!1 &2047835624
 GameObject:
   m_ObjectHideFlags: 0
@@ -2908,6 +3237,7 @@ SceneRoots:
   - {fileID: 390223848}
   - {fileID: 1687056992}
   - {fileID: 1576446168}
+  - {fileID: 1971887940}
   - {fileID: 763424297}
   - {fileID: 1546195372}
   - {fileID: 1060333776}
