@@ -11,6 +11,7 @@ public class NCPPatrol : MonoBehaviour
     [SerializeField] private float WAIT_TIME = 5f;
     private float waitingTime = 0f;
     private bool isWaiting = true;
+    private bool enabled;
 
     void Start()
     {
@@ -23,6 +24,8 @@ public class NCPPatrol : MonoBehaviour
             Debug.LogError("No hay puntos de patrulla asignados.", this);
             enabled = false;
             return;
+        }else{
+            enabled=true;
         }
 
         randomSpot = Random.Range(0, moveSpots.Length);
@@ -31,6 +34,10 @@ public class NCPPatrol : MonoBehaviour
     void Update()
     {
         // Verify -!-
+
+        if(!enabled){
+            return;
+        }
 
         if (gm.isTalking)
             return;

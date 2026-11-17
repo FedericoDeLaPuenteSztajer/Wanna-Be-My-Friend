@@ -4582,6 +4582,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1915730440}
     m_Modifications:
+    - target: {fileID: 5465159241383502139, guid: b0b08424807073343839ac977ab69db6, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465159241383502139, guid: b0b08424807073343839ac977ab69db6, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465159241383502139, guid: b0b08424807073343839ac977ab69db6, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6573581755353131789, guid: b0b08424807073343839ac977ab69db6, type: 3}
       propertyPath: m_Name
       value: silla (Class)
