@@ -61,6 +61,9 @@ public class PlayerInteract : MonoBehaviour
             case "Class Trigger":
                 interactiveObject.GetComponent<ClassTrigger>().Interact();
                 break;
+            case "Wardrobe":
+                interactiveObject.GetComponent<SceneManager>().ChangeScene();
+                break;
             default:
                 npcDialogue = interactiveObject.GetComponent<NPCDialogue>();
                 npcDialogue.Interact();
