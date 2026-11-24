@@ -54,7 +54,7 @@ public class GameManager : MonoBehaviour
 
     #region Player visibility
 
-    public void ActivatePlayer()
+    public void ActivatePlayer(bool unlockMovement = true)
     {
         SetPlayerVisible(true);
 
@@ -62,7 +62,8 @@ public class GameManager : MonoBehaviour
 
         dm.timeManager.ResumeTime();
 
-        isLoading = false;
+        if (unlockMovement)
+            isLoading = false;
     }
 
     public void DesactivatePlayer()
@@ -101,6 +102,9 @@ public class GameManager : MonoBehaviour
     public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI, bool startsGame)
     {
         if (sceneChangeInProgress) // Evita iniciar varias transiciones simultáneas.
+            return;
+
+        if (ScreenFade.Instance != null && ScreenFade.Instance.IsFading)
             return;
 
         sceneChangeInProgress = true;
@@ -147,7 +151,7 @@ public class GameManager : MonoBehaviour
             Player.transform.position = newPosition;
 
             // se hace visible y habilitamos el movimiento.
-            ActivatePlayer();
+            ActivatePlayer(ScreenFade.Instance == null);
 
             if (startsGame)
             {

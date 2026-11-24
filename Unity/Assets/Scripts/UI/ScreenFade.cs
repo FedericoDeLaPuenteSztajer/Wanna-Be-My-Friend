@@ -128,7 +128,7 @@ public class ScreenFade : MonoBehaviour
             defaultFadeDuration,
             0f,
             whileBlack,
-            releaseLoadingAtEnd: false,
+            releaseLoadingAtEnd: true,
             message: message
         );
     }
