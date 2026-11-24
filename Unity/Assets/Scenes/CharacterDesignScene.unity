@@ -1176,6 +1176,7 @@ MonoBehaviour:
   sceneName: Home
   isUI: 0
   startsGame: 1
+  transitionMessage: 
 --- !u!114 &170429509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1191,8 +1192,7 @@ MonoBehaviour:
   gm: {fileID: 0}
   nameInput: {fileID: 360189040}
   nextSceneName: Home
-  genresList: []
-  skillsList: []
+  selectedGenre: none
 --- !u!1 &172622785
 GameObject:
   m_ObjectHideFlags: 0
@@ -1995,16 +1995,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StartMenuController, Assembly-CSharp
-        m_MethodName: OnStartClick
-        m_Mode: 1
+      - m_Target: {fileID: 170429509}
+        m_TargetAssemblyTypeName: CharacterCreation, Assembly-CSharp
+        m_MethodName: SelectGenre
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: Men
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &569129688
@@ -2264,16 +2264,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StartMenuController, Assembly-CSharp
-        m_MethodName: OnStartClick
-        m_Mode: 1
+      - m_Target: {fileID: 170429509}
+        m_TargetAssemblyTypeName: CharacterCreation, Assembly-CSharp
+        m_MethodName: SelectGenre
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: Other
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &602732712
@@ -2547,16 +2547,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: StartMenuController, Assembly-CSharp
-        m_MethodName: OnStartClick
-        m_Mode: 1
+      - m_Target: {fileID: 170429509}
+        m_TargetAssemblyTypeName: CharacterCreation, Assembly-CSharp
+        m_MethodName: SelectGenre
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: Woman
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &696758481
@@ -3566,6 +3566,7 @@ MonoBehaviour:
   sceneName: StartScene
   isUI: 1
   startsGame: 0
+  transitionMessage: 
 --- !u!1 &1476848532
 GameObject:
   m_ObjectHideFlags: 0

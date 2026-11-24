@@ -1,40 +1,57 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor.SearchService;
-using UnityEngine;
-using UnityEngine.SceneManagement;
 
+using UnityEngine;
+using static System.Net.Mime.MediaTypeNames;
 
 public class SceneManager : MonoBehaviour
 {
-    // Script References:
+    [Header("Script References")]
     [SerializeField] public GameManager gm;
+
+    [Header("Destination")]
     [SerializeField] private float xPlayerPos;
     [SerializeField] private float yPlayerPos;
     [SerializeField] private string sceneName;
+
+    [Header("Scene Settings")]
     [SerializeField] private bool isUI;
     [SerializeField] private bool startsGame;
 
-    public void Start()
+    [Header("Transition Message")]
+    [SerializeField] private string transitionMessage = "";
+
+    private void Start()
     {
-        // Initializing:
-        gm = FindObjectOfType<GameManager>();
+        if (gm == null)
+            gm = GameManager.instance != null
+                ? GameManager.instance
+                : FindObjectOfType<GameManager>();
     }
 
     public void ChangeScene()
     {
-        if (sceneName != "none")
+        if (sceneName != "none" && gm != null)
         {
-            Vector3 newPosition = new Vector3(xPlayerPos, yPlayerPos, -0.1f);
-            gm.ChangeScene(newPosition, sceneName, isUI, startsGame);
+            Vector3 newPosition = new Vector3(
+                xPlayerPos,
+                yPlayerPos,
+                -0.1f
+            );
+
+            gm.ChangeScene(
+                newPosition,
+                sceneName,
+                isUI,
+                startsGame,
+                transitionMessage
+            );
         }
     }
 
     public void OnExitClick()
     {
-        #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-        #endif
-            Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+        UnityEngine.Application.Quit();
     }
 }

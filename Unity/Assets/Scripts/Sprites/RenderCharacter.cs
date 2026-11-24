@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class RenderCharacter : MonoBehaviour
@@ -21,6 +20,29 @@ public class RenderCharacter : MonoBehaviour
     [SerializeField] private Sprite bodyRight;
 
     private CharacterDirection currentDirection = CharacterDirection.Front;
+
+    private void Awake()
+    {
+        ConfigureSortingOrders();
+    }
+
+    private void ConfigureSortingOrders()
+    {
+        if (shoesRenderer != null)
+            shoesRenderer.sortingOrder = 0;
+
+        if (pantsRenderer != null)
+            pantsRenderer.sortingOrder = 1;
+
+        if (bodyRenderer != null)
+            bodyRenderer.sortingOrder = 2;
+
+        if (shirtRenderer != null)
+            shirtRenderer.sortingOrder = 3;
+
+        if (hairRenderer != null)
+            hairRenderer.sortingOrder = 4;
+    }
 
     public void UpdateAppearance()
     {
@@ -55,24 +77,32 @@ public class RenderCharacter : MonoBehaviour
         }
 
         if (shirtRenderer != null)
+        {
             shirtRenderer.sprite = spritesDictionary.GetSpriteByID(
                 spriteData.shirtID,
                 spritesDictionary.Shirts
             );
 
+            shirtRenderer.color = spriteData.shirtColorRGBA;
+        }
+
         if (pantsRenderer != null)
+        {
             pantsRenderer.sprite = spritesDictionary.GetSpriteByID(
                 spriteData.pantsID,
                 spritesDictionary.Pants
             );
 
+            pantsRenderer.color = spriteData.pantsColorRGBA;
+        }
+
         if (shoesRenderer != null)
+        {
             shoesRenderer.sprite = spritesDictionary.GetSpriteByID(
                 spriteData.shoesID,
                 spritesDictionary.Shoes
             );
-
-        Debug.Log($"[HOME] Aplicando aspecto al Player. Color de pelo actual: {spriteData.hairColorRGBA}");
+        }
     }
 
     public void ChangeDirection(CharacterDirection direction)
