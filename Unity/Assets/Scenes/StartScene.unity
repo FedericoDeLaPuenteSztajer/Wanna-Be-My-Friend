@@ -966,6 +966,10 @@ PrefabInstance:
       propertyPath: gm
       value: 
       objectReference: {fileID: 400818513}
+    - target: {fileID: 2392979502735935869, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2631372396209617382, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
       propertyPath: gm
       value: 
@@ -1004,7 +1008,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7064993433139132881, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7064993433139132881, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
       propertyPath: m_LocalRotation.w

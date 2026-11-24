@@ -1,4 +1,6 @@
 using System.Collections;
+using System.ComponentModel;
+using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -23,6 +25,7 @@ public class GameManager : MonoBehaviour
     public bool isTalking;
 
     private bool isInUiScene = true; // el juego arranca en un menu
+    private bool sceneChangeInProgress = false;
 
     #region Unity callbacks
 
@@ -86,7 +89,7 @@ public class GameManager : MonoBehaviour
     }
 
     // Por si playerManager.allChildren es un array de Transform/Component en vez de GameObject.
-    private static void SetSpriteEnabled(Component target, bool enabled)
+    private static void SetSpriteEnabled(UnityEngine.Component target, bool enabled)
     {
         SetSpriteEnabled(target.gameObject, enabled);
     }
@@ -97,6 +100,18 @@ public class GameManager : MonoBehaviour
 
     public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI, bool startsGame)
     {
+        if (sceneChangeInProgress) // Evita iniciar varias transiciones simultáneas.
+            return;
+
+        sceneChangeInProgress = true;
+        
+        isLoading = true; // Bloquea el movimiento inmediatamente.
+
+        if (Player != null && Player.TryGetComponent<Rigidbody2D>(out Rigidbody2D playerRb))
+        {
+            playerRb.velocity = Vector2.zero;
+        }
+
         IEnumerator routine = ChangeSceneRoutine(newPosition, sceneName, isUI, startsGame);
 
         StartCoroutine(ChangeSceneCoroutine(isUI, routine));
@@ -122,15 +137,17 @@ public class GameManager : MonoBehaviour
     private IEnumerator ChangeSceneRoutine(Vector3 newPosition, string sceneName, bool isUI, bool startsGame)
     {
         // Makes the scene change asynchronous
-        AsyncOperation operation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
+        UnityEngine.AsyncOperation operation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
         yield return operation;
 
         // Reactivates Player
         if (!isUI)
         {
-            ActivatePlayer();
-            isLoading = false;
+            // posicionamiento del jugador.
             Player.transform.position = newPosition;
+
+            // se hace visible y habilitamos el movimiento.
+            ActivatePlayer();
 
             if (startsGame)
             {
@@ -138,7 +155,9 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        Debug.Log("Scene " + sceneName + " loaded");
+        sceneChangeInProgress = false;
+
+        UnityEngine.Debug.Log("Scene " + sceneName + " loaded");
     }
 
     #endregion
