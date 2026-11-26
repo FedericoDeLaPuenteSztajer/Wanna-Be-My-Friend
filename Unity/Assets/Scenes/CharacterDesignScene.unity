@@ -1192,6 +1192,13 @@ MonoBehaviour:
   gm: {fileID: 0}
   nameInput: {fileID: 360189040}
   nextSceneName: Home
+  spritesDictionary: {fileID: 11400000, guid: 78ea4da1917c0b847b58216d9a7a9cd3, type: 2}
+  previewHair: {fileID: 1094188375}
+  previewBody: {fileID: 107065931}
+  previewShirt: {fileID: 0}
+  previewPants: {fileID: 0}
+  previewShoes: {fileID: 0}
+  previewDirection: 0
   selectedGenre: none
 --- !u!1 &172622785
 GameObject:

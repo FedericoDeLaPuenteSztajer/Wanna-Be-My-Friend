@@ -1,6 +1,8 @@
+
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CharacterCreation : MonoBehaviour
 {
@@ -9,6 +11,20 @@ public class CharacterCreation : MonoBehaviour
 
     [SerializeField] private TMP_InputField nameInput;
     [SerializeField] private string nextSceneName = "GameplaySimulation";
+
+    [Header("Preview Images")]
+    [SerializeField] private SpritesDictionary spritesDictionary;
+
+    [SerializeField] private Image previewHair;
+    [SerializeField] private Image previewBody;
+    [SerializeField] private Image previewShirt;
+    [SerializeField] private Image previewPants;
+    [SerializeField] private Image previewShoes;
+
+    [Header("Preview Direction")]
+    [SerializeField]
+    private CharacterDirection previewDirection =
+        CharacterDirection.Front;
 
     private const int MAX_NAME_LETTERS = 20;
     private const int MIN_NAME_LETTERS = 2;
@@ -48,7 +64,13 @@ public class CharacterCreation : MonoBehaviour
             ["shirtColorRGBA"] = Color.white,
             ["pantsColorRGBA"] = Color.white
         };
+
+        UpdatePreview();
     }
+
+    // -------------------------
+    // GENRE
+    // -------------------------
 
     public void SelectGenre(string genre)
     {
@@ -66,25 +88,125 @@ public class CharacterCreation : MonoBehaviour
         Debug.Log("Género seleccionado: " + selectedGenre);
     }
 
+    // -------------------------
+    // HAIR
+    // -------------------------
+
     public void SetHairID(int id)
     {
         spritesIDList["hairID"] = id;
+        UpdatePreview();
     }
 
     public void SetHairColor(Color color)
     {
         spritesColorList["hairColorRGBA"] = color;
+        UpdatePreviewColors();
+    }
+
+    // -------------------------
+    // OTHER COLORS
+    // -------------------------
+
+    public void SetSkinColor(Color color)
+    {
+        spritesColorList["skinColorRGBA"] = color;
+        UpdatePreviewColors();
     }
 
     public void SetShirtColor(Color color)
     {
         spritesColorList["shirtColorRGBA"] = color;
+        UpdatePreviewColors();
     }
 
     public void SetPantsColor(Color color)
     {
         spritesColorList["pantsColorRGBA"] = color;
+        UpdatePreviewColors();
     }
+
+    // -------------------------
+    // PREVIEW
+    // -------------------------
+
+    public void UpdatePreview()
+    {
+        if (spritesDictionary == null)
+        {
+            Debug.LogWarning(
+                "CharacterCreation: falta asignar SpritesDictionary."
+            );
+            return;
+        }
+
+        // Hair: usa el sprite correspondiente a la dirección.
+        if (previewHair != null)
+        {
+            previewHair.sprite = spritesDictionary.GetSpriteByID(
+                spritesIDList["hairID"],
+                spritesDictionary.Hairs,
+                previewDirection
+            );
+        }
+
+        // Shirt
+        if (previewShirt != null)
+        {
+            previewShirt.sprite = spritesDictionary.GetSpriteByID(
+                spritesIDList["shirtID"],
+                spritesDictionary.Shirts
+            );
+        }
+
+        // Pants
+        if (previewPants != null)
+        {
+            previewPants.sprite = spritesDictionary.GetSpriteByID(
+                spritesIDList["pantsID"],
+                spritesDictionary.Pants
+            );
+        }
+
+        // Shoes
+        if (previewShoes != null)
+        {
+            previewShoes.sprite = spritesDictionary.GetSpriteByID(
+                spritesIDList["shoesID"],
+                spritesDictionary.Shoes
+            );
+        }
+
+        UpdatePreviewColors();
+    }
+
+    public void UpdatePreviewColors()
+    {
+        if (spritesColorList == null)
+            return;
+
+        if (previewHair != null)
+            previewHair.color = spritesColorList["hairColorRGBA"];
+
+        if (previewBody != null)
+            previewBody.color = spritesColorList["skinColorRGBA"];
+
+        if (previewShirt != null)
+            previewShirt.color = spritesColorList["shirtColorRGBA"];
+
+        if (previewPants != null)
+            previewPants.color = spritesColorList["pantsColorRGBA"];
+    }
+
+    public void SetPreviewDirection(CharacterDirection direction)
+    {
+        previewDirection = direction;
+        UpdatePreview();
+    }
+
+    // -------------------------
+    // CREATE CHARACTER
+    // -------------------------
 
     public void NewCharacter()
     {
@@ -106,7 +228,9 @@ public class CharacterCreation : MonoBehaviour
 
         if (selectedGenre == "none")
         {
-            Debug.LogWarning("Seleccioná un género antes de continuar.");
+            Debug.LogWarning(
+                "Seleccioná un género antes de continuar."
+            );
             return;
         }
 
@@ -117,7 +241,9 @@ public class CharacterCreation : MonoBehaviour
 
         if (gm == null)
         {
-            Debug.LogError("CharacterCreation: no se encontró GameManager.");
+            Debug.LogError(
+                "CharacterCreation: no se encontró GameManager."
+            );
             return;
         }
 
@@ -128,7 +254,10 @@ public class CharacterCreation : MonoBehaviour
             gm.playerData.GenerateIdentity(personalDataList);
 
         if (gm.spriteData != null)
-            gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
+            gm.spriteData.ChangeAspect(
+                spritesIDList,
+                spritesColorList
+            );
 
         gm.ChangeScene(
             new Vector3(0f, 0f, 0f),
