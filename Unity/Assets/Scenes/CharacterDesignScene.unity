@@ -2011,7 +2011,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Men
+          m_StringArgument: Masculino
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &569129688
@@ -2563,7 +2563,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Woman
+          m_StringArgument: Femenino
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &696758481
