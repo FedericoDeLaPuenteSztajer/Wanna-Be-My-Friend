@@ -31,7 +31,12 @@ public class CharacterCreation : MonoBehaviour
 
     [Header("Selected genre")]
     [SerializeField] private string selectedGenre = "none";
+    [Header("Selection Visuals")]
+    [SerializeField] private Button[] hairButtons;
+    [SerializeField] private Button[] genreButtons;
 
+    [SerializeField] private Color selectedButtonColor = new Color(0.5f, 0.8f, 1f, 1f);
+    [SerializeField] private Color normalButtonColor = Color.white;
     public Dictionary<string, string> personalDataList;
     public Dictionary<string, int> spritesIDList;
     public Dictionary<string, Color> spritesColorList;
@@ -85,6 +90,8 @@ public class CharacterCreation : MonoBehaviour
         selectedGenre = genre;
         personalDataList["playerGenre"] = selectedGenre;
 
+        UpdateGenreSelectionVisuals();
+
         Debug.Log("Género seleccionado: " + selectedGenre);
     }
 
@@ -96,6 +103,59 @@ public class CharacterCreation : MonoBehaviour
     {
         spritesIDList["hairID"] = id;
         UpdatePreview();
+        UpdateHairSelectionVisuals();
+    }
+
+    //para que no se deseleccionen visualmente los botones
+    private void UpdateHairSelectionVisuals() 
+    {
+        if (hairButtons == null)
+            return;
+
+        for (int i = 0; i < hairButtons.Length; i++)
+        {
+            if (hairButtons[i] == null)
+                continue;
+
+            Image buttonImage = hairButtons[i].GetComponent<Image>();
+
+            if (buttonImage != null)
+            {
+                buttonImage.color =
+                    (i + 1 == spritesIDList["hairID"])
+                    ? selectedButtonColor
+                    : normalButtonColor;
+            }
+        }
+    }
+
+    private void UpdateGenreSelectionVisuals()
+    {
+        if (genreButtons == null)
+            return;
+
+        string[] genres =
+        {
+        "Masculino",
+        "Femenino",
+        "Other"
+    };
+
+        for (int i = 0; i < genreButtons.Length; i++)
+        {
+            if (genreButtons[i] == null)
+                continue;
+
+            Image buttonImage = genreButtons[i].GetComponent<Image>();
+
+            if (buttonImage != null)
+            {
+                buttonImage.color =
+                    (i < genres.Length && genres[i] == selectedGenre)
+                    ? selectedButtonColor
+                    : normalButtonColor;
+            }
+        }
     }
 
     public void SetHairColor(Color color)
