@@ -3,6 +3,35 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F9))
+        {
+            Debug.Log(
+                "DEBUG GameManager | isLoading: " + isLoading +
+                " | sceneChangeInProgress: " + sceneChangeInProgress +
+                " | ScreenFade IsFading: " +
+                (ScreenFade.Instance != null && ScreenFade.Instance.IsFading)
+            );
+        }
+    }
+    private void RefreshManagerReferences()
+    {
+        if (playerManager == null)
+            playerManager = FindObjectOfType<PlayerManager>();
+
+        if (renderCharacter == null)
+            renderCharacter = FindObjectOfType<RenderCharacter>();
+
+        if (dm == null)
+            dm = DayManager.instance;
+
+        if (dm != null)
+        {
+            dm.gm = this;
+        }
+    }
+
     public static GameManager instance { get; private set; }
 
     [Header("Script references")]
@@ -34,7 +63,7 @@ public class GameManager : MonoBehaviour
 
         instance = this;
         DontDestroyOnLoad(gameObject);
-
+        RefreshManagerReferences();
         playerData.ResetDay();
         DesactivatePlayer();
     }
@@ -139,6 +168,7 @@ public class GameManager : MonoBehaviour
         ));
     }
 
+
     private IEnumerator ChangeSceneCoroutine(
         bool isUI,
         IEnumerator routine,
@@ -156,8 +186,13 @@ public class GameManager : MonoBehaviour
             yield break;
         }
 
-        StartCoroutine(routine);
+        // Esperar a que termine carga
+        yield return StartCoroutine(routine);
+
+        // transicion sin Fade, libera el bloqueo.
+        isLoading = false;
     }
+
 
     private IEnumerator ChangeSceneRoutine(
         Vector3 newPosition,
@@ -169,7 +204,7 @@ public class GameManager : MonoBehaviour
             UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
 
         yield return operation;
-
+        RefreshManagerReferences();
         if (!isUI)
         {
             Player.transform.position = newPosition;

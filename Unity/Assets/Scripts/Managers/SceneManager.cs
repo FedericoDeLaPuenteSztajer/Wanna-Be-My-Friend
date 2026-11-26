@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -29,6 +28,11 @@ public class SceneManager : MonoBehaviour
 
     public void ChangeScene()
     {
+        if (gm == null)
+            gm = GameManager.instance;
+
+        Debug.Log("SceneManager: gm = " + (gm != null ? gm.name : "NULL"));
+
         if (sceneName != "none" && gm != null)
         {
             Vector3 newPosition = new Vector3(
