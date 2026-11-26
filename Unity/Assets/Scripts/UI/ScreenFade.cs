@@ -12,6 +12,15 @@ using Image = UnityEngine.UI.Image;
 /// </summary>
 public class ScreenFade : MonoBehaviour
 {
+    private void SetRaycastBlocking(bool value)
+    {
+        if (fadeImage != null)
+            fadeImage.raycastTarget = value;
+
+        if (fadeMessageText != null)
+            fadeMessageText.raycastTarget = value;
+    }
+
     public static ScreenFade Instance { get; private set; }
 
     [Header("Configuration")]
@@ -45,6 +54,14 @@ public class ScreenFade : MonoBehaviour
 
         if (fadeImage == null)
             Debug.LogError("ScreenFade: falta asignar fadeImage en el Inspector.", this);
+        // cambio para que no intercepte clics de otros elementos de la interfaz.
+        UnityEngine.UI.GraphicRaycaster[] raycasters =
+            GetComponentsInChildren<UnityEngine.UI.GraphicRaycaster>(true);
+
+        foreach (UnityEngine.UI.GraphicRaycaster raycaster in raycasters)
+        {
+            raycaster.enabled = false;
+        }
     }
 
     private void OnDestroy()
@@ -178,7 +195,6 @@ public class ScreenFade : MonoBehaviour
     {
         IsFading = true;
         SetLoading(true);
-
         // Ocultar mensajes anteriores.
         SetMessage("");
 
