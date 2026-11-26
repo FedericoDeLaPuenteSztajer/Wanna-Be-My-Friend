@@ -1253,7 +1253,7 @@ MonoBehaviour:
   toModify: skinColorRGBA
   output: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 0}
   imagenQueCambiara: {fileID: 107065931}
-  characterCreation: {fileID: 0}
+  characterCreation: {fileID: 170429509}
 --- !u!114 &172622788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1342,10 +1342,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36bcd0515dfb86742ab53873c38206eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toModify: 
+  toModify: pantsColorRGBA
   output: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 0}
   imagenQueCambiara: {fileID: 0}
-  characterCreation: {fileID: 0}
+  characterCreation: {fileID: 170429509}
 --- !u!114 &336868681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1434,10 +1434,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36bcd0515dfb86742ab53873c38206eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toModify: 
+  toModify: shirtColorRGBA
   output: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 0}
   imagenQueCambiara: {fileID: 0}
-  characterCreation: {fileID: 0}
+  characterCreation: {fileID: 170429509}
 --- !u!114 &341728639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3136,7 +3136,7 @@ MonoBehaviour:
   toModify: hairColorRGBA
   output: {r: 0.21960786, g: 0.21960786, b: 0.21960786, a: 0}
   imagenQueCambiara: {fileID: 1094188375}
-  characterCreation: {fileID: 0}
+  characterCreation: {fileID: 170429509}
 --- !u!1 &1094188373
 GameObject:
   m_ObjectHideFlags: 0
