@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/StartScene.unity
     guid: a6bdf4ba27ce5c0439af15000198cf6e
   - enabled: 1
-    path: Assets/Scenes/Home.unity
+    path: Assets/Scenes/B-Home.unity
     guid: 36494025131ee2e4596640ae50ed2086
   - enabled: 1
     path: Assets/Scenes/CharacterDesignScene.unity
@@ -50,4 +50,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/AgainCharacterDesignScene.unity
     guid: e47b25351df4ccc42a21a20a29ff2d46
+  - enabled: 1
+    path: Assets/Scenes/Home.unity
+    guid: 9a7faea0822d5134ca0ab12d16ea777a
   m_configObjects: {}
