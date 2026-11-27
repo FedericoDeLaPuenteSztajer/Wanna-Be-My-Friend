@@ -796,7 +796,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -714.79, y: -341}
+  m_AnchoredPosition: {x: -714.79, y: -413}
   m_SizeDelta: {x: 393.9502, y: 60.6159}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &592912186
@@ -846,8 +846,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 65
-  m_fontSizeBase: 65
+  m_fontSize: 55
+  m_fontSizeBase: 55
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1838,7 +1838,7 @@ Transform:
   m_GameObject: {fileID: 1147264254}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.65, y: -0.29, z: 0}
+  m_LocalPosition: {x: 7.56, y: -0.33, z: 0}
   m_LocalScale: {x: 0.85953873, y: 8.9934, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2005,6 +2005,7 @@ GameObject:
   - component: {fileID: 1313187540}
   - component: {fileID: 1313187542}
   - component: {fileID: 1313187541}
+  - component: {fileID: 1313187543}
   m_Layer: 5
   m_Name: mochila
   m_TagString: Untagged
@@ -2028,8 +2029,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 846, y: -429.57}
-  m_SizeDelta: {x: 145.4562, y: 145.4562}
+  m_AnchoredPosition: {x: 867.57, y: -442.5}
+  m_SizeDelta: {x: 126.33, y: 119.61}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1313187541
 MonoBehaviour:
@@ -2069,6 +2070,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1313187539}
   m_CullTransparentMesh: 1
+--- !u!61 &1313187543
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313187539}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.4999218, y: -3.6872559}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 121.11499, y: 114.74043}
+  m_EdgeRadius: 0
 --- !u!1 &1326487756
 GameObject:
   m_ObjectHideFlags: 0
@@ -2179,7 +2225,7 @@ Transform:
   m_GameObject: {fileID: 1546195370}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.09, y: -4.28, z: 0}
+  m_LocalPosition: {x: -0.26, y: -4.47, z: 0}
   m_LocalScale: {x: 14.9485, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2394,6 +2440,7 @@ GameObject:
   - component: {fileID: 1606820508}
   - component: {fileID: 1606820510}
   - component: {fileID: 1606820509}
+  - component: {fileID: 1606820511}
   m_Layer: 5
   m_Name: energia
   m_TagString: Untagged
@@ -2417,8 +2464,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -737, y: -476}
-  m_SizeDelta: {x: 379.34, y: 264.307}
+  m_AnchoredPosition: {x: -765.94, y: -511.83}
+  m_SizeDelta: {x: 321.44, y: 192.65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1606820509
 MonoBehaviour:
@@ -2458,6 +2505,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1606820507}
   m_CullTransparentMesh: 1
+--- !u!61 &1606820511
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1606820507}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -15.936203, y: 55.776485}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 275.10184, y: 125.30201}
+  m_EdgeRadius: 0
 --- !u!1 &1625136224
 GameObject:
   m_ObjectHideFlags: 0
@@ -3123,7 +3215,7 @@ Transform:
   m_GameObject: {fileID: 2099545698}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.35, y: -0.0033, z: 0}
+  m_LocalPosition: {x: -7.56, y: -0.01, z: 0}
   m_LocalScale: {x: 0.85953873, y: 8.9934, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
