@@ -375,10 +375,26 @@ public class CharacterCreation : MonoBehaviour
             gm.playerData.GenerateIdentity(personalDataList);
 
         if (gm.spriteData != null)
+        {
+            Debug.Log(
+                "[ANTES DE GUARDAR] Hair ID seleccionado: " +
+                spritesIDList["hairID"]
+            );
+
             gm.spriteData.ChangeAspect(
                 spritesIDList,
                 spritesColorList
             );
+
+            Debug.Log(
+                "[DESPUÉS DE GUARDAR] Hair ID en SpriteData: " +
+                gm.spriteData.hairID
+            );
+        }
+        else
+        {
+            Debug.LogError("GameManager no tiene SpriteData asignado.");
+        }
 
         gm.ChangeScene(
             new Vector3(0f, 0f, 0f),

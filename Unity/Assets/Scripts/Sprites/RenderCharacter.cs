@@ -19,6 +19,10 @@ public class RenderCharacter : MonoBehaviour
     [SerializeField] private Sprite bodyLeft;
     [SerializeField] private Sprite bodyRight;
 
+    [Header("Hair Runtime Adjustments")]
+    [SerializeField] private float[] hairScales;
+    [SerializeField] private Vector2[] hairPositions;
+
     private CharacterDirection currentDirection = CharacterDirection.Front;
 
     private void Awake()
@@ -74,6 +78,28 @@ public class RenderCharacter : MonoBehaviour
             );
 
             hairRenderer.color = spriteData.hairColorRGBA;
+
+            int index = spriteData.hairID - 1;
+
+            // Restablecer valores originales.
+            hairRenderer.transform.localScale = Vector3.one;
+            hairRenderer.transform.localPosition = Vector3.zero;
+
+            // Aplicar escala individual.
+            if (hairScales != null && index >= 0 && index < hairScales.Length)
+            {
+                hairRenderer.transform.localScale =
+                    Vector3.one * hairScales[index];
+            }
+
+            // Aplicar posición individual.
+            if (hairPositions != null && index >= 0 && index < hairPositions.Length)
+            {
+                Vector2 offset = hairPositions[index];
+
+                hairRenderer.transform.localPosition =
+                    new Vector3(offset.x, offset.y, 0f);
+            }
         }
 
         if (shirtRenderer != null)
