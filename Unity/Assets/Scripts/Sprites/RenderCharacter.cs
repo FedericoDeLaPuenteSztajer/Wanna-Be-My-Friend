@@ -23,10 +23,16 @@ public class RenderCharacter : MonoBehaviour
     [SerializeField] private float[] hairScales;
     [SerializeField] private Vector2[] hairPositions;
 
+    private Vector3 originalHairScale;
+
     private CharacterDirection currentDirection = CharacterDirection.Front;
 
     private void Awake()
     {
+        if (hairRenderer != null)
+        {
+            originalHairScale = hairRenderer.transform.localScale;
+        }
         ConfigureSortingOrders();
     }
 
@@ -81,25 +87,14 @@ public class RenderCharacter : MonoBehaviour
 
             int index = spriteData.hairID - 1;
 
-            // Restablecer valores originales.
-            hairRenderer.transform.localScale = Vector3.one;
-            hairRenderer.transform.localPosition = Vector3.zero;
+            float scale = 1f;
 
-            // Aplicar escala individual.
             if (hairScales != null && index >= 0 && index < hairScales.Length)
             {
-                hairRenderer.transform.localScale =
-                    Vector3.one * hairScales[index];
+                scale = hairScales[index];
             }
 
-            // Aplicar posición individual.
-            if (hairPositions != null && index >= 0 && index < hairPositions.Length)
-            {
-                Vector2 offset = hairPositions[index];
-
-                hairRenderer.transform.localPosition =
-                    new Vector3(offset.x, offset.y, 0f);
-            }
+            hairRenderer.transform.localScale = originalHairScale * scale;
         }
 
         if (shirtRenderer != null)
