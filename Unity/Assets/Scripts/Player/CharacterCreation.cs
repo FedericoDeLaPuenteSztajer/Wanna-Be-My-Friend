@@ -20,6 +20,8 @@ public class CharacterCreation : MonoBehaviour
     [SerializeField] private Image previewShirt;
     [SerializeField] private Image previewPants;
     [SerializeField] private Image previewShoes;
+    [Header("Hair Preview Scale")]
+    [SerializeField] private float[] hairScales;
 
     [Header("Preview Direction")]
     [SerializeField]
@@ -108,15 +110,21 @@ public class CharacterCreation : MonoBehaviour
 
     public void SetHairID(int id)
     {
-        Debug.Log(
-            "SET HAIR ID EJECUTADO | Objeto: " + gameObject.name +
-            " | ID recibido: " + id
-        );
+        Debug.Log("SET HAIR ID EJECUTADO | ID: " + id);
 
         spritesIDList["hairID"] = id;
 
         UpdatePreview();
         UpdateHairSelectionVisuals();
+
+        if (previewHair != null &&
+            hairScales != null &&
+            id >= 1 &&
+            id <= hairScales.Length)
+        {
+            previewHair.rectTransform.localScale =
+                Vector3.one * hairScales[id - 1];
+        }
     }
 
     //para que no se deseleccionen visualmente los botones
