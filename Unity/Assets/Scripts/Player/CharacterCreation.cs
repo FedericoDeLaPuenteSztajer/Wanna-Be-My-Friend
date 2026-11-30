@@ -22,6 +22,9 @@ public class CharacterCreation : MonoBehaviour
     [SerializeField] private Image previewShoes;
     [Header("Hair Preview Scale")]
     [SerializeField] private float[] hairScales;
+    [Header("Hair Preview Position")]
+    [SerializeField] private Vector2 baseHairPosition = new Vector2(44f, 176.19f);
+    [SerializeField] private Vector2[] hairPositions;
 
     [Header("Preview Direction")]
     [SerializeField]
@@ -117,13 +120,35 @@ public class CharacterCreation : MonoBehaviour
         UpdatePreview();
         UpdateHairSelectionVisuals();
 
-        if (previewHair != null &&
-            hairScales != null &&
-            id >= 1 &&
-            id <= hairScales.Length)
+        if (previewHair == null || id < 1)
+            return;
+
+        int index = id - 1;
+
+        if (previewHair == null)
+            return;
+
+        // Restablecer valores antes de aplicar los del nuevo pelo.
+        previewHair.rectTransform.localScale = Vector3.one;
+        previewHair.rectTransform.anchoredPosition = Vector2.zero;
+
+        // Aplicar escala individual.
+        if (hairScales != null && index < hairScales.Length)
         {
             previewHair.rectTransform.localScale =
-                Vector3.one * hairScales[id - 1];
+                Vector3.one * hairScales[index];
+        }
+
+        // Posición individual respecto de la posición original.
+        if (hairPositions != null && index < hairPositions.Length)
+        {
+            previewHair.rectTransform.anchoredPosition =
+                baseHairPosition + hairPositions[index];
+        }
+        else
+        {
+            previewHair.rectTransform.anchoredPosition =
+                baseHairPosition;
         }
     }
 

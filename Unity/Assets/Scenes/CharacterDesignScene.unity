@@ -1199,11 +1199,18 @@ MonoBehaviour:
   previewPants: {fileID: 760197272}
   previewShoes: {fileID: 0}
   hairScales:
-  - 1.1
+  - 1
   - 0.76
   - 0.76
   - 0.76
-  - 0.76
+  - 0.85
+  baseHairPosition: {x: 44, y: 176.19}
+  hairPositions:
+  - {x: 0, y: 0}
+  - {x: -15, y: 4}
+  - {x: -35, y: -20}
+  - {x: -25, y: 0}
+  - {x: -30, y: -45}
   previewDirection: 0
   selectedGenre: none
   hairButtons:
