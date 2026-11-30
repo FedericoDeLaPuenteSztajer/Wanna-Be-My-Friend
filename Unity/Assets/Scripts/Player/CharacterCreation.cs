@@ -1,63 +1,64 @@
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using Image = UnityEngine.UI.Image;
 
 public class CharacterCreation : MonoBehaviour
 {
-    // References:
+    [Header("References")]
     public GameManager gm;
 
     [SerializeField] private TMP_InputField nameInput;
-    [SerializeField] private string nextSceneName = "GameplaySimulation"; // Nombre de la escena a la que pasa
+    [SerializeField] private string nextSceneName = "GameplaySimulation";
 
-    // Constants:
+    [Header("Preview Images")]
+    [SerializeField] private SpritesDictionary spritesDictionary;
+
+    [SerializeField] private Image previewHair;
+    [SerializeField] private Image previewBody;
+    [SerializeField] private Image previewShirt;
+    [SerializeField] private Image previewPants;
+    [SerializeField] private Image previewShoes;
+    [Header("Hair Preview Scale")]
+    [SerializeField] private float[] hairScales;
+    [Header("Hair Preview Position")]
+    [SerializeField] private Vector2 baseHairPosition = new Vector2(44f, 176.19f);
+    [SerializeField] private Vector2[] hairPositions;
+
+    [Header("Preview Direction")]
+    [SerializeField]
+    private CharacterDirection previewDirection =
+        CharacterDirection.Front;
+
     private const int MAX_NAME_LETTERS = 20;
     private const int MIN_NAME_LETTERS = 2;
-    [SerializeField] private List<string> genresList;
-    [SerializeField] private List<string> skillsList;
 
-    // Personal Data:
+    [Header("Selected genre")]
+    [SerializeField] private string selectedGenre = "none";
+    [Header("Selection Visuals")]
+    [SerializeField] private Button[] hairButtons;
+    [SerializeField] private Button[] genreButtons;
+
+    [SerializeField] private Color selectedButtonColor = new Color(0.5f, 0.8f, 1f, 1f);
+    [SerializeField] private Color normalButtonColor = Color.white;
     public Dictionary<string, string> personalDataList;
-
-    // Sprites:
     public Dictionary<string, int> spritesIDList;
     public Dictionary<string, Color> spritesColorList;
 
-    public void Start()
+    private void Start()
     {
-        // Initializing GameManager reference:
         if (gm == null)
-            gm = GameManager.instance != null ? GameManager.instance : FindObjectOfType<GameManager>();
+            gm = GameManager.instance != null
+                ? GameManager.instance
+                : FindObjectOfType<GameManager>();
 
-        genresList = new List<string>
-        {
-            "Masculino",
-            "Femenino",
-            "Other"
-        };
-        skillsList = new List<string>
-        {
-            "Amable y Simpatico",
-            "Sinceridad Bruta",
-            "Mediador Neutro",
-            "Amigo Empatico",
-            "Cuerpo Atletico",
-            "Cerebro Matematico",
-            "Fanatico Total",
-            "Joven Energico",
-            "Mente Optimista",
-            "Corazon Aventurero",
-            "Favorito del Profesor",
-            "Aspecto Llamativo",
-            "Mano Amiga"
-        };
         personalDataList = new Dictionary<string, string>
         {
             ["playerName"] = "none",
-            ["playerGenre"] = "none",
-            ["playerSkill"] = "none"
+            ["playerGenre"] = selectedGenre
         };
+
         spritesIDList = new Dictionary<string, int>
         {
             ["hairID"] = 1,
@@ -65,41 +66,325 @@ public class CharacterCreation : MonoBehaviour
             ["pantsID"] = 0,
             ["shoesID"] = 0
         };
+
         spritesColorList = new Dictionary<string, Color>
         {
-            ["hairColorRGBA"] = new Color(0.0f, 0.0f, 0.0f),
-            ["skinColorRGBA"] = new Color(0.82f, 0.65f, 0.46f)
+            ["hairColorRGBA"] = Color.black,
+            ["skinColorRGBA"] = new Color(0.82f, 0.65f, 0.46f),
+            ["shirtColorRGBA"] = Color.white,
+            ["pantsColorRGBA"] = Color.white
         };
+
+        UpdatePreview();
+        
+            Debug.Log(
+        "Hair ID: " + spritesIDList["hairID"] +
+        " | Sprite asignado: " +
+        (previewHair.sprite != null ? previewHair.sprite.name : "NULL")
+    );
+
     }
+
+    // -------------------------
+    // GENRE
+    // -------------------------
+
+    public void SelectGenre(string genre)
+    {
+        if (genre != "Masculino" &&
+            genre != "Femenino" &&
+            genre != "Other")
+        {
+            Debug.LogWarning("CharacterCreation: género no válido.");
+            return;
+        }
+
+        selectedGenre = genre;
+        personalDataList["playerGenre"] = selectedGenre;
+
+        UpdateGenreSelectionVisuals();
+
+        Debug.Log("Género seleccionado: " + selectedGenre);
+    }
+
+    // -------------------------
+    // HAIR
+    // -------------------------
+
+    public void SetHairID(int id)
+    {
+        Debug.Log("SET HAIR ID EJECUTADO | ID: " + id);
+
+        spritesIDList["hairID"] = id;
+
+        UpdatePreview();
+        UpdateHairSelectionVisuals();
+
+        if (previewHair == null || id < 1)
+            return;
+
+        int index = id - 1;
+
+        if (previewHair == null)
+            return;
+
+        // Restablecer valores antes de aplicar los del nuevo pelo.
+        previewHair.rectTransform.localScale = Vector3.one;
+        previewHair.rectTransform.anchoredPosition = Vector2.zero;
+
+        // Aplicar escala individual.
+        if (hairScales != null && index < hairScales.Length)
+        {
+            previewHair.rectTransform.localScale =
+                Vector3.one * hairScales[index];
+        }
+
+        // Posición individual respecto de la posición original.
+        if (hairPositions != null && index < hairPositions.Length)
+        {
+            previewHair.rectTransform.anchoredPosition =
+                baseHairPosition + hairPositions[index];
+        }
+        else
+        {
+            previewHair.rectTransform.anchoredPosition =
+                baseHairPosition;
+        }
+    }
+
+    //para que no se deseleccionen visualmente los botones
+    private void UpdateHairSelectionVisuals() 
+    {
+        if (hairButtons == null)
+            return;
+
+        for (int i = 0; i < hairButtons.Length; i++)
+        {
+            if (hairButtons[i] == null)
+                continue;
+
+            Image buttonImage = hairButtons[i].GetComponent<Image>();
+
+            if (buttonImage != null)
+            {
+                buttonImage.color =
+                    (i + 1 == spritesIDList["hairID"])
+                    ? selectedButtonColor
+                    : normalButtonColor;
+            }
+        }
+    }
+
+    private void UpdateGenreSelectionVisuals()
+    {
+        if (genreButtons == null)
+            return;
+
+        string[] genres =
+        {
+        "Masculino",
+        "Femenino",
+        "Other"
+    };
+
+        for (int i = 0; i < genreButtons.Length; i++)
+        {
+            if (genreButtons[i] == null)
+                continue;
+
+            Image buttonImage = genreButtons[i].GetComponent<Image>();
+
+            if (buttonImage != null)
+            {
+                buttonImage.color =
+                    (i < genres.Length && genres[i] == selectedGenre)
+                    ? selectedButtonColor
+                    : normalButtonColor;
+            }
+        }
+    }
+
+    public void SetHairColor(Color color)
+    {
+        spritesColorList["hairColorRGBA"] = color;
+        UpdatePreviewColors();
+    }
+
+    // -------------------------
+    // OTHER COLORS
+    // -------------------------
+
+    public void SetSkinColor(Color color)
+    {
+        spritesColorList["skinColorRGBA"] = color;
+        UpdatePreviewColors();
+    }
+
+    public void SetShirtColor(Color color)
+    {
+        spritesColorList["shirtColorRGBA"] = color;
+        UpdatePreviewColors();
+    }
+
+    public void SetPantsColor(Color color)
+    {
+        spritesColorList["pantsColorRGBA"] = color;
+        UpdatePreviewColors();
+    }
+
+    // -------------------------
+    // PREVIEW
+    // -------------------------
+
+    public void UpdatePreview()
+    {
+        if (spritesDictionary == null)
+        {
+            Debug.LogWarning(
+                "CharacterCreation: falta asignar SpritesDictionary."
+            );
+            return;
+        }
+
+        // Hair: usa el sprite correspondiente a la dirección.
+        if (previewHair != null)
+        {
+            Sprite selectedSprite = spritesDictionary.GetSpriteByID(
+                spritesIDList["hairID"],
+                spritesDictionary.Hairs,
+                previewDirection
+            );
+
+            Debug.Log(
+                "PREVIEW HAIR | " +
+                "ID: " + spritesIDList["hairID"] +
+                " | Dirección: " + previewDirection +
+                " | Sprite encontrado: " +
+                (selectedSprite != null ? selectedSprite.name : "NULL") +
+                " | Imagen: " + previewHair.name
+            );
+
+            previewHair.sprite = selectedSprite;
+        }
+        else
+        {
+            Debug.LogWarning("PREVIEW HAIR: previewHair es NULL.");
+        }
+
+        // Shirt
+        if (previewShirt != null)
+        {
+            previewShirt.sprite = spritesDictionary.GetSpriteByID(
+                spritesIDList["shirtID"],
+                spritesDictionary.Shirts
+            );
+        }
+
+        // Pants
+        if (previewPants != null)
+        {
+            previewPants.sprite = spritesDictionary.GetSpriteByID(
+                spritesIDList["pantsID"],
+                spritesDictionary.Pants
+            );
+        }
+
+        // Shoes
+        if (previewShoes != null)
+        {
+            previewShoes.sprite = spritesDictionary.GetSpriteByID(
+                spritesIDList["shoesID"],
+                spritesDictionary.Shoes
+            );
+        }
+
+        UpdatePreviewColors();
+    }
+
+    public void UpdatePreviewColors()
+    {
+        if (spritesColorList == null)
+            return;
+
+        if (previewHair != null)
+            previewHair.color = spritesColorList["hairColorRGBA"];
+
+        if (previewBody != null)
+            previewBody.color = spritesColorList["skinColorRGBA"];
+
+        if (previewShirt != null)
+            previewShirt.color = spritesColorList["shirtColorRGBA"];
+
+        if (previewPants != null)
+            previewPants.color = spritesColorList["pantsColorRGBA"];
+    }
+
+    public void SetPreviewDirection(CharacterDirection direction)
+    {
+        previewDirection = direction;
+        UpdatePreview();
+    }
+
+    // -------------------------
+    // CREATE CHARACTER
+    // -------------------------
 
     public void NewCharacter()
     {
-        string enteredName = nameInput != null ? nameInput.text.Trim() : "";
+        string enteredName = nameInput != null
+            ? nameInput.text.Trim()
+            : "";
 
-        bool able = enteredName.Length <= MAX_NAME_LETTERS && enteredName.Length >= MIN_NAME_LETTERS;
+        bool validName =
+            enteredName.Length >= MIN_NAME_LETTERS &&
+            enteredName.Length <= MAX_NAME_LETTERS;
 
-        if (!able)
+        if (!validName)
         {
-            Debug.LogWarning($"El nombre debe tener entre {MIN_NAME_LETTERS} y {MAX_NAME_LETTERS} caracteres.");
+            Debug.LogWarning(
+                $"El nombre debe tener entre {MIN_NAME_LETTERS} y {MAX_NAME_LETTERS} caracteres."
+            );
+            return;
+        }
+
+        if (selectedGenre == "none")
+        {
+            Debug.LogWarning(
+                "Seleccioná un género antes de continuar."
+            );
+            return;
+        }
+
+        if (gm == null)
+            gm = GameManager.instance != null
+                ? GameManager.instance
+                : FindObjectOfType<GameManager>();
+
+        if (gm == null)
+        {
+            Debug.LogError(
+                "CharacterCreation: no se encontró GameManager."
+            );
             return;
         }
 
         personalDataList["playerName"] = enteredName;
+        personalDataList["playerGenre"] = selectedGenre;
 
-        if (gm == null)
-            gm = GameManager.instance != null ? GameManager.instance : FindObjectOfType<GameManager>();
+        if (gm.playerData != null)
+            gm.playerData.GenerateIdentity(personalDataList);
 
-        if (gm != null)
-        {
-            if (gm.playerData != null)
-                gm.playerData.GenerateIdentity(personalDataList);
+        if (gm.spriteData != null)
+            gm.spriteData.ChangeAspect(
+                spritesIDList,
+                spritesColorList
+            );
 
-            if (gm.spriteData != null)
-            {               
-                gm.spriteData.ChangeAspect(spritesIDList, spritesColorList);
-            }
-
-       gm.ChangeScene(new Vector3(0f, 0f, 0f), nextSceneName, false, true);
-        }
+        gm.ChangeScene(
+            new Vector3(0f, 0f, 0f),
+            nextSceneName,
+            false,
+            true
+        );
     }
 }

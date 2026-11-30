@@ -114,5 +114,37 @@ public class PlayerInteract : MonoBehaviour
 
         dm.timeManager.ResumeTime();
         gm.isLoading = false;
+    
+    /*
+    ScreenFade fade = ScreenFade.Instance;
+
+    if (fade != null)
+    {
+        // Pausar el tiempo del juego.
+        dm.timeManager.PauseTime();
+
+        // Activar el fundido con el mensaje correspondiente.
+        fade.StartFadeWithMessage(
+            "Durmiendo durante la noche...",
+            1f,
+            2f,
+            () =>
+            {
+                Debug.Log("dm.timeManager.isTimePaused: " + dm.timeManager.isTimePaused);
+
+                playerModifierReference.GoToSleep();
+
+                Debug.Log("dm.timeManager.isTimePaused: " + dm.timeManager.isTimePaused);
+
+                // Reanudar el tiempo después de dormir.
+                dm.timeManager.ResumeTime();
+            }
+        );
+    }
+    else
+    {
+        Debug.LogError("PlayerInteract: no se encontró ScreenFade.");
+    }
+    */
     }
 }

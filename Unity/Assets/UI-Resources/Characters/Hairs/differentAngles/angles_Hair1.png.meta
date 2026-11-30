@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -43,9 +43,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -121,7 +121,91 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Hair_Front
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 90
+        width: 118
+        height: 69
+      alignment: 9
+      pivot: {x: 0.465, y: 0.75}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c49a18721c70bb47b15a0f548ac7d2d
+      internalID: -122703990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hair_Back
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 90
+        width: 118
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.75}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aff45202e0d4a9c4d88a5ef0c639ebd8
+      internalID: -344096543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hair_Left
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 14
+        width: 90
+        height: 69
+      alignment: 9
+      pivot: {x: 0.54, y: 0.9}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35498af57d06e9d4983b5cb2317450e7
+      internalID: 367380166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hair_Right
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 7
+        width: 90
+        height: 76
+      alignment: 9
+      pivot: {x: 0.46, y: 0.91}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4166fcdacd8a5fa42ae5b9fb24c3f004
+      internalID: 1533850832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -132,7 +216,11 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Hair_Back: -344096543
+      Hair_Front: -122703990
+      Hair_Left: 367380166
+      Hair_Right: 1533850832
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

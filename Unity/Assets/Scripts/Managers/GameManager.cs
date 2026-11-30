@@ -1,9 +1,37 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F9))
+        {
+            Debug.Log(
+                "DEBUG GameManager | isLoading: " + isLoading +
+                " | sceneChangeInProgress: " + sceneChangeInProgress +
+                " | ScreenFade IsFading: " +
+                (ScreenFade.Instance != null && ScreenFade.Instance.IsFading)
+            );
+        }
+    }
+    private void RefreshManagerReferences()
+    {
+        if (playerManager == null)
+            playerManager = FindObjectOfType<PlayerManager>();
+
+        if (renderCharacter == null)
+            renderCharacter = FindObjectOfType<RenderCharacter>();
+
+        if (dm == null)
+            dm = DayManager.instance;
+
+        if (dm != null)
+        {
+            dm.gm = this;
+        }
+    }
+
     public static GameManager instance { get; private set; }
 
     [Header("Script references")]
@@ -22,9 +50,8 @@ public class GameManager : MonoBehaviour
     public bool isLoading;
     public bool isTalking;
 
-    private bool isInUiScene = true; // el juego arranca en un menu
-
-    #region Unity callbacks
+    private bool isInUiScene = true;
+    private bool sceneChangeInProgress = false;
 
     private void Awake()
     {
@@ -36,9 +63,24 @@ public class GameManager : MonoBehaviour
 
         instance = this;
         DontDestroyOnLoad(gameObject);
-
+        RefreshManagerReferences();
         playerData.ResetDay();
         DesactivatePlayer();
+    }
+
+        private void SetPlayerVisible(bool visible)
+    {
+        if (Player != null)
+            SetSpriteEnabled(Player, visible);
+
+        if (playerManager != null && playerManager.allChildren != null)
+        {
+            foreach (Transform child in playerManager.allChildren)
+            {
+                if (child != null)
+                    SetSpriteEnabled(child, visible);
+            }
+        }
     }
 
     private void OnDestroy()
@@ -47,11 +89,9 @@ public class GameManager : MonoBehaviour
             instance = null;
     }
 
-    #endregion
-
     #region Player visibility
 
-    public void ActivatePlayer()
+    public void ActivatePlayer(bool unlockMovement = true)
     {
         SetPlayerVisible(true);
 
@@ -59,7 +99,8 @@ public class GameManager : MonoBehaviour
 
         dm.timeManager.ResumeTime();
 
-        isLoading = false;
+        if (unlockMovement)
+            isLoading = false;
     }
 
     public void DesactivatePlayer()
@@ -71,72 +112,111 @@ public class GameManager : MonoBehaviour
         isLoading = true;
     }
 
-    private void SetPlayerVisible(bool visible)
-    {
-        SetSpriteEnabled(Player, visible);
-
-        foreach (var child in playerManager.allChildren)
-            SetSpriteEnabled(child, visible);
-    }
-
     private static void SetSpriteEnabled(GameObject target, bool enabled)
     {
-        if (target.TryGetComponent(out SpriteRenderer spriteRenderer))
-            spriteRenderer.enabled = enabled;
+        if (target != null && target.TryGetComponent(out SpriteRenderer sr))
+        {
+            sr.enabled = enabled;
+        }
     }
 
-    // Por si playerManager.allChildren es un array de Transform/Component en vez de GameObject.
-    private static void SetSpriteEnabled(Component target, bool enabled)
+    private static void SetSpriteEnabled(UnityEngine.Component target, bool enabled)
     {
-        SetSpriteEnabled(target.gameObject, enabled);
+        if (target != null)
+        {
+            SetSpriteEnabled(target.gameObject, enabled);
+        }
     }
 
     #endregion
 
     #region Scene management
 
-    public void ChangeScene(Vector3 newPosition, string sceneName, bool isUI, bool startsGame)
+    public void ChangeScene(
+        Vector3 newPosition,
+        string sceneName,
+        bool isUI,
+        bool startsGame,
+        string transitionMessage = null)
     {
-        IEnumerator routine = ChangeSceneRoutine(newPosition, sceneName, isUI, startsGame);
+        if (sceneChangeInProgress)
+            return;
 
-        StartCoroutine(ChangeSceneCoroutine(isUI, routine));
+        if (ScreenFade.Instance != null && ScreenFade.Instance.IsFading)
+            return;
+
+        sceneChangeInProgress = true;
+        isLoading = true;
+
+        if (Player != null &&
+            Player.TryGetComponent<Rigidbody2D>(out Rigidbody2D playerRb))
+        {
+            playerRb.velocity = Vector2.zero;
+        }
+
+        IEnumerator routine = ChangeSceneRoutine(
+            newPosition,
+            sceneName,
+            isUI,
+            startsGame
+        );
+
+        StartCoroutine(ChangeSceneCoroutine(
+            isUI,
+            routine,
+            transitionMessage
+        ));
     }
 
-    private IEnumerator ChangeSceneCoroutine(bool isUI, IEnumerator routine)
+
+    private IEnumerator ChangeSceneCoroutine(
+        bool isUI,
+        IEnumerator routine,
+        string transitionMessage)
     {
-        // Entre dos escenas de UI no hace falta fundido.
         bool skipFade = isInUiScene && isUI;
 
         if (!skipFade && ScreenFade.Instance != null)
         {
-            ScreenFade.Instance.StartTransition(routine);
+            if (string.IsNullOrEmpty(transitionMessage))
+                ScreenFade.Instance.StartTransition(routine);
+            else
+                ScreenFade.Instance.StartTransition(routine, transitionMessage);
+
             yield break;
         }
 
-        //if (!skipFade) no hay ScreenFade; se cambia de escena sin fundido.
+        // Esperar a que termine carga
+        yield return StartCoroutine(routine);
 
-        StartCoroutine(routine);
-        yield break;
+        // transicion sin Fade, libera el bloqueo.
+        isLoading = false;
     }
 
-    private IEnumerator ChangeSceneRoutine(Vector3 newPosition, string sceneName, bool isUI, bool startsGame)
-    {
-        // Makes the scene change asynchronous
-        AsyncOperation operation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
-        yield return operation;
 
-        // Reactivates Player
+    private IEnumerator ChangeSceneRoutine(
+        Vector3 newPosition,
+        string sceneName,
+        bool isUI,
+        bool startsGame)
+    {
+        UnityEngine.AsyncOperation operation =
+            UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
+
+        yield return operation;
+        RefreshManagerReferences();
         if (!isUI)
         {
-            ActivatePlayer();
-            isLoading = false;
             Player.transform.position = newPosition;
 
+            ActivatePlayer(ScreenFade.Instance == null);
+
             if (startsGame)
-            {
                 StartGameplay();
-            }
         }
+
+        isInUiScene = isUI;
+        sceneChangeInProgress = false;
 
         Debug.Log("Scene " + sceneName + " loaded");
     }
@@ -145,8 +225,6 @@ public class GameManager : MonoBehaviour
 
     public void StartGameplay()
     {
-        // The choosen save state is read -!-
-        // DayManager starts registering schedule and time -!-
         dm.timeManager.StartDay();
         playerData.ResetConversationsList();
     }

@@ -277,6 +277,10 @@ PrefabInstance:
       propertyPath: yPlayerPos
       value: -3.33
       objectReference: {fileID: 0}
+    - target: {fileID: 6797876007101381547, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
+      propertyPath: transitionMessage
+      value: Entrando a clase...
+      objectReference: {fileID: 0}
     - target: {fileID: 7959077609216708834, guid: c8c1bd2c6b184f1459d3348b60be7e98, type: 3}
       propertyPath: m_Enabled
       value: 0

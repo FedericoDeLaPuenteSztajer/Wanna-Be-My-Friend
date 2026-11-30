@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
@@ -11,12 +12,26 @@ using Image = UnityEngine.UI.Image;
 /// </summary>
 public class ScreenFade : MonoBehaviour
 {
+    private void SetRaycastBlocking(bool value)
+    {
+        if (fadeImage != null)
+            fadeImage.raycastTarget = value;
+
+        if (fadeMessageText != null)
+            fadeMessageText.raycastTarget = value;
+    }
+
     public static ScreenFade Instance { get; private set; }
 
     [Header("Configuration")]
     [SerializeField] private Image fadeImage;
+    [SerializeField] private TMP_Text fadeMessageText;
     [SerializeField] private float defaultFadeDuration = 0.5f;
     [SerializeField] private float defaultWaitTime = 0f;
+
+    [Header("Default Messages")]
+    [SerializeField] private string defaultFadeMessage = "Procesando...";
+    [SerializeField] private string defaultTransitionMessage = "Cargando...";
 
     public bool IsFading { get; private set; }
 
@@ -39,6 +54,14 @@ public class ScreenFade : MonoBehaviour
 
         if (fadeImage == null)
             Debug.LogError("ScreenFade: falta asignar fadeImage en el Inspector.", this);
+        // cambio para que no intercepte clics de otros elementos de la interfaz.
+        UnityEngine.UI.GraphicRaycaster[] raycasters =
+            GetComponentsInChildren<UnityEngine.UI.GraphicRaycaster>(true);
+
+        foreach (UnityEngine.UI.GraphicRaycaster raycaster in raycasters)
+        {
+            raycaster.enabled = false;
+        }
     }
 
     private void OnDestroy()
@@ -51,6 +74,7 @@ public class ScreenFade : MonoBehaviour
 
     #region Public API
 
+    // Fade normal: utiliza el mensaje predeterminado.
     public void StartFade()
     {
         StartFade(defaultFadeDuration, defaultWaitTime);
@@ -64,28 +88,78 @@ public class ScreenFade : MonoBehaviour
     /// <summary>
     /// Fundido simple (ej. dormir). Mantiene isLoading en true durante todo el efecto.
     /// </summary>
-    /// <param name="onScreenBlack">Se ejecuta mientras la pantalla est· completamente negra.</param>
-    public void StartFade(float fadeDuration, float waitTime, Action onScreenBlack = null)
+    /// <param name="onScreenBlack">Se ejecuta mientras la pantalla est√° completamente negra.</param>
+    public void StartFade(
+        float fadeDuration,
+        float waitTime,
+        Action onScreenBlack = null)
     {
-        IEnumerator whileBlack = onScreenBlack != null ? InvokeRoutine(onScreenBlack) : null;
-        Begin(fadeDuration, waitTime, whileBlack, releaseLoadingAtEnd: true);
+        StartFadeWithMessage(
+            defaultFadeMessage,
+            fadeDuration,
+            waitTime,
+            onScreenBlack
+        );
     }
 
     /// <summary>
-    /// TransiciÛn de escena: oscurece, ejecuta <paramref name="whileBlack"/> hasta que termine
-    /// (ej. la carga asÌncrona) y vuelve a aclarar. Quien llama decide cu·ndo termina isLoading.
+    /// Fundido a negro con un mensaje personalizado.
+    /// </summary>
+    public void StartFadeWithMessage(
+        string message,
+        float fadeDuration,
+        float waitTime,
+        Action onScreenBlack = null)
+    {
+        IEnumerator whileBlack = onScreenBlack != null
+            ? InvokeRoutine(onScreenBlack)
+            : null;
+
+        Begin(
+            fadeDuration,
+            waitTime,
+            whileBlack,
+            releaseLoadingAtEnd: true,
+            message: message
+        );
+    }
+
+    /// <summary>
+    /// Transici√≥n de escena: oscurece, ejecuta <paramref name="whileBlack"/> hasta que termine
+    /// (ej. la carga as√≠ncrona) y vuelve a aclarar. Quien llama decide cu√°ndo termina isLoading.
     /// Se ignora si ya hay un fundido en curso.
     /// </summary>
     public void StartTransition(IEnumerator whileBlack)
     {
-        Begin(defaultFadeDuration, 0f, whileBlack, releaseLoadingAtEnd: false);
+        StartTransition(whileBlack, defaultTransitionMessage);
+    }
+
+    /// <summary>
+    /// Transici√≥n entre escenas con mensaje personalizado.
+    /// </summary>
+    public void StartTransition(
+        IEnumerator whileBlack,
+        string message)
+    {
+        Begin(
+            defaultFadeDuration,
+            0f,
+            whileBlack,
+            releaseLoadingAtEnd: true,
+            message: message
+        );
     }
 
     #endregion
 
     #region Routines
 
-    private void Begin(float fadeDuration, float waitTime, IEnumerator whileBlack, bool releaseLoadingAtEnd)
+    private void Begin(
+        float fadeDuration,
+        float waitTime,
+        IEnumerator whileBlack,
+        bool releaseLoadingAtEnd,
+        string message)
     {
         if (IsFading)
             return;
@@ -95,32 +169,53 @@ public class ScreenFade : MonoBehaviour
             // Sin imagen no hay fundido, pero el trabajo igual se ejecuta, para no trabar el juego.
             Debug.LogError("ScreenFade: fadeImage no asignado; se omite el fundido.", this);
 
+            SetMessage("");
+
             if (whileBlack != null)
                 StartCoroutine(whileBlack);
 
             return;
         }
 
-        StartCoroutine(TransitionRoutine(fadeDuration, waitTime, whileBlack, releaseLoadingAtEnd));
+        StartCoroutine(TransitionRoutine(
+            fadeDuration,
+            waitTime,
+            whileBlack,
+            releaseLoadingAtEnd,
+            message
+        ));
     }
 
     private IEnumerator TransitionRoutine(
         float fadeDuration,
         float waitTime,
         IEnumerator whileBlack,
-        bool releaseLoadingAtEnd)
+        bool releaseLoadingAtEnd,
+        string message)
     {
         IsFading = true;
         SetLoading(true);
+        // Ocultar mensajes anteriores.
+        SetMessage("");
 
+        // Oscurecer la pantalla.
         yield return Fade(0f, 1f, fadeDuration);
 
+        // Mostrar el mensaje cuando la pantalla ya est√° negra.
+        SetMessage(message);
+
+        // Ejecutar la acci√≥n mientras la pantalla permanece negra.
         if (whileBlack != null)
             yield return whileBlack;
 
+        // Mantener la pantalla negra durante la espera.
         if (waitTime > 0f)
             yield return new WaitForSecondsRealtime(waitTime);
 
+        // Ocultar el texto antes de revelar la pantalla.
+        SetMessage("");
+
+        // Volver a mostrar la escena.
         yield return Fade(1f, 0f, fadeDuration);
 
         if (releaseLoadingAtEnd)
@@ -129,7 +224,7 @@ public class ScreenFade : MonoBehaviour
         IsFading = false;
     }
 
-    // Usa unscaledDeltaTime para que el fundido funcione aunque el tiempo del juego estÈ pausado.
+    // Usa unscaledDeltaTime para que el fundido funcione aunque el tiempo del juego est√© pausado.
     private IEnumerator Fade(float from, float to, float duration)
     {
         if (duration > 0f)
@@ -153,6 +248,17 @@ public class ScreenFade : MonoBehaviour
     #endregion
 
     #region Helpers
+
+    private void SetMessage(string message)
+    {
+        if (fadeMessageText == null)
+            return;
+
+        bool showMessage = !string.IsNullOrEmpty(message);
+
+        fadeMessageText.text = showMessage ? message : "";
+        fadeMessageText.gameObject.SetActive(showMessage);
+    }
 
     private void SetAlpha(float alpha)
     {
