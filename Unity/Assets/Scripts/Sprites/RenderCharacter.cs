@@ -5,7 +5,7 @@ public class RenderCharacter : MonoBehaviour
     [Header("Scriptable Objects")]
     [SerializeField] public SpriteData spriteData;
     [SerializeField] public SpritesDictionary spritesDictionary;
-
+    //save
     [Header("Body Parts")]
     [SerializeField] public SpriteRenderer hairRenderer;
     [SerializeField] public SpriteRenderer bodyRenderer;
@@ -19,21 +19,23 @@ public class RenderCharacter : MonoBehaviour
     [SerializeField] private Sprite bodyLeft;
     [SerializeField] private Sprite bodyRight;
 
-    [Header("Hair Runtime Adjustments")]
-    [SerializeField] private float[] hairScales;
-    [SerializeField] private Vector2[] hairPositions;
+    [Header("Hair Adjustments")]
+    [SerializeField] private HairScale[] hairScales;
 
     private Vector3 originalHairScale;
+    private Vector3 originalHairPosition;
 
     private CharacterDirection currentDirection = CharacterDirection.Front;
 
     private void Awake()
     {
+        ConfigureSortingOrders();
+
         if (hairRenderer != null)
         {
             originalHairScale = hairRenderer.transform.localScale;
+            originalHairPosition = hairRenderer.transform.localPosition;
         }
-        ConfigureSortingOrders();
     }
 
     private void ConfigureSortingOrders()
@@ -65,7 +67,10 @@ public class RenderCharacter : MonoBehaviour
 
         if (spriteData == null || spritesDictionary == null)
         {
-            Debug.LogError("RenderCharacter: falta asignar SpriteData o SpritesDictionary.", this);
+            Debug.LogError(
+                "RenderCharacter: falta asignar SpriteData o SpritesDictionary.",
+                this
+            );
             return;
         }
 
@@ -87,14 +92,31 @@ public class RenderCharacter : MonoBehaviour
 
             int index = spriteData.hairID - 1;
 
-            float scale = 1f;
+            Vector2 scale = Vector2.one;
+            float yOffset = 0f;
 
-            if (hairScales != null && index >= 0 && index < hairScales.Length)
+            if (hairScales != null &&
+                index >= 0 &&
+                index < hairScales.Length &&
+                hairScales[index] != null)
             {
-                scale = hairScales[index];
+                scale = hairScales[index].scale;
+                yOffset = hairScales[index].yOffset;
             }
 
-            hairRenderer.transform.localScale = originalHairScale * scale;
+            // Aplicar escala individual.
+            hairRenderer.transform.localScale = new Vector3(
+                originalHairScale.x * scale.x,
+                originalHairScale.y * scale.y,
+                originalHairScale.z
+            );
+
+            // Aplicar posición vertical individual.
+            hairRenderer.transform.localPosition = new Vector3(
+                originalHairPosition.x,
+                originalHairPosition.y + yOffset,
+                originalHairPosition.z
+            );
         }
 
         if (shirtRenderer != null)
@@ -154,4 +176,11 @@ public class RenderCharacter : MonoBehaviour
                 return bodyFront;
         }
     }
+}
+
+[System.Serializable]
+public class HairScale
+{
+    public Vector2 scale = Vector2.one;
+    public float yOffset = 0f;
 }

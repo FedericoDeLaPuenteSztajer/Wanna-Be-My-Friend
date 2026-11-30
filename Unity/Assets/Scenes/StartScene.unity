@@ -692,6 +692,17 @@ MonoBehaviour:
   bodyBack: {fileID: 931435510, guid: ac7c2f89ed44ab548a802464ef4ef30b, type: 3}
   bodyLeft: {fileID: -50931443, guid: ac7c2f89ed44ab548a802464ef4ef30b, type: 3}
   bodyRight: {fileID: -2132340164, guid: ac7c2f89ed44ab548a802464ef4ef30b, type: 3}
+  hairScales:
+  - scale: {x: 1, y: 1}
+    yOffset: 0
+  - scale: {x: 5.5, y: 5.5}
+    yOffset: -0.1
+  - scale: {x: 7, y: 7}
+    yOffset: -0.2
+  - scale: {x: 7, y: 7}
+    yOffset: -0.2
+  - scale: {x: 7, y: 7}
+    yOffset: -0.4
 --- !u!114 &400818515
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1399,6 +1410,7 @@ MonoBehaviour:
   sceneName: SettingsScene
   isUI: 1
   startsGame: 0
+  transitionMessage: 
 --- !u!212 &833852305 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 4265646513302164384, guid: ae2c28982b048bb49acfb709a93f256b, type: 3}
@@ -1710,6 +1722,7 @@ MonoBehaviour:
   sceneName: CharacterDesignScene
   isUI: 1
   startsGame: 0
+  transitionMessage: 
 --- !u!1 &1088775411
 GameObject:
   m_ObjectHideFlags: 0
@@ -2162,6 +2175,7 @@ MonoBehaviour:
   sceneName: none
   isUI: 1
   startsGame: 0
+  transitionMessage: 
 --- !u!1 &2096500540
 GameObject:
   m_ObjectHideFlags: 0

@@ -2775,7 +2775,7 @@ GameObject:
   - component: {fileID: 760197273}
   - component: {fileID: 760197272}
   m_Layer: 5
-  m_Name: PreviewPant_PLACEHOLDER
+  m_Name: PreviewPant
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4554,7 +4554,7 @@ GameObject:
   - component: {fileID: 1839842727}
   - component: {fileID: 1839842726}
   m_Layer: 5
-  m_Name: PreviewShirt_PLACEHOLDER
+  m_Name: PreviewShirt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
