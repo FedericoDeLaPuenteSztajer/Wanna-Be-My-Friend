@@ -71,6 +71,13 @@ public class CharacterCreation : MonoBehaviour
         };
 
         UpdatePreview();
+        
+            Debug.Log(
+        "Hair ID: " + spritesIDList["hairID"] +
+        " | Sprite asignado: " +
+        (previewHair.sprite != null ? previewHair.sprite.name : "NULL")
+    );
+
     }
 
     // -------------------------
@@ -101,7 +108,13 @@ public class CharacterCreation : MonoBehaviour
 
     public void SetHairID(int id)
     {
+        Debug.Log(
+            "SET HAIR ID EJECUTADO | Objeto: " + gameObject.name +
+            " | ID recibido: " + id
+        );
+
         spritesIDList["hairID"] = id;
+
         UpdatePreview();
         UpdateHairSelectionVisuals();
     }
@@ -203,11 +216,26 @@ public class CharacterCreation : MonoBehaviour
         // Hair: usa el sprite correspondiente a la dirección.
         if (previewHair != null)
         {
-            previewHair.sprite = spritesDictionary.GetSpriteByID(
+            Sprite selectedSprite = spritesDictionary.GetSpriteByID(
                 spritesIDList["hairID"],
                 spritesDictionary.Hairs,
                 previewDirection
             );
+
+            Debug.Log(
+                "PREVIEW HAIR | " +
+                "ID: " + spritesIDList["hairID"] +
+                " | Dirección: " + previewDirection +
+                " | Sprite encontrado: " +
+                (selectedSprite != null ? selectedSprite.name : "NULL") +
+                " | Imagen: " + previewHair.name
+            );
+
+            previewHair.sprite = selectedSprite;
+        }
+        else
+        {
+            Debug.LogWarning("PREVIEW HAIR: previewHair es NULL.");
         }
 
         // Shirt
