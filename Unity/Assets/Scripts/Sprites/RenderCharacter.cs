@@ -22,6 +22,9 @@ public class RenderCharacter : MonoBehaviour
     [Header("Hair Adjustments")]
     [SerializeField] private HairScale[] hairScales;
 
+    [Header("Debug")]
+    [SerializeField] private bool logAppearance = true;
+
     private Vector3 originalHairScale;
     private Vector3 originalHairPosition;
 
@@ -43,17 +46,19 @@ public class RenderCharacter : MonoBehaviour
         if (shoesRenderer != null)
             shoesRenderer.sortingOrder = 0;
 
-        if (pantsRenderer != null)
-            pantsRenderer.sortingOrder = 1;
-
+        // Se mantiene el orden ORIGINAL del cuerpo (2) para no cambiar como se mezcla
+        // con el escenario; la ropa y el pelo van por encima.
         if (bodyRenderer != null)
             bodyRenderer.sortingOrder = 2;
 
+        if (pantsRenderer != null)
+            pantsRenderer.sortingOrder = 3;
+
         if (shirtRenderer != null)
-            shirtRenderer.sortingOrder = 3;
+            shirtRenderer.sortingOrder = 4;
 
         if (hairRenderer != null)
-            hairRenderer.sortingOrder = 4;
+            hairRenderer.sortingOrder = 5;
     }
 
     public void UpdateAppearance()
@@ -121,22 +126,30 @@ public class RenderCharacter : MonoBehaviour
 
         if (shirtRenderer != null)
         {
+            // Sprite segun la direccion (frente / espalda / izquierda / derecha).
             shirtRenderer.sprite = spritesDictionary.GetSpriteByID(
                 spriteData.shirtID,
-                spritesDictionary.Shirts
+                spritesDictionary.Shirts,
+                direction
             );
 
-            shirtRenderer.color = spriteData.shirtColorRGBA;
+            // alpha siempre 1: un color con alpha 0 haria invisible la prenda.
+            Color shirtColor = spriteData.shirtColorRGBA;
+            shirtColor.a = 1f;
+            shirtRenderer.color = shirtColor;
         }
 
         if (pantsRenderer != null)
         {
             pantsRenderer.sprite = spritesDictionary.GetSpriteByID(
                 spriteData.pantsID,
-                spritesDictionary.Pants
+                spritesDictionary.Pants,
+                direction
             );
 
-            pantsRenderer.color = spriteData.pantsColorRGBA;
+            Color pantsColor = spriteData.pantsColorRGBA;
+            pantsColor.a = 1f;
+            pantsRenderer.color = pantsColor;
         }
 
         if (shoesRenderer != null)
@@ -146,6 +159,34 @@ public class RenderCharacter : MonoBehaviour
                 spritesDictionary.Shoes
             );
         }
+
+        LogAppearance(direction);
+    }
+
+    private void LogAppearance(CharacterDirection direction)
+    {
+        if (!logAppearance)
+            return;
+
+        Debug.Log(
+            "[RenderCharacter] dir=" + direction +
+            " | body=" + DescribeRenderer(bodyRenderer) +
+            " | pants=" + DescribeRenderer(pantsRenderer) +
+            " | shirt=" + DescribeRenderer(shirtRenderer) +
+            " | hair=" + DescribeRenderer(hairRenderer),
+            this
+        );
+    }
+
+    private static string DescribeRenderer(SpriteRenderer r)
+    {
+        if (r == null)
+            return "SIN RENDERER";
+
+        return (r.sprite != null ? r.sprite.name : "SPRITE NULL") +
+               " (enabled=" + r.enabled +
+               ", order=" + r.sortingOrder +
+               ", alpha=" + r.color.a.ToString("0.##") + ")";
     }
 
     public void ChangeDirection(CharacterDirection direction)

@@ -43,6 +43,18 @@ MonoBehaviour:
     back: {fileID: -1312663859, guid: fd535d1896451954b911f628fe8036ff, type: 3}
     left: {fileID: -831199250, guid: fd535d1896451954b911f628fe8036ff, type: 3}
     right: {fileID: -849729279, guid: fd535d1896451954b911f628fe8036ff, type: 3}
-  shirts: []
-  pants: []
+  shirts:
+  - ID: 0
+    sprite: {fileID: 21300000, guid: 00bfe4510347c1feeb68b627159bb23b, type: 3}
+    front: {fileID: 183610975, guid: 4159892b42de4d958e4c1ce1e0e59988, type: 3}
+    back: {fileID: -1761003726, guid: 4159892b42de4d958e4c1ce1e0e59988, type: 3}
+    left: {fileID: -55826720, guid: 4159892b42de4d958e4c1ce1e0e59988, type: 3}
+    right: {fileID: -1102398971, guid: 4159892b42de4d958e4c1ce1e0e59988, type: 3}
+  pants:
+  - ID: 0
+    sprite: {fileID: 21300000, guid: 104403d588a4c6862754eaaa42dbce71, type: 3}
+    front: {fileID: -1769185262, guid: 5dffbc2bb73052c12450f9f937a84aca, type: 3}
+    back: {fileID: 1596682494, guid: 5dffbc2bb73052c12450f9f937a84aca, type: 3}
+    left: {fileID: -640356444, guid: 5dffbc2bb73052c12450f9f937a84aca, type: 3}
+    right: {fileID: 1919356503, guid: 5dffbc2bb73052c12450f9f937a84aca, type: 3}
   shoes: []

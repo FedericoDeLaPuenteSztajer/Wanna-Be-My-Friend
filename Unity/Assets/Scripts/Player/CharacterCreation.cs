@@ -20,6 +20,11 @@ public class CharacterCreation : MonoBehaviour
     [SerializeField] private Image previewShirt;
     [SerializeField] private Image previewPants;
     [SerializeField] private Image previewShoes;
+
+    [Header("Clothes overlay on the body preview")]
+    // Se crean solos como hijos de previewBody si no se asignan en el Inspector.
+    [SerializeField] private Image previewBodyShirt;
+    [SerializeField] private Image previewBodyPants;
     [Header("Hair Preview Scale")]
     [SerializeField] private float[] hairScales;
     [Header("Hair Preview Position")]
@@ -75,6 +80,7 @@ public class CharacterCreation : MonoBehaviour
             ["pantsColorRGBA"] = Color.white
         };
 
+        CreateClothesOverlays();
         UpdatePreview();
         
             Debug.Log(
@@ -236,6 +242,43 @@ public class CharacterCreation : MonoBehaviour
     // PREVIEW
     // -------------------------
 
+    // Crea las capas de camisa y pantalon encima del cuerpo del preview.
+    // Ocupan el mismo rectangulo que previewBody, asi que quedan alineadas.
+    private void CreateClothesOverlays()
+    {
+        if (previewBody == null)
+            return;
+
+        previewBodyPants = previewBodyPants != null
+            ? previewBodyPants
+            : CreateOverlay("PreviewBodyPants");
+
+        previewBodyShirt = previewBodyShirt != null
+            ? previewBodyShirt
+            : CreateOverlay("PreviewBodyShirt");
+    }
+
+    private Image CreateOverlay(string objectName)
+    {
+        GameObject go = new GameObject(objectName, typeof(RectTransform), typeof(Image));
+        RectTransform rt = go.GetComponent<RectTransform>();
+        rt.SetParent(previewBody.rectTransform, false);
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+
+        Image img = go.GetComponent<Image>();
+        img.preserveAspect = previewBody.preserveAspect;
+        img.raycastTarget = false;
+
+        // Que el pelo siga dibujandose por encima de la ropa.
+        if (previewHair != null && previewHair.transform.parent == previewBody.transform)
+            rt.SetSiblingIndex(previewHair.transform.GetSiblingIndex());
+
+        return img;
+    }
+
     public void UpdatePreview()
     {
         if (spritesDictionary == null)
@@ -271,22 +314,29 @@ public class CharacterCreation : MonoBehaviour
             Debug.LogWarning("PREVIEW HAIR: previewHair es NULL.");
         }
 
-        // Shirt
-        if (previewShirt != null)
+        // PreviewShirt / PreviewPant (los rectangulos del panel) quedan como muestras de color
+        // lisas, igual que antes (antes recibian sprite null porque las listas estaban vacias).
+        if (previewShirt != null) previewShirt.sprite = null;
+        if (previewPants != null) previewPants.sprite = null;
+
+        // Shirt / Pants: se dibujan sobre el cuerpo (usan el sprite "sprite" del
+        // diccionario, que es la version del preview, alineada con Skin_M).
+        if (previewBodyShirt != null)
         {
-            previewShirt.sprite = spritesDictionary.GetSpriteByID(
+            previewBodyShirt.sprite = spritesDictionary.GetSpriteByID(
                 spritesIDList["shirtID"],
                 spritesDictionary.Shirts
             );
+            previewBodyShirt.enabled = previewBodyShirt.sprite != null;
         }
 
-        // Pants
-        if (previewPants != null)
+        if (previewBodyPants != null)
         {
-            previewPants.sprite = spritesDictionary.GetSpriteByID(
+            previewBodyPants.sprite = spritesDictionary.GetSpriteByID(
                 spritesIDList["pantsID"],
                 spritesDictionary.Pants
             );
+            previewBodyPants.enabled = previewBodyPants.sprite != null;
         }
 
         // Shoes
@@ -317,6 +367,12 @@ public class CharacterCreation : MonoBehaviour
 
         if (previewPants != null)
             previewPants.color = spritesColorList["pantsColorRGBA"];
+
+        if (previewBodyShirt != null)
+            previewBodyShirt.color = spritesColorList["shirtColorRGBA"];
+
+        if (previewBodyPants != null)
+            previewBodyPants.color = spritesColorList["pantsColorRGBA"];
     }
 
     public void SetPreviewDirection(CharacterDirection direction)
